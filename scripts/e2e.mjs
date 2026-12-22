@@ -7,8 +7,7 @@ import { chromium } from 'playwright';
 const BASE = process.env.KASTEL_URL || 'http://localhost:4173/';
 const errors = [];
 const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
-const ctx = await browser.newContext({ locale: 'pt-BR' });
-await ctx.addInitScript(() => { try { localStorage.setItem('kastel.lang', 'pt'); } catch (e) {} });
+const ctx = await browser.newContext({ locale: 'en-US' });
 const watch = (page, name) => {
   page.on('console', m => { if (m.type() === 'error' && !/favicon|net::ERR_|Failed to load resource/.test(m.text())) errors.push(`${name}: ${m.text()}`); });
   page.on('pageerror', e => errors.push(`${name}: ${e.message}`));
@@ -40,7 +39,7 @@ if (!/translateY\(-[1-9]/.test(tr)) fail('teleprompter did not scroll: ' + tr);
 await page.keyboard.press('Escape');
 ok('teleprompter scrolls in the studio');
 
-// 3. Room: open in the studio, watch in a second browser.
+// 3. Room: open in the studio (English), watch in a second browser (Portuguese, so the translation is checked too).
 await page.locator('#bLive').click();
 await page.locator('#rOpen').click();
 await page.waitForFunction(() => /^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(document.getElementById('rCode').textContent), null, { timeout: 30000 }).catch(() => fail('room did not open'));
@@ -50,7 +49,7 @@ const ctx2 = await browser.newContext({ locale: 'pt-BR' });
 await ctx2.addInitScript(() => { try { localStorage.setItem('kastel.lang', 'pt'); } catch (e) {} });
 const viewer = await ctx2.newPage(); watch(viewer, 'watch');
 await viewer.goto(new URL('watch#' + code, BASE).href);
-await viewer.waitForFunction(() => document.getElementById('st').textContent === 'Live', null, { timeout: 45000 }).catch(async () => fail('viewer state: ' + await viewer.locator('#st').textContent() + ' / ' + await viewer.locator('#err').textContent()));
+await viewer.waitForFunction(() => document.getElementById('st').textContent === 'Ao vivo', null, { timeout: 45000 }).catch(async () => fail('viewer state: ' + await viewer.locator('#st').textContent() + ' / ' + await viewer.locator('#err').textContent()));
 await viewer.waitForFunction(() => { const v = document.getElementById('vid'); return v.videoWidth > 0 && v.currentTime > 0.5; }, null, { timeout: 20000 }).catch(() => fail('no video frames'));
 const sec = await viewer.locator('#sec').textContent();
 const size = await viewer.locator('#vid').evaluate(v => v.videoWidth + 'x' + v.videoHeight);
@@ -66,12 +65,12 @@ const v2 = await ctx2.newPage(); watch(v2, 'watch2');
 await v2.goto(new URL('watch', BASE).href);
 await v2.locator('#code').fill('AAAA-BBBB-CCCC');
 await v2.locator('#go').click();
-await v2.waitForFunction(() => /Room not found/.test(document.getElementById('err').textContent), null, { timeout: 30000 }).catch(async () => fail('wrong code: ' + await v2.locator('#err').textContent()));
+await v2.waitForFunction(() => /Sala não encontrada/.test(document.getElementById('err').textContent), null, { timeout: 30000 }).catch(async () => fail('wrong code: ' + await v2.locator('#err').textContent()));
 ok('unknown code says the room was not found');
 
 // 5. Close the room: the viewer sees it ended.
 await page.locator('#rClose').click();
-await viewer.waitForFunction(() => /ended|failed|unstable/i.test(document.getElementById('st').textContent), null, { timeout: 20000 }).catch(async () => fail('viewer after close: ' + await viewer.locator('#st').textContent()));
+await viewer.waitForFunction(() => /encerrada|falhou|instável/i.test(document.getElementById('st').textContent), null, { timeout: 20000 }).catch(async () => fail('viewer after close: ' + await viewer.locator('#st').textContent()));
 ok('closing the room ends it for the viewer');
 
 // 6. Legal pages and anti-framing.
