@@ -59,171 +59,171 @@
 </svg>
 
 <header>
-  <a class="logo" href="home" title="Início"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V9h4v4h4V9h4v4h4V9h4v4h4v15z" fill="currentColor"/><circle cx="16" cy="21" r="3.6" fill="#ff3b2f"/></svg>Kastel</a>
-  <div class="tc" title="Tempo de gravação"><i></i><span id="tc">00:00</span></div>
-  <span class="live"><svg class="i"><use href="#i-bc"/></svg><span id="liveTxt">Ao vivo</span></span>
+  <a class="logo" href="home" title="Home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V9h4v4h4V9h4v4h4V9h4v4h4v15z" fill="currentColor"/><circle cx="16" cy="21" r="3.6" fill="#ff3b2f"/></svg>Kastel</a>
+  <div class="tc" title="Recording time"><i></i><span id="tc">00:00</span></div>
+  <span class="live"><svg class="i"><use href="#i-bc"/></svg><span id="liveTxt">Live</span></span>
   <div class="sp"></div>
-  <button class="go" id="bRec" title="Gravar (Alt+R)"><svg class="i"><use href="#i-play"/></svg><span id="recTxt">Gravar</span></button>
-  <button id="bPause" class="ib" title="Pausar / continuar (Alt+P)" disabled><svg class="i"><use href="#i-pause"/></svg></button>
-  <button id="bMark" class="ib" title="Marcador de capítulo (Alt+B)" disabled><svg class="i"><use href="#i-flag"/></svg></button>
-  <button id="bShot" class="ib" title="Foto do programa em PNG (Alt+S)"><svg class="i"><use href="#i-shot"/></svg></button>
-  <button id="bMini" class="ib" title="Mini controles flutuantes"><svg class="i"><use href="#i-pip"/></svg></button>
+  <button class="go" id="bRec" title="Record (Alt+R)"><svg class="i"><use href="#i-play"/></svg><span id="recTxt">Record</span></button>
+  <button id="bPause" class="ib" title="Pause / resume (Alt+P)" disabled><svg class="i"><use href="#i-pause"/></svg></button>
+  <button id="bMark" class="ib" title="Chapter marker (Alt+B)" disabled><svg class="i"><use href="#i-flag"/></svg></button>
+  <button id="bShot" class="ib" title="Program snapshot as PNG (Alt+S)"><svg class="i"><use href="#i-shot"/></svg></button>
+  <button id="bMini" class="ib" title="Floating mini controls"><svg class="i"><use href="#i-pip"/></svg></button>
   <button id="bTp" title="Teleprompter (Alt+T)"><svg class="i"><use href="#i-tp"/></svg><span class="lbl">Teleprompter</span></button>
-  <button id="bLive"><svg class="i"><use href="#i-bc"/></svg><span class="lbl">Transmitir</span></button>
-  <button id="bLib"><svg class="i"><use href="#i-lib"/></svg><span class="lbl">Biblioteca</span></button>
+  <button id="bLive"><svg class="i"><use href="#i-bc"/></svg><span class="lbl">Broadcast</span></button>
+  <button id="bLib"><svg class="i"><use href="#i-lib"/></svg><span class="lbl">Library</span></button>
   <span id="dlApp"></span>
-  <button id="bHelp" class="ib" title="Atalhos (?)"><svg class="i"><use href="#i-help"/></svg></button>
+  <button id="bHelp" class="ib" title="Shortcuts (?)"><svg class="i"><use href="#i-help"/></svg></button>
   <span id="lang"></span>
 </header>
 
 
 <main class="studio">
   <div class="col">
-    <section class="pn" aria-label="Cenas">
-      <div class="hd"><h2>Cenas</h2>
-        <button id="scDup" title="Duplicar cena"><svg class="i"><use href="#i-dup"/></svg></button>
-        <button id="scDel" title="Excluir cena"><svg class="i"><use href="#i-del"/></svg></button>
-        <button id="scAdd" title="Nova cena"><svg class="i"><use href="#i-plus"/></svg></button></div>
+    <section class="pn" aria-label="Scenes">
+      <div class="hd"><h2>Scenes</h2>
+        <button id="scDup" title="Duplicate scene"><svg class="i"><use href="#i-dup"/></svg></button>
+        <button id="scDel" title="Delete scene"><svg class="i"><use href="#i-del"/></svg></button>
+        <button id="scAdd" title="New scene"><svg class="i"><use href="#i-plus"/></svg></button></div>
       <ul class="ls" id="scList"></ul>
-      <p class="hint">Clique duas vezes para renomear. Troque com <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>9</kbd>.</p>
+      <p class="hint">Double-click to rename. Switch with <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>9</kbd>.</p>
     </section>
-    <section class="pn" aria-label="Fontes">
-      <div class="hd"><h2>Fontes da cena</h2>
-        <button id="srUp" title="Subir camada"><svg class="i"><use href="#i-up"/></svg></button>
-        <button id="srDn" title="Descer camada"><svg class="i"><use href="#i-dn"/></svg></button>
-        <button id="srAdd" title="Adicionar fonte"><svg class="i"><use href="#i-plus"/></svg></button></div>
+    <section class="pn" aria-label="Sources">
+      <div class="hd"><h2>Scene sources</h2>
+        <button id="srUp" title="Move layer up"><svg class="i"><use href="#i-up"/></svg></button>
+        <button id="srDn" title="Move layer down"><svg class="i"><use href="#i-dn"/></svg></button>
+        <button id="srAdd" title="Add source"><svg class="i"><use href="#i-plus"/></svg></button></div>
       <ul class="ls" id="srList"></ul>
-      <p class="hint">Arraste para mudar a ordem das camadas: o que está no topo da lista aparece por cima.</p>
+      <p class="hint">Drag to reorder layers: what&#39;s at the top of the list is drawn on top.</p>
     </section>
     <section class="pn" aria-label="Slides" id="slPn" hidden>
-      <h2>Slides desta cena</h2>
+      <h2>Slides in this scene</h2>
       <div id="slCtl"></div>
-      <p class="hint">No modo manual, avance com <kbd>←</kbd> <kbd>→</kbd> ou com um passador de slides (PageUp/PageDown).</p>
+      <p class="hint">In manual mode, advance with <kbd>←</kbd> <kbd>→</kbd> or with a presentation clicker (PageUp/PageDown).</p>
     </section>
-    <section class="pn" aria-label="Anúncios" id="adsPn" hidden>
-      <h2>Anúncios desta cena</h2>
+    <section class="pn" aria-label="Ads" id="adsPn" hidden>
+      <h2>Ads in this scene</h2>
       <div class="ads" id="adsList"></div>
-      <p class="hint">Clique para mostrar ou esconder. Atalho: <kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>9</kbd>.</p>
+      <p class="hint">Click to show or hide. Shortcut: <kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>9</kbd>.</p>
     </section>
-    <section class="pn" aria-label="Modelos">
-      <h2>Modelos prontos</h2>
+    <section class="pn" aria-label="Templates">
+      <h2>Templates</h2>
       <div class="tpl">
-        <button data-tpl="tut"><b>Tutorial de tela</b><span>Tela + câmera redonda</span></button>
-        <button data-tpl="aula"><b>Aula com slides</b><span>Slides + câmera hexagonal</span></button>
-        <button data-tpl="podcast"><b>Podcast</b><span>2 câmeras com moldura</span></button>
-        <button data-tpl="vlog"><b>Vlog</b><span>Câmera + música + anúncio</span></button>
+        <button data-tpl="tut"><b>Screen tutorial</b><span>Screen + round camera</span></button>
+        <button data-tpl="aula"><b>Lesson with slides</b><span>Slides + hexagon camera</span></button>
+        <button data-tpl="podcast"><b>Podcast</b><span>2 framed cameras</span></button>
+        <button data-tpl="vlog"><b>Vlog</b><span>Camera + music + ad</span></button>
       </div>
-      <button class="tplall" data-tpl="all"><svg class="i"><use href="#i-plus"/></svg>Ver todos os 15 modelos</button>
-      <p class="hint">Cada modelo cria uma cena nova. Nada do que você já montou é apagado.</p>
+      <button class="tplall" data-tpl="all"><svg class="i"><use href="#i-plus"/></svg>See all 15 templates</button>
+      <p class="hint">Each template creates a new scene. Nothing you&#39;ve built is deleted.</p>
     </section>
   </div>
 
   <div class="center">
     <div class="stagew"><div class="stage" id="stage">
-      <canvas id="pgm" width="1920" height="1080" aria-label="Monitor de programa"></canvas>
+      <canvas id="pgm" width="1920" height="1080" aria-label="Program monitor"></canvas>
       <canvas id="ui"></canvas>
-      <span class="tag" id="tag">PROGRAMA</span>
+      <span class="tag" id="tag">PROGRAM</span>
     </div></div>
-    <div class="tools" role="toolbar" aria-label="Ferramentas de anotação">
-      <button class="ib" data-tool="sel" aria-pressed="true" title="Selecionar e mover (V)"><svg class="i"><use href="#i-cur"/></svg></button>
-      <button class="ib" data-tool="pen" title="Caneta (D)"><svg class="i"><use href="#i-pen"/></svg></button>
-      <button class="ib" data-tool="hl" title="Marca-texto (H)"><svg class="i"><use href="#i-hl"/></svg></button>
-      <button class="ib" data-tool="arrow" title="Seta (A)"><svg class="i"><use href="#i-arr"/></svg></button>
-      <button class="ib" data-tool="rect" title="Retângulo (Q)"><svg class="i"><use href="#i-rect"/></svg></button>
-      <button class="ib" data-tool="ell" title="Elipse (O)"><svg class="i"><use href="#i-ell"/></svg></button>
+    <div class="tools" role="toolbar" aria-label="Annotation tools">
+      <button class="ib" data-tool="sel" aria-pressed="true" title="Select and move (V)"><svg class="i"><use href="#i-cur"/></svg></button>
+      <button class="ib" data-tool="pen" title="Pen (D)"><svg class="i"><use href="#i-pen"/></svg></button>
+      <button class="ib" data-tool="hl" title="Highlighter (H)"><svg class="i"><use href="#i-hl"/></svg></button>
+      <button class="ib" data-tool="arrow" title="Arrow (A)"><svg class="i"><use href="#i-arr"/></svg></button>
+      <button class="ib" data-tool="rect" title="Rectangle (Q)"><svg class="i"><use href="#i-rect"/></svg></button>
+      <button class="ib" data-tool="ell" title="Ellipse (O)"><svg class="i"><use href="#i-ell"/></svg></button>
       <button class="ib" data-tool="laser" title="Laser (L)"><svg class="i"><use href="#i-las"/></svg></button>
-      <button class="ib" data-tool="eraser" title="Borracha (E)"><svg class="i"><use href="#i-era"/></svg></button>
-      <button class="ib" data-tool="zoom" title="Zoom: arraste uma área (Z). Esc volta"><svg class="i"><use href="#i-zoom"/></svg></button>
+      <button class="ib" data-tool="eraser" title="Eraser (E)"><svg class="i"><use href="#i-era"/></svg></button>
+      <button class="ib" data-tool="zoom" title="Zoom: drag an area (Z). Esc goes back"><svg class="i"><use href="#i-zoom"/></svg></button>
       <span class="sep"></span>
       <span id="sws" class="row"></span>
-      <label>Espessura<input type="range" id="tSize" min="2" max="40" value="8"></label>
-      <label class="ck"><input type="checkbox" id="tFade">Desvanecer</label>
+      <label>Thickness<input type="range" id="tSize" min="2" max="40" value="8"></label>
+      <label class="ck"><input type="checkbox" id="tFade">Fade out</label>
       <span class="sep"></span>
-      <button class="ib" id="tUndo" title="Desfazer (Ctrl+Z)"><svg class="i"><use href="#i-undo"/></svg></button>
-      <button class="ib" id="tClr" title="Limpar desenhos (Shift+C)"><svg class="i"><use href="#i-clr"/></svg></button>
+      <button class="ib" id="tUndo" title="Undo (Ctrl+Z)"><svg class="i"><use href="#i-undo"/></svg></button>
+      <button class="ib" id="tClr" title="Clear drawings (Shift+C)"><svg class="i"><use href="#i-clr"/></svg></button>
     </div>
     <div class="stat" aria-live="off">
-      <span>Compositor <b id="stFps">0</b> fps</span><span>Quadro <b id="stMs">0</b> ms</span>
-      <span>Saída <b id="stRes">1920×1080</b></span><span>Formato <b id="stFmt">—</b></span>
-      <span>Taxa <b id="stBr">—</b></span><span>Tamanho <b id="stSz">—</b></span><span>Destino <b id="stDst">Memória</b></span>
+      <span>Compositor <b id="stFps">0</b> fps</span><span>Frame time <b id="stMs">0</b> ms</span>
+      <span>Output <b id="stRes">1920×1080</b></span><span>Format <b id="stFmt">—</b></span>
+      <span>Bitrate <b id="stBr">—</b></span><span>Size <b id="stSz">—</b></span><span>Destination <b id="stDst">Memory</b></span>
     </div>
   </div>
 
   <div class="pn right">
     <div class="tabs" role="tablist">
-      <button role="tab" data-tab="props" aria-selected="true">Propriedades</button>
-      <button role="tab" data-tab="audio" aria-selected="false">Áudio</button>
-      <button role="tab" data-tab="out" aria-selected="false">Saída</button>
+      <button role="tab" data-tab="props" aria-selected="true">Properties</button>
+      <button role="tab" data-tab="audio" aria-selected="false">Audio</button>
+      <button role="tab" data-tab="out" aria-selected="false">Output</button>
     </div>
     <div class="pg on" id="pg-props"></div>
     <div class="pg" id="pg-audio">
-      <div class="row"><button id="aMic"><svg class="i"><use href="#i-mic"/></svg>Adicionar microfones</button></div>
+      <div class="row"><button id="aMic"><svg class="i"><use href="#i-mic"/></svg>Add microphones</button></div>
       <div id="mix"></div>
-      <div class="ch"><span class="nm">Mestre (vai para a gravação)</span><span></span><div class="mt"><i id="mMaster"></i></div></div>
+      <div class="ch"><span class="nm">Master (goes into the recording)</span><span></span><div class="mt"><i id="mMaster"></i></div></div>
       <div class="box">
-        <label class="ck"><input type="checkbox" id="oNs" data-o="nsup">Supressão de ruído e eco no microfone</label>
-        <label class="ck"><input type="checkbox" id="oComp" data-o="comp">Compressor no mestre (voz mais uniforme)</label>
-        <p class="hint">O áudio do sistema ou da aba vem junto quando você marca “Compartilhar áudio” ao escolher a tela. O fone de cada canal liga o retorno; deixe desligado para não gerar eco. Cada microfone tem o seu canal: troque o aparelho pela lista dentro dele.</p>
+        <label class="ck"><input type="checkbox" id="oNs" data-o="nsup">Noise and echo suppression on the microphone</label>
+        <label class="ck"><input type="checkbox" id="oComp" data-o="comp">Compressor on master (more even voice)</label>
+        <p class="hint">System or tab audio comes along when you tick “Share audio” while choosing the screen. Each channel&#39;s headphone button turns on monitoring; leave it off to avoid echo. Each microphone has its own channel: switch the device from the list inside it.</p>
       </div>
-      <div class="box" id="plBox"><h3><svg class="i"><use href="#i-music"/></svg>Playlist de músicas</h3>
-        <div class="row"><button id="plDir"><svg class="i"><use href="#i-dir"/></svg>Abrir pasta</button><button id="plFiles">Adicionar arquivos</button><button id="plWeb"><svg class="i"><use href="#i-music"/></svg>Da web</button><button id="plClear" class="ib" title="Limpar playlist"><svg class="i"><use href="#i-del"/></svg></button></div>
-        <div class="np"><b id="plNow" data-raw>Nenhuma música</b><span class="hint mono" id="plTime">0:00 / 0:00</span></div>
-        <input type="range" id="plSeek" min="0" max="1000" value="0" aria-label="Posição da música">
-        <div class="row"><button class="ib" id="plPrev" title="Anterior"><svg class="i"><use href="#i-prev"/></svg></button><button class="ib go" id="plPlay" title="Tocar / pausar"><svg class="i"><use href="#i-play"/></svg></button><button class="ib" id="plNext" title="Próxima"><svg class="i"><use href="#i-next"/></svg></button><button class="ib" id="plShuf" aria-pressed="false" title="Ordem aleatória"><svg class="i"><use href="#i-shuf"/></svg></button><button class="ib" id="plRep" aria-pressed="true" title="Repetir a playlist"><svg class="i"><use href="#i-rep"/></svg></button><button id="plShow" title="Mostra o nome da música tocando na cena atual">Mostrar na cena</button></div>
-        <label class="ck"><input type="checkbox" id="plDuck" checked>Abaixar a música quando alguém falar no microfone</label>
-        <label class="fld"><span>Volume da música durante a fala: <b id="plDuckL">25</b>%</span><input type="range" id="plDuckV" min="0" max="80" step="5" value="25"></label>
+      <div class="box" id="plBox"><h3><svg class="i"><use href="#i-music"/></svg>Music playlist</h3>
+        <div class="row"><button id="plDir"><svg class="i"><use href="#i-dir"/></svg>Open folder</button><button id="plFiles">Add files</button><button id="plWeb"><svg class="i"><use href="#i-music"/></svg>From the web</button><button id="plClear" class="ib" title="Clear playlist"><svg class="i"><use href="#i-del"/></svg></button></div>
+        <div class="np"><b id="plNow" data-raw>No song</b><span class="hint mono" id="plTime">0:00 / 0:00</span></div>
+        <input type="range" id="plSeek" min="0" max="1000" value="0" aria-label="Song position">
+        <div class="row"><button class="ib" id="plPrev" title="Previous"><svg class="i"><use href="#i-prev"/></svg></button><button class="ib go" id="plPlay" title="Play / pause"><svg class="i"><use href="#i-play"/></svg></button><button class="ib" id="plNext" title="Next"><svg class="i"><use href="#i-next"/></svg></button><button class="ib" id="plShuf" aria-pressed="false" title="Shuffle"><svg class="i"><use href="#i-shuf"/></svg></button><button class="ib" id="plRep" aria-pressed="true" title="Repeat the playlist"><svg class="i"><use href="#i-rep"/></svg></button><button id="plShow" title="Shows the playing song&#39;s name in the current scene">Show in scene</button></div>
+        <label class="ck"><input type="checkbox" id="plDuck" checked>Lower the music when someone speaks into the mic</label>
+        <label class="fld"><span>Music volume while talking: <b id="plDuckL">25</b>%</span><input type="range" id="plDuckV" min="0" max="80" step="5" value="25"></label>
         <ol class="plist" id="plList"></ol>
-        <p class="hint">Os arquivos são lidos do seu computador e não vão para a internet. Use só músicas que você tem direito de usar, principalmente em transmissões públicas.</p>
+        <p class="hint">Files are read from your computer and never go to the internet. Only use music you have the rights to, especially in public streams.</p>
       </div>
     </div>
     <div class="pg" id="pg-out">
       <div class="g2">
-        <label class="fld"><span>Resolução</span><select id="oRes" data-o="res">
+        <label class="fld"><span>Resolution</span><select id="oRes" data-o="res">
           <option value="1280x720">1280×720 (HD)</option><option value="1920x1080">1920×1080 (Full HD)</option>
           <option value="2560x1440">2560×1440 (2K)</option><option value="3840x2160">3840×2160 (4K)</option>
-          <option value="1080x1920">1080×1920 (vertical, Reels/Shorts)</option><option value="1080x1080">1080×1080 (quadrado)</option></select></label>
-        <label class="fld"><span>Quadros por segundo</span><select id="oFps" data-o="fps"><option value="24">24</option><option value="30">30</option><option value="60">60</option></select></label>
+          <option value="1080x1920">1080×1920 (vertical, Reels/Shorts)</option><option value="1080x1080">1080×1080 (square)</option></select></label>
+        <label class="fld"><span>Frames per second</span><select id="oFps" data-o="fps"><option value="24">24</option><option value="30">30</option><option value="60">60</option></select></label>
       </div>
-      <label class="fld"><span>Formato do arquivo</span><select id="oFmt" data-o="fmt"></select></label>
-      <label class="fld"><span>Vídeo: <b id="vbrL"></b> Mbps</span><input type="range" id="oVbr" data-o="vbr" min="2" max="40" step="1"></label>
-      <label class="fld"><span>Áudio: <b id="abrL"></b> kbps</span><input type="range" id="oAbr" data-o="abr" min="96" max="320" step="32"></label>
+      <label class="fld"><span>File format</span><select id="oFmt" data-o="fmt"></select></label>
+      <label class="fld"><span>Video: <b id="vbrL"></b> Mbps</span><input type="range" id="oVbr" data-o="vbr" min="2" max="40" step="1"></label>
+      <label class="fld"><span>Audio: <b id="abrL"></b> kbps</span><input type="range" id="oAbr" data-o="abr" min="96" max="320" step="32"></label>
       <div class="g2">
-        <label class="fld"><span>Contagem regressiva</span><select id="oCd" data-o="cd"><option value="0">Sem contagem</option><option value="3">3 segundos</option><option value="5">5 segundos</option><option value="10">10 segundos</option></select></label>
-        <label class="fld"><span>Parar sozinho após</span><select id="oLim" data-o="limit"><option value="0">Sem limite</option><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select></label>
-        <label class="fld"><span>Transição de cena</span><select id="oTr" data-o="trans"><option value="cut">Corte seco</option><option value="fade">Esmaecer</option><option value="slide">Deslizar</option></select></label>
-        <label class="fld"><span>Duração: <b id="tdL"></b> ms</span><input type="range" id="oTd" data-o="tdur" min="150" max="1200" step="50"></label>
+        <label class="fld"><span>Countdown</span><select id="oCd" data-o="cd"><option value="0">No countdown</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></label>
+        <label class="fld"><span>Stop automatically after</span><select id="oLim" data-o="limit"><option value="0">No limit</option><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select></label>
+        <label class="fld"><span>Scene transition</span><select id="oTr" data-o="trans"><option value="cut">Hard cut</option><option value="fade">Fade</option><option value="slide">Slide</option></select></label>
+        <label class="fld"><span>Duration: <b id="tdL"></b> ms</span><input type="range" id="oTd" data-o="tdur" min="150" max="1200" step="50"></label>
       </div>
-      <div class="box"><h3>Onde ficam as gravações</h3>
-        <p class="hint">O Kastel não guarda nada: a gravação fica só na memória desta aba até você baixar, ou vai direto para um arquivo no seu disco enquanto grava.</p>
-        <label class="ck" id="diskL"><input type="checkbox" data-o="disk">Salvar direto no disco enquanto grava (recomendado para gravações longas)</label>
-        <label class="ck"><input type="checkbox" data-o="enc">Criptografar o arquivo com senha (AES-256, gera um .kastel)</label>
-        <p class="hint">Arquivos .kastel abrem na página inicial do Kastel, com a senha. Sem a senha ninguém abre o arquivo.</p>
+      <div class="box"><h3>Where recordings go</h3>
+        <p class="hint">Kastel keeps nothing: the recording stays only in this tab&#39;s memory until you download it, or goes straight to a file on your disk while recording.</p>
+        <label class="ck" id="diskL"><input type="checkbox" data-o="disk">Save straight to disk while recording (recommended for long recordings)</label>
+        <label class="ck"><input type="checkbox" data-o="enc">Encrypt the file with a password (AES-256, creates a .kastel)</label>
+        <p class="hint">.kastel files open on the Kastel home page with the password. Without the password nobody can open them.</p>
       </div>
     </div>
   </div>
 </main>
 
 <div class="menu" id="addMenu" role="menu">
-  <button data-add="screen"><svg class="i"><use href="#i-scr"/></svg>Tela, janela ou aba</button>
-  <button data-add="camera"><svg class="i"><use href="#i-cam"/></svg>Câmera (escolher uma ou várias)</button>
-  <button data-add="mic"><svg class="i"><use href="#i-mic"/></svg>Microfone (em todas as cenas ou só nesta)</button>
-  <small>Áudio</small>
-  <button data-add="sysaudio"><svg class="i"><use href="#i-hp"/></svg>Som do computador</button>
-  <button data-add="music"><svg class="i"><use href="#i-music"/></svg>Músicas de fundo: pasta do computador</button>
-  <button data-add="musicfiles"><svg class="i"><use href="#i-music"/></svg>Músicas de fundo: arquivos</button>
-  <button data-add="webpl"><svg class="i"><use href="#i-music"/></svg>Playlist da web (links e rádios)</button>
-  <small>Imagens e vídeo</small>
-  <button data-add="image"><svg class="i"><use href="#i-img"/></svg>Imagem</button>
-  <button data-add="video"><svg class="i"><use href="#i-film"/></svg>Arquivo de vídeo</button>
-  <button data-add="slides"><svg class="i"><use href="#i-slides"/></svg>Slides de uma pasta (imagens e PDFs)</button>
-  <button data-add="pdf"><svg class="i"><use href="#i-slides"/></svg>Slides de um PDF</button>
-  <button data-add="text"><svg class="i"><use href="#i-txt"/></svg>Texto</button>
-  <button data-add="clock"><svg class="i"><use href="#i-clk"/></svg>Relógio ou cronômetro</button>
-  <button data-add="color"><svg class="i"><use href="#i-col"/></svg>Cor ou degradê</button>
-  <button data-add="bgimg"><svg class="i"><use href="#i-img"/></svg>Imagem de fundo</button>
-  <small>Anúncios (aparecem com um botão)</small>
-  <button data-add="adtext"><svg class="i"><use href="#i-txt"/></svg>Anúncio de texto</button>
-  <button data-add="adimg"><svg class="i"><use href="#i-img"/></svg>Anúncio com imagem</button>
+  <button data-add="screen"><svg class="i"><use href="#i-scr"/></svg>Screen, window or tab</button>
+  <button data-add="camera"><svg class="i"><use href="#i-cam"/></svg>Camera (pick one or more)</button>
+  <button data-add="mic"><svg class="i"><use href="#i-mic"/></svg>Microphone (all scenes or just this one)</button>
+  <small>Audio</small>
+  <button data-add="sysaudio"><svg class="i"><use href="#i-hp"/></svg>Computer audio</button>
+  <button data-add="music"><svg class="i"><use href="#i-music"/></svg>Background music: computer folder</button>
+  <button data-add="musicfiles"><svg class="i"><use href="#i-music"/></svg>Background music: files</button>
+  <button data-add="webpl"><svg class="i"><use href="#i-music"/></svg>Web playlist (links and radios)</button>
+  <small>Images and video</small>
+  <button data-add="image"><svg class="i"><use href="#i-img"/></svg>Image</button>
+  <button data-add="video"><svg class="i"><use href="#i-film"/></svg>Video file</button>
+  <button data-add="slides"><svg class="i"><use href="#i-slides"/></svg>Slides from a folder (images and PDFs)</button>
+  <button data-add="pdf"><svg class="i"><use href="#i-slides"/></svg>Slides from a PDF</button>
+  <button data-add="text"><svg class="i"><use href="#i-txt"/></svg>Text</button>
+  <button data-add="clock"><svg class="i"><use href="#i-clk"/></svg>Clock or timer</button>
+  <button data-add="color"><svg class="i"><use href="#i-col"/></svg>Color or gradient</button>
+  <button data-add="bgimg"><svg class="i"><use href="#i-img"/></svg>Background image</button>
+  <small>Ads (appear at the press of a button)</small>
+  <button data-add="adtext"><svg class="i"><use href="#i-txt"/></svg>Text ad</button>
+  <button data-add="adimg"><svg class="i"><use href="#i-img"/></svg>Image ad</button>
   <div id="addExisting"></div>
 </div>
 <input type="file" id="fImg" accept="image/*" hidden><input type="file" id="fVid" accept="video/*" hidden>
@@ -231,128 +231,128 @@
 <input type="file" id="fMusic" webkitdirectory multiple hidden><input type="file" id="fMusicFiles" accept="audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac,.webm" multiple hidden>
 
 <div class="md" id="mdLib"><div class="mdc">
-  <div class="mdh"><h2>Biblioteca</h2><span class="hint" id="libSum"></span><button class="ib" data-close title="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="mdh"><h2>Library</h2><span class="hint" id="libSum"></span><button class="ib" data-close title="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div id="player" hidden></div>
   <div class="lib" id="lib"></div>
 </div></div>
 
 <div class="md" id="mdLive"><div class="mdc">
-  <div class="mdh"><h2>Transmitir</h2><button class="ib" data-close title="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="mdh"><h2>Broadcast</h2><button class="ib" data-close title="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="tabs" role="tablist">
-    <button role="tab" data-lt="room" aria-selected="true">Sala com código</button>
+    <button role="tab" data-lt="room" aria-selected="true">Room with code</button>
     <button role="tab" data-lt="yt" aria-selected="false">YouTube</button>
-    <button role="tab" data-lt="whip" aria-selected="false">Seu servidor (WHIP)</button>
+    <button role="tab" data-lt="whip" aria-selected="false">Your server (WHIP)</button>
   </div>
   <div class="pg on" id="lt-room">
-    <div class="note"><b>Como funciona</b>Abra uma sala e mande o código ou o link para quem vai assistir. A pessoa abre o link (sem login), e pronto. A imagem vai direto do seu navegador para o dela, criptografada de ponta a ponta com uma chave que sai do código. O servidor público de sinalização (PeerJS) só apresenta os dois navegadores: ele vê um número derivado do código, nunca o código, e a negociação vai cifrada.</div>
-    <div id="roomOff" class="row"><button class="go" id="rOpen"><svg class="i"><use href="#i-bc"/></svg>Abrir sala</button></div>
+    <div class="note"><b>How it works</b>Open a room and send the code or link to whoever will watch. They open the link (no sign-in) and that&#39;s it. The picture goes straight from your browser to theirs, end-to-end encrypted with a key derived from the code. The public signalling server (PeerJS) only introduces the two browsers: it sees a number derived from the code, never the code, and the negotiation is encrypted.</div>
+    <div id="roomOff" class="row"><button class="go" id="rOpen"><svg class="i"><use href="#i-bc"/></svg>Open room</button></div>
     <div id="roomOn" hidden class="col">
-      <div class="peer"><span class="hint">Código da sala</span><b class="roomcode" id="rCode" data-raw>—</b>
-        <div class="row"><button id="rCopyCode"><svg class="i"><use href="#i-copy"/></svg>Copiar código</button><button id="rCopyLink"><svg class="i"><use href="#i-copy"/></svg>Copiar link</button><span class="st" id="rSec"></span></div></div>
-      <div class="row"><b id="rCount">Ninguém assistindo ainda</b><span class="sp"></span><button id="rKick">Desconectar todos</button><button id="rClose">Encerrar sala</button></div>
-      <p class="hint">Mande o código só para quem deve assistir: quem tem o código consegue assistir. Para trocar o código, encerre e abra outra sala. Até 50 pessoas por sala; cada uma recebe o vídeo direto do seu computador, então a sua internet precisa dar conta.</p>
+      <div class="peer"><span class="hint">Room code</span><b class="roomcode" id="rCode" data-raw>—</b>
+        <div class="row"><button id="rCopyCode"><svg class="i"><use href="#i-copy"/></svg>Copy code</button><button id="rCopyLink"><svg class="i"><use href="#i-copy"/></svg>Copy link</button><span class="st" id="rSec"></span></div></div>
+      <div class="row"><b id="rCount">Nobody watching yet</b><span class="sp"></span><button id="rKick">Disconnect everyone</button><button id="rClose">Close room</button></div>
+      <p class="hint">Send the code only to people who should watch: anyone with the code can watch. To change the code, close the room and open another. Up to 50 people per room; each one gets the video straight from your computer, so your connection needs to keep up.</p>
     </div>
   </div>
   <div class="pg" id="lt-yt">
-    <div class="note"><b>Ao vivo no seu canal do YouTube</b>No YouTube Studio, abra “Transmitir ao vivo” → “Stream”, copie a chave de transmissão e cole aqui. Navegadores não falam RTMP, então o Kastel envia o vídeo, cifrado (TLS), para um servidor de retransmissão que converte para H.264/AAC e entrega ao YouTube. O Kastel não oferece um retransmissor público: publique o seu a partir da pasta relay/ do projeto (Cloud Run ou Docker) e informe o endereço e a senha abaixo. Esse trecho não é ponta a ponta: o retransmissor processa o vídeo em memória (sem gravar) e o YouTube recebe para publicar.</div>
-    <label class="fld"><span>Servidor de ingestão</span><select id="ytUrl"></select></label>
-    <label class="fld"><span>Taxa de vídeo enviada ao YouTube</span><select id="ytBr">
-      <option value="auto">Automática (recomendada pelo YouTube)</option>
-      <option value="4500">4,5 Mbps (720p)</option><option value="6800">6,8 Mbps (1080p 30 fps)</option>
-      <option value="9000">9 Mbps (1080p 60 fps)</option><option value="12000">12 Mbps (máxima qualidade em 1080p)</option>
-      <option value="3000">3 Mbps (internet fraca)</option></select></label>
+    <div class="note"><b>Live on your YouTube channel</b>In YouTube Studio, open “Go live” → “Stream”, copy the stream key and paste it here. Browsers don&#39;t speak RTMP, so Kastel sends the video, encrypted (TLS), to a relay server that converts it to H.264/AAC and delivers it to YouTube. Kastel offers no public relay: deploy your own from the project&#39;s relay/ folder (Cloud Run or Docker) and enter its address and password below. This part isn&#39;t end-to-end: the relay processes the video in memory (without saving it) and YouTube receives it to publish.</div>
+    <label class="fld"><span>Ingest server</span><select id="ytUrl"></select></label>
+    <label class="fld"><span>Video bitrate sent to YouTube</span><select id="ytBr">
+      <option value="auto">Automatic (YouTube&#39;s recommendation)</option>
+      <option value="4500">4.5 Mbps (720p)</option><option value="6800">6.8 Mbps (1080p 30 fps)</option>
+      <option value="9000">9 Mbps (1080p 60 fps)</option><option value="12000">12 Mbps (best quality at 1080p)</option>
+      <option value="3000">3 Mbps (weak connection)</option></select></label>
     <p class="hint" id="ytBrHint"></p>
-    <p class="hint">O endereço rtmp://a.rtmp.youtube.com/live2 que o YouTube mostra usa a mesma chave: o Kastel entrega pelo RTMPS, que é a versão cifrada dele.</p>
-    <label class="fld"><span>Chave de transmissão</span><span class="row nowrap"><input type="password" id="ytKey" autocomplete="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx-xxxx-xxxx"><button class="ib" id="ytEye" type="button" title="Mostrar ou ocultar a chave"><svg class="i"><use href="#i-eye"/></svg></button></span></label>
-    <label class="ck"><input type="checkbox" id="ytRem">Lembrar a chave neste navegador (fica cifrada com AES-256 e uma chave não exportável)</label>
-    <details id="ytAdv"><summary class="hint">Servidor de retransmissão</summary>
-      <label class="fld"><span>Endereço do relay (wss://…/ws)</span><input type="url" id="ytRelay" autocomplete="off" spellcheck="false" placeholder="wss://kastel-relay-xxxx.a.run.app/ws"></label>
-      <label class="fld"><span>Senha do retransmissor</span><input type="password" id="ytTok" autocomplete="off" spellcheck="false" placeholder="RELAY_TOKEN"></label>
-      <p class="hint">Publicado a partir da pasta relay/ do projeto (Cloud Run ou qualquer servidor com Docker), com a senha na variável RELAY_TOKEN. Use só retransmissores em que você confia: eles veem o vídeo e a chave.</p>
+    <p class="hint">The rtmp://a.rtmp.youtube.com/live2 address YouTube shows uses the same key: Kastel delivers over RTMPS, its encrypted version.</p>
+    <label class="fld"><span>Stream key</span><span class="row nowrap"><input type="password" id="ytKey" autocomplete="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx-xxxx-xxxx"><button class="ib" id="ytEye" type="button" title="Show or hide the key"><svg class="i"><use href="#i-eye"/></svg></button></span></label>
+    <label class="ck"><input type="checkbox" id="ytRem">Remember the key in this browser (encrypted with AES-256 and a non-exportable key)</label>
+    <details id="ytAdv"><summary class="hint">Relay server</summary>
+      <label class="fld"><span>Relay address (wss://…/ws)</span><input type="url" id="ytRelay" autocomplete="off" spellcheck="false" placeholder="wss://kastel-relay-xxxx.a.run.app/ws"></label>
+      <label class="fld"><span>Relay password</span><input type="password" id="ytTok" autocomplete="off" spellcheck="false" placeholder="RELAY_TOKEN"></label>
+      <p class="hint">Deployed from the project&#39;s relay/ folder (Cloud Run or any server with Docker), with the password in the RELAY_TOKEN variable. Only use relays you trust: they see the video and the key.</p>
     </details>
-    <div class="row"><button class="go" id="ytGo"><svg class="i"><use href="#i-yt"/></svg>Entrar ao vivo</button><button id="ytStop" disabled>Encerrar</button><span class="st" id="ytSt"></span></div>
+    <div class="row"><button class="go" id="ytGo"><svg class="i"><use href="#i-yt"/></svg>Go live</button><button id="ytStop" disabled>End</button><span class="st" id="ytSt"></span></div>
     <p class="hint mono" id="ytStats"></p>
-    <p class="hint">O YouTube costuma levar de 10 a 30 segundos para mostrar a imagem. Qualidade: a taxa de vídeo da aba Saída (o YouTube recomenda pelo menos 3 Mbps em 720p e 5 Mbps em 1080p). Se a chave vazar, gere outra no YouTube Studio.</p>
+    <p class="hint">YouTube usually takes 10 to 30 seconds to show the picture. Quality follows the video bitrate in the Output tab (YouTube recommends at least 3 Mbps at 720p and 5 Mbps at 1080p). If the key leaks, generate a new one in YouTube Studio.</p>
   </div>
   <div class="pg" id="lt-whip">
-    <div class="note"><b>Para quem tem um servidor próprio</b>WHIP é o padrão aberto para enviar WebRTC a um servidor (MediaMTX, Janus, LiveKit, Cloudflare Stream e o próprio OBS 30+ via servidores compatíveis). Navegadores não falam RTMP; para chegar ao YouTube ou Twitch, aponte o WHIP para o seu servidor e deixe ele repassar em RTMP. A chave é usada só nesta sessão: o Kastel não salva, não registra e apaga o campo ao encerrar. Use apenas endereços https:// em que você confia.</div>
-    <label class="fld"><span>URL do endpoint WHIP</span><input type="url" id="whUrl" placeholder="https://seu-servidor.exemplo/whip/minha-sala" autocomplete="off" spellcheck="false"></label>
-    <label class="fld"><span>Token Bearer (opcional)</span><input type="password" id="whTok" autocomplete="off" spellcheck="false"></label>
-    <div class="row"><button class="go" id="whGo">Iniciar envio</button><button id="whStop" disabled>Parar</button><span class="st" id="whSt"></span></div>
+    <div class="note"><b>For those with their own server</b>WHIP is the open standard for sending WebRTC to a server (MediaMTX, Janus, LiveKit, Cloudflare Stream and OBS 30+ through compatible servers). Browsers don&#39;t speak RTMP; to reach YouTube or Twitch, point WHIP at your own server and let it relay over RTMP. The key is used only in this session: Kastel doesn&#39;t save or log it and clears the field when you stop. Only use https:// addresses you trust.</div>
+    <label class="fld"><span>WHIP endpoint URL</span><input type="url" id="whUrl" placeholder="https://your-server.example/whip/my-room" autocomplete="off" spellcheck="false"></label>
+    <label class="fld"><span>Bearer token (optional)</span><input type="password" id="whTok" autocomplete="off" spellcheck="false"></label>
+    <div class="row"><button class="go" id="whGo">Start sending</button><button id="whStop" disabled>Stop</button><span class="st" id="whSt"></span></div>
   </div>
 </div></div>
 
 <div class="md" id="mdHelp"><div class="mdc sm">
-  <div class="mdh"><h2>Atalhos de teclado</h2><button class="ib" data-close title="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="mdh"><h2>Keyboard shortcuts</h2><button class="ib" data-close title="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <table class="hk"><tbody id="hkList"></tbody></table>
-  <p class="hint row"><a href="privacidade" target="_blank">Política de Privacidade</a> · <a href="termos" target="_blank">Termos de Uso</a> · <button type="button" class="lnkbtn" id="bPlats">Mais plataformas</button></p>
-  <p class="hint">Os atalhos funcionam com a janela do Kastel em foco. Para controlar enquanto usa outro app, abra os mini controles flutuantes.</p>
+  <p class="hint row"><a href="privacy" target="_blank">Privacy Policy</a> · <a href="terms" target="_blank">Terms of Use</a> · <button type="button" class="lnkbtn" id="bPlats">More platforms</button></p>
+  <p class="hint">Shortcuts work while the Kastel window is focused. To control it while using another app, open the floating mini controls.</p>
 </div></div>
 
 <div class="md" id="mdDev"><div class="mdc sm">
-  <div class="mdh"><h2 id="devT">Escolher dispositivos</h2><button class="ib" data-close title="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="mdh"><h2 id="devT">Choose devices</h2><button class="ib" data-close title="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <p class="hint" id="devH"></p>
   <div id="devList" class="devl"></div>
-  <label class="fld" id="devScW"><span id="devScL">Adicionar na cena</span><select id="devScene"></select></label>
-  <div class="row"><button class="go" id="devOk">Adicionar</button><button data-close>Cancelar</button></div>
+  <label class="fld" id="devScW"><span id="devScL">Add to scene</span><select id="devScene"></select></label>
+  <div class="row"><button class="go" id="devOk">Add</button><button data-close>Cancel</button></div>
 </div></div>
 
 <div class="md" id="mdWeb"><div class="mdc sm">
-  <div class="mdh"><h2>Playlist da web</h2><button class="ib" data-close title="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <p class="hint">Cole links diretos de áudio (MP3, AAC, OGG, OPUS), rádios on-line ou listas M3U/PLS, um por linha. Só endereços https://. O site de origem precisa permitir acesso (CORS); muitas rádios permitem. YouTube, Spotify e serviços parecidos não deixam tocar fora do app deles.</p>
-  <textarea id="wpText" rows="6" spellcheck="false" placeholder="https://exemplo.com/musica.mp3&#10;https://radio.exemplo.com/stream&#10;https://exemplo.com/lista.m3u"></textarea>
+  <div class="mdh"><h2>Web playlist</h2><button class="ib" data-close title="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <p class="hint">Paste direct audio links (MP3, AAC, OGG, OPUS), online radios or M3U/PLS lists, one per line. https:// only. The source site must allow access (CORS); many radios do. YouTube, Spotify and similar services don&#39;t allow playback outside their own app.</p>
+  <textarea id="wpText" rows="6" spellcheck="false" placeholder="https://example.com/song.mp3&#10;https://radio.example.com/stream&#10;https://example.com/playlist.m3u"></textarea>
   <p class="err" id="wpErr" role="alert"></p>
-  <div class="row"><button class="go" id="wpGo">Adicionar à playlist</button><button id="wpFile">Abrir arquivo .m3u ou .pls</button><button data-close>Cancelar</button></div>
+  <div class="row"><button class="go" id="wpGo">Add to playlist</button><button id="wpFile">Open .m3u or .pls file</button><button data-close>Cancel</button></div>
 </div></div>
 
 <div class="md" id="mdTpl"><div class="mdc">
-  <div class="mdh"><h2>Modelos prontos</h2><button class="ib" data-close title="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <p class="hint">Escolha um modelo: ele cria uma cena nova com fundo, textos, molduras e anúncios. Depois é só indicar a tela, as câmeras, o microfone e as pastas. Tudo continua editável.</p>
+  <div class="mdh"><h2>Templates</h2><button class="ib" data-close title="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <p class="hint">Pick a template: it creates a new scene with background, text, frames and ads. Then just choose the screen, cameras, microphone and folders. Everything stays editable.</p>
   <div class="seg tplcats" id="tplCats"></div>
   <div class="tplgrid" id="tplGrid"></div>
 </div></div>
 
 <div class="md" id="mdSteps"><div class="mdc sm">
-  <div class="mdh"><h2 id="stT">Complete o modelo</h2><button class="ib" data-close title="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <p class="hint">Clique em cada passo. Pode pular o que não quiser: dá para adicionar depois pelo botão + das fontes.</p>
+  <div class="mdh"><h2 id="stT">Finish the template</h2><button class="ib" data-close title="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <p class="hint">Click each step. Skip anything you don&#39;t want: you can add it later with the sources + button.</p>
   <ol class="steps2" id="stList"></ol>
-  <div class="row"><button id="stDone" data-close>Pronto</button></div>
+  <div class="row"><button id="stDone" data-close>Done</button></div>
 </div></div>
 
 <div class="md" id="mdTp"><div class="mdc">
-  <div class="mdh"><h2>Teleprompter</h2><span class="hint" id="tpSum" data-raw></span><button class="ib" data-close title="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="mdh"><h2>Teleprompter</h2><span class="hint" id="tpSum" data-raw></span><button class="ib" data-close title="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="tpgrid">
     <div class="col">
-      <label class="fld"><span>Texto do roteiro</span><textarea id="tpText" rows="13" spellcheck="true" placeholder="Cole aqui o texto que você vai ler…"></textarea></label>
-      <div class="row"><button id="tpOpenF"><svg class="i"><use href="#i-dir"/></svg>Abrir .txt</button><button id="tpSaveF"><svg class="i"><use href="#i-dl"/></svg>Salvar .txt</button><button id="tpClear" class="ib" title="Apagar o texto"><svg class="i"><use href="#i-del"/></svg></button></div>
-      <p class="hint">Trechos entre [colchetes] aparecem em vermelho no teleprompter, como notas só para você: [PAUSA], [SORRIR], [MOSTRAR A TELA].</p>
-      <label class="ck"><input type="checkbox" id="tpRem">Lembrar o texto neste navegador</label>
+      <label class="fld"><span>Script text</span><textarea id="tpText" rows="13" spellcheck="true" placeholder="Paste the text you&#39;ll read here…"></textarea></label>
+      <div class="row"><button id="tpOpenF"><svg class="i"><use href="#i-dir"/></svg>Open .txt</button><button id="tpSaveF"><svg class="i"><use href="#i-dl"/></svg>Save .txt</button><button id="tpClear" class="ib" title="Clear the text"><svg class="i"><use href="#i-del"/></svg></button></div>
+      <p class="hint">Text in [brackets] shows in red on the teleprompter, as notes just for you: [PAUSE], [SMILE], [SHOW THE SCREEN].</p>
+      <label class="ck"><input type="checkbox" id="tpRem">Remember the text in this browser</label>
     </div>
     <div class="col">
-      <label class="fld"><span>Ritmo da rolagem</span><select id="tpMode"><option value="wpm">Por velocidade (palavras por minuto)</option><option value="dur">Por duração total do texto</option></select></label>
-      <label class="fld" id="tpWpmF"><span>Velocidade (palavras por minuto): <b id="tpWpmL" data-raw></b></span><input type="range" id="tpWpm" min="60" max="260" step="5"></label>
-      <label class="fld" id="tpDurF"><span>Duração total em segundos</span><input type="number" id="tpDur" min="10" max="3600" step="5"></label>
+      <label class="fld"><span>Scroll pace</span><select id="tpMode"><option value="wpm">By speed (words per minute)</option><option value="dur">By total duration of the text</option></select></label>
+      <label class="fld" id="tpWpmF"><span>Speed (words per minute): <b id="tpWpmL" data-raw></b></span><input type="range" id="tpWpm" min="60" max="260" step="5"></label>
+      <label class="fld" id="tpDurF"><span>Total duration in seconds</span><input type="number" id="tpDur" min="10" max="3600" step="5"></label>
       <div class="g2">
-        <label class="fld"><span>Tamanho da letra (px): <b id="tpSizeL" data-raw></b></span><input type="range" id="tpSize" min="20" max="120" step="2"></label>
-        <label class="fld"><span>Entre linhas: <b id="tpLhL" data-raw></b></span><input type="range" id="tpLh" min="1.1" max="2.2" step="0.1"></label>
-        <label class="fld"><span>Largura do texto (%): <b id="tpWidthL" data-raw></b></span><input type="range" id="tpWidth" min="40" max="100" step="2"></label>
-        <label class="fld"><span>Linha de leitura (% da altura): <b id="tpLineL" data-raw></b></span><input type="range" id="tpLine" min="10" max="60" step="2"></label>
-        <label class="fld"><span>Fonte</span><select id="tpFont"><option value="sans">Sem serifa</option><option value="serif">Com serifa (Georgia)</option><option value="mono">Monoespaçada</option></select></label>
-        <label class="fld"><span>Alinhamento</span><select id="tpAlign"><option value="left">À esquerda</option><option value="center">Centralizado</option></select></label>
+        <label class="fld"><span>Font size (px): <b id="tpSizeL" data-raw></b></span><input type="range" id="tpSize" min="20" max="120" step="2"></label>
+        <label class="fld"><span>Line spacing: <b id="tpLhL" data-raw></b></span><input type="range" id="tpLh" min="1.1" max="2.2" step="0.1"></label>
+        <label class="fld"><span>Text width (%): <b id="tpWidthL" data-raw></b></span><input type="range" id="tpWidth" min="40" max="100" step="2"></label>
+        <label class="fld"><span>Reading line (% of height): <b id="tpLineL" data-raw></b></span><input type="range" id="tpLine" min="10" max="60" step="2"></label>
+        <label class="fld"><span>Font</span><select id="tpFont"><option value="sans">Sans serif</option><option value="serif">Serif (Georgia)</option><option value="mono">Monospace</option></select></label>
+        <label class="fld"><span>Alignment</span><select id="tpAlign"><option value="left">Left</option><option value="center">Centered</option></select></label>
       </div>
-      <label class="ck"><input type="checkbox" id="tpHl">Destacar a linha de leitura</label>
-      <label class="ck"><input type="checkbox" id="tpMx">Espelhar na horizontal (vidro de teleprompter)</label>
-      <label class="ck"><input type="checkbox" id="tpMy">Inverter na vertical</label>
-      <label class="ck"><input type="checkbox" id="tpSync">Rolar junto com a gravação (começa, pausa e para com ela)</label>
-      <label class="ck"><input type="checkbox" id="tpStop">Parar a gravação quando o texto acabar</label>
+      <label class="ck"><input type="checkbox" id="tpHl">Highlight the reading line</label>
+      <label class="ck"><input type="checkbox" id="tpMx">Mirror horizontally (teleprompter glass)</label>
+      <label class="ck"><input type="checkbox" id="tpMy">Flip vertically</label>
+      <label class="ck"><input type="checkbox" id="tpSync">Scroll with the recording (starts, pauses and stops with it)</label>
+      <label class="ck"><input type="checkbox" id="tpStop">Stop recording when the text ends</label>
     </div>
   </div>
-  <div class="row"><button class="go" id="tpRecGo"><svg class="i"><use href="#i-play"/></svg>Gravar com teleprompter</button><button id="tpShow"><svg class="i"><use href="#i-tp"/></svg>Mostrar teleprompter</button><button id="tpSep"><svg class="i"><use href="#i-pip"/></svg>Abrir em outra janela</button><button data-close>Fechar</button></div>
-  <p class="hint">O teleprompter aparece só para você: ele fica fora do programa, então não entra na gravação nem na transmissão. Com ele aberto, Espaço rola ou pausa, + e − mudam a velocidade, Home volta ao início e Esc fecha. Clique no texto para pausar; arraste ou use a roda do mouse para ajustar a posição. A janela separada pode ir para outro monitor, perto da câmera.</p>
+  <div class="row"><button class="go" id="tpRecGo"><svg class="i"><use href="#i-play"/></svg>Record with teleprompter</button><button id="tpShow"><svg class="i"><use href="#i-tp"/></svg>Show teleprompter</button><button id="tpSep"><svg class="i"><use href="#i-pip"/></svg>Open in another window</button><button data-close>Close</button></div>
+  <p class="hint">Only you see the teleprompter: it stays outside the program, so it isn&#39;t recorded or streamed. While it&#39;s open, Space scrolls or pauses, + and − change the speed, Home goes back to the start and Esc closes it. Click the text to pause; drag or use the mouse wheel to adjust the position. The separate window can go to another monitor, near the camera.</p>
   <input type="file" id="tpFile" accept=".txt,.md,text/plain,text/markdown" hidden>
 </div></div>
 
-<div class="cd" id="cd"><b id="cdN">3</b><span>Esc ou clique para cancelar</span></div>
+<div class="cd" id="cd"><b id="cdN">3</b><span>Esc or click to cancel</span></div>
 <div id="toasts" aria-live="polite"></div>
 <div id="media" aria-hidden="true"></div>
 

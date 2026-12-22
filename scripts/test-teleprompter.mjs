@@ -1,5 +1,5 @@
-// Testes do teleprompter (src/teleprompter.js) em jsdom: npm run test:teleprompter
-// O jsdom não calcula layout, então alturas são simuladas; câmera, janela flutuante real e tela cheia precisam de navegador.
+// Teleprompter tests (src/teleprompter.js) in jsdom: npm run test:teleprompter
+// jsdom doesn't compute layout, so heights are simulated; the camera, a real floating window and fullscreen need a browser.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
@@ -56,21 +56,21 @@ let n = 0; const ok = m => console.log(`ok ${++n} - ${m}`);
 TP.show();
 const panel = w.document.querySelector('.tpw');
 assert.ok(panel && !panel.hidden); assert.ok(panel.hasAttribute('data-raw'));
-assert.match(panel.querySelector('.tptx').textContent, /lápis/);
+assert.match(panel.querySelector('.tptx').textContent, /pencil/);
 ok('panel opens with an empty-state hint');
 panel.querySelector('[data-a=play]').click();
 assert.ok($('mdTp').classList.contains('on'), 'play without text opens the editor');
 ok('play without text opens the editor');
 
 // 2. Typing text: render, words, cues, no HTML injection.
-const script = 'Olá, pessoal! [PAUSA] Hoje vamos aprender a gravar com o Kastel. <img src=x onerror=alert(1)> ' + 'palavra '.repeat(130);
+const script = 'Hello, everyone! [PAUSE] Today we will learn to record with Kastel. <img src=x onerror=alert(1)> ' + 'word '.repeat(130);
 $('tpText').value = script; $('tpText').dispatchEvent(new w.Event('input'));
 const st0 = TP._state();
 assert.equal(st0.words, 143, 'cue words are not counted');
 const tx = panel.querySelector('.tptx');
-assert.equal(tx.querySelectorAll('.cue').length, 1); assert.equal(tx.querySelector('.cue').textContent, '[PAUSA]');
+assert.equal(tx.querySelectorAll('.cue').length, 1); assert.equal(tx.querySelector('.cue').textContent, '[PAUSE]');
 assert.equal(tx.querySelector('img'), null, 'no HTML is created from the text');
-assert.match($('tpSum').textContent, /143 palavras · cerca de 1:01/);
+assert.match($('tpSum').textContent, /143 words · about 1:01/);
 ok('text renders with [cues] in red, no HTML injection, word count and estimate');
 
 // 3. Text is not stored unless "remember" is checked; settings are.
@@ -94,7 +94,7 @@ assert.ok(tr < 0, 'text moves up');
 key('Space'); assert.equal(TP._state().playing, false);
 const pPaused = TP._state().p; await sleep(250); assert.equal(TP._state().p, pPaused, 'stays still when paused');
 const wpm0 = TP._state().S.wpm; key('Equal', { key: '+' }); assert.equal(TP._state().S.wpm, wpm0 + 10); key('Minus', { key: '-' }); key('Minus', { key: '-' }); assert.equal(TP._state().S.wpm, wpm0 - 10);
-assert.match(panel.querySelector('.sp').textContent, /130 ppm/);
+assert.match(panel.querySelector('.sp').textContent, /130 wpm/);
 key('Home'); assert.equal(TP._state().p, 0);
 ok('scrolls in time, Space pauses/resumes, + and − change speed, Home restarts');
 
@@ -141,7 +141,7 @@ const vp = panel.querySelector('.tpvp');
 vp.dispatchEvent(new w.WheelEvent('wheel', { deltaY: 100000, bubbles: true, cancelable: true }));
 await sleep(150);
 assert.equal(TP._state().p, 1); assert.equal(TP._state().playing, false);
-assert.ok(log.toast.some(m => /a gravação para em 2 segundos/.test(m)));
+assert.ok(log.toast.some(m => /recording stops in 2 seconds/.test(m)));
 await sleep(2100);
 assert.equal(log.stop, 2, 'recording stopped after the text ended'); assert.equal(REC, false);
 $('tpStop').checked = false; $('tpStop').dispatchEvent(new w.Event('change'));
@@ -183,7 +183,7 @@ const extPanel = popDom.window.document.querySelector('.tpw.ext');
 assert.ok(extPanel, 'panel built in the other window');
 assert.ok(popDom.window.document.querySelector('style').textContent.includes('.tpw'), 'styles copied');
 assert.ok(panel.hidden, 'studio panel hidden while the other window is open');
-assert.equal(extPanel.querySelector('.tptx .cue').textContent, '[PAUSA]');
+assert.equal(extPanel.querySelector('.tptx .cue').textContent, '[PAUSE]');
 // Space inside the other window
 const ke = new popDom.window.KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true, cancelable: true });
 popDom.window.document.body.dispatchEvent(ke);
@@ -206,7 +206,7 @@ ok('dock button and Esc in the separate window');
 
 // 14. Blocked pop-up shows a message.
 w.open = () => null; $('tpSep').click(); await sleep(10);
-assert.ok(log.toast.some(m => /bloqueou a janela/.test(m)));
+assert.ok(log.toast.some(m => /blocked the window/.test(m)));
 ok('blocked pop-up gives a clear message');
 
 // 15. Alt+T toggles; Esc closes; modal open blocks Space.
@@ -219,11 +219,11 @@ ok('Alt+T opens/closes, Esc closes, Space ignored while a dialog is open');
 
 // 16. Save .txt and open .txt.
 $('tpSaveF').click(); assert.deepEqual(log.saved, ['teleprompter.txt']);
-const file = new File(['Linha 1\r\nLinha 2 [OLHAR A CÂMERA]'], 'roteiro.txt', { type: 'text/plain' });
+const file = new File(['Line 1\r\nLine 2 [LOOK AT THE CAMERA]'], 'script.txt', { type: 'text/plain' });
 Object.defineProperty($('tpFile'), 'files', { configurable: true, get: () => [file] });
 $('tpFile').dispatchEvent(new w.Event('change')); await sleep(50);
-assert.equal(TP._state().text, 'Linha 1\nLinha 2 [OLHAR A CÂMERA]');
-assert.equal($('tpText').value, 'Linha 1\nLinha 2 [OLHAR A CÂMERA]');
+assert.equal(TP._state().text, 'Line 1\nLine 2 [LOOK AT THE CAMERA]');
+assert.equal($('tpText').value, 'Line 1\nLine 2 [LOOK AT THE CAMERA]');
 ok('save and open .txt');
 
 // 17. Settings survive a reload; bad stored values are clamped.

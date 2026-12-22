@@ -1,20 +1,16 @@
-// Idiomas: inglês (padrão), português e espanhol. O texto-fonte do código é o português;
-// o dicionário traduz chamadas t() e também o texto do HTML (inclusive o gerado depois, via MutationObserver).
-import DICT0 from './i18n-dict.js';
-import DICT2 from './i18n-dict2.js';
-import DICT3 from './i18n-dict3.js';
-import DICT4 from './i18n-dict4.js';
-import DICT5 from './i18n-dict5.js';
-const DICT = { ...DICT0, ...DICT2, ...DICT3, ...DICT4, ...DICT5 };
+// Languages: English (default and source language), Portuguese (Brazil) and Spanish.
+// The source text in the code and HTML is English. The dictionary translates t() calls and the text of the
+// HTML, including text added later (through a MutationObserver). Elements marked data-raw are left alone.
+import DICT from './i18n-dict.js';
 
 export const LANGS = { en: 'English', pt: 'Português', es: 'Español' };
 export const LANG = (() => { try { const s = localStorage.getItem('kastel.lang'); if (s in LANGS) return s; } catch (e) {} return 'en'; })();
 export const LOCALE = { en: 'en-US', pt: 'pt-BR', es: 'es-ES' }[LANG];
-const IDX = { en: 0, es: 1 }[LANG];
+const IDX = { pt: 0, es: 1 }[LANG];
 
-export function t(pt, vars) {
-  let s = pt;
-  if (LANG !== 'pt') { const e = DICT[pt]; if (e && e[IDX]) s = e[IDX]; }
+export function t(en, vars) {
+  let s = en;
+  if (LANG !== 'en') { const e = DICT[en]; if (e && e[IDX]) s = e[IDX]; }
   if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
   return s;
 }
@@ -30,11 +26,11 @@ function walk(n) {
   for (const a of ATTR) { const v = n.getAttribute(a); if (v) { const nv = tr(v); if (nv !== v) n.setAttribute(a, nv); } }
   for (let c = n.firstChild; c; c = c.nextSibling) walk(c);
 }
-export function translateNode(n) { if (LANG !== 'pt') walk(n); }
+export function translateNode(n) { if (LANG !== 'en') walk(n); }
 export function startI18n() {
   document.documentElement.lang = { en: 'en', pt: 'pt-BR', es: 'es' }[LANG];
   document.title = t(document.title);
-  if (LANG === 'pt') return;
+  if (LANG === 'en') return;
   walk(document.body);
   new MutationObserver(ms => {
     for (const m of ms) {
@@ -45,7 +41,7 @@ export function startI18n() {
 }
 export function langPicker() {
   const s = document.createElement('select');
-  s.className = 'lang'; s.setAttribute('aria-label', t('Idioma'));
+  s.className = 'lang'; s.setAttribute('aria-label', t('Language'));
   s.innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${k === LANG ? 'selected' : ''}>${v}</option>`).join('');
   s.onchange = () => { try { localStorage.setItem('kastel.lang', s.value); } catch (e) {} location.reload(); };
   return s;

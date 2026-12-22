@@ -1,4 +1,4 @@
-# Retransmissor Kastel → YouTube. Imagem pequena com Node 22 e ffmpeg (com suporte a RTMPS via TLS).
+# Kastel → YouTube relay. Small image with Node 22 and ffmpeg (with RTMPS support over TLS).
 FROM node:22-bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app

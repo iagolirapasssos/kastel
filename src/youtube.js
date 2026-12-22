@@ -1,6 +1,6 @@
-// Transmissão para o YouTube pelo servidor de retransmissão (relay/). O navegador grava o programa em pedaços
-// (MediaRecorder) e envia por WebSocket seguro; o relay converte e entrega ao YouTube por RTMP/RTMPS.
-// A chave de transmissão vai só dentro da conexão cifrada (TLS) e não é guardada no servidor.
+// Streaming to YouTube through the relay server (relay/). The browser records the program in chunks
+// (MediaRecorder) and sends them over secure WebSocket; the relay converts them and delivers them to YouTube over RTMP/RTMPS.
+// The stream key only travels inside the encrypted (TLS) connection and isn't stored on the server.
 const MIMES = ['video/webm;codecs=h264,opus', 'video/webm;codecs=avc1,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus', 'video/webm', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4'];
 export const ytMime = () => MIMES.find(m => { try { return window.MediaRecorder && MediaRecorder.isTypeSupported(m); } catch (e) { return false; } }) || '';
 
@@ -20,16 +20,16 @@ export function startYouTube({ stream, relay, url, key, token, fps, vbr, abr, on
     ws.onopen = () => ws.send(JSON.stringify({ type: 'start', token: tk, url, key, fps, vbr: Math.round(vbr * 1000), abr, mime }));
     ws.onmessage = e => {
       let m; try { m = JSON.parse(e.data); } catch (x) { return; }
-      // "ready" só quer dizer que o relay aceitou; "ao vivo" só aparece quando o ffmpeg já está entregando vídeo ao YouTube.
+      // "ready" only means the relay accepted; "live" only shows once ffmpeg is already delivering video to YouTube.
       if (m.type === 'ready') { ready = true; flowing = false; t0 = t0 || Date.now(); liveSince = Date.now(); record(); state('sending');
-        clearTimeout(watch); watch = setTimeout(() => { if (!flowing && ws === sock0) { ws.fatal = true; state('error', { code: 'connect' }); try { ws.close(4000, 'sem resposta'); } catch (x) {} } }, 25000); }
+        clearTimeout(watch); watch = setTimeout(() => { if (!flowing && ws === sock0) { ws.fatal = true; state('error', { code: 'connect' }); try { ws.close(4000, 'no answer'); } catch (x) {} } }, 25000); }
       else if (m.type === 'stats') { if (!flowing && m.time >= 2) { flowing = true; tries = 0; clearTimeout(watch); state('live'); } onStats && onStats({ ...m, total: Math.round((Date.now() - t0) / 1000) }); }
       else if (m.type === 'error') { ws.fatal = ['auth', 'target', 'origin', 'limit', 'connect'].includes(m.code); state('error', m); }
     };
     ws.onclose = ev => {
       stopRec(); clearTimeout(watch);
       if (stopped) return;
-      // Conexão caiu (o Cloud Run encerra conexões depois de 60 min, redes oscilam): tenta voltar sozinho.
+      // Connection dropped (Cloud Run closes connections after 60 min, networks flicker): try to reconnect on its own.
       if (!ws.fatal && tries < 6 && (ready || tries > 0 || Date.now() - liveSince < 6e4)) { tries++; state('reconnecting'); retryT = setTimeout(connect, Math.min(8000, 1000 * tries)); return; }
       stopped = true; state('closed', { code: ev.code, reason: ev.reason });
     };
@@ -37,7 +37,7 @@ export function startYouTube({ stream, relay, url, key, token, fps, vbr, abr, on
   function record() {
     stopRec();
     mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: Math.round(Math.max(vbr * 1.5, 4) * 1e6), audioBitsPerSecond: 192000, videoKeyFrameIntervalDuration: 1000 });
-    let q = Promise.resolve(); const sock = ws; // pedaços na ordem certa, só para a conexão atual
+    let q = Promise.resolve(); const sock = ws; // chunks in the right order, only for the current connection
     mr.ondataavailable = e => {
       if (!e.data || !e.data.size) return;
       const d = e.data;

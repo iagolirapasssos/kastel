@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob: mediastream: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Kastel · Watch</title></head>
+<body>
+<header class="top"><a class="brand" href="home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V9h4v4h4V9h4v4h4V9h4v4h4v15z" fill="currentColor"/><circle cx="16" cy="21" r="3.6" fill="#ff3b2f"/></svg> Kastel</a><span class="sp"></span><span id="lang"></span></header>
+<main class="wrap">
+  <h1>Watch a broadcast</h1>
+  <form class="card" id="join">
+    <label for="code"><b>Room code</b></label>
+    <div class="row"><input type="text" id="code" class="code" placeholder="ABCD-EFGH-JK23" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" style="max-width:420px"><button class="go" type="submit" id="go">Join</button></div>
+    <p class="err" id="err" role="alert"></p>
+    <p class="hint">That&#39;s it: you don&#39;t need to send any code back. The code is also the key that decrypts the video, so it never leaves your browser.</p>
+  </form>
+  <section id="view" hidden class="card">
+    <div class="row"><span id="st" class="pill wait">Connecting…</span><span id="sec"></span><span class="sp"></span><span id="recT" hidden class="row"><span class="recdot"></span><b id="recTime" class="mono">00:00</b></span></div>
+    <div class="stage" id="stage"><video id="vid" autoplay playsinline controls></video></div>
+    <div class="row">
+      <button class="go" id="rec">Record broadcast</button>
+      <button id="fs">Fullscreen</button>
+      <button id="leave">Leave room</button>
+    </div>
+    <div id="got" hidden class="row"><span class="hint" id="gotTxt"></span><button id="dl">Download video</button><button id="dlEnc">Download encrypted (.kastel)</button><button id="discard">Discard</button></div>
+  </section>
+</main>
+<footer class="foot"><span>Kastel</span><a href="privacy">Privacy Policy</a><a href="terms">Terms of Use</a></footer>
+<script type="module" src="/src/watch.js"></script>
+</body></html>

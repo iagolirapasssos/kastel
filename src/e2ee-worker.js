@@ -1,6 +1,6 @@
-// Cifra/decifra cada quadro de mídia (AES-GCM 256) antes de entrar na rede.
-// Os primeiros bytes de cada quadro de vídeo VP8 (10 em quadros-chave, 3 nos demais) e 1 byte de áudio
-// ficam abertos para o empacotador RTP funcionar; eles entram como dados autenticados (AAD).
+// Encrypts/decrypts each media frame (AES-GCM 256) before it reaches the network.
+// The first bytes of each VP8 video frame (10 on key frames, 3 on the others) and 1 byte of audio
+// stay in the clear so the RTP packetizer works; they are included as authenticated data (AAD).
 let key = null;
 const hdr = f => f.type === undefined ? 1 : f.type === 'key' ? 10 : 3;
 async function enc(f, c) {

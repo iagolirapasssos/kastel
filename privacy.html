@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob: mediastream: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Kastel · Privacy Policy</title></head>
+<body>
+<header class="top"><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V9h4v4h4V9h4v4h4V9h4v4h4v15z" fill="currentColor"/><circle cx="16" cy="21" r="3.6" fill="#ff3b2f"/></svg> Kastel</a><span class="sp"></span><span id="lang"></span></header>
+<main class="wrap legal">
+<article data-raw data-lang="en" lang="en">
+<p class="eyebrow">Document · version 3.0 · in effect since December 22, 2026</p>
+<h1>Privacy Policy</h1>
+<p class="lead">Kastel is a screen recording and streaming studio that runs in the browser. It is free, open source and has no sign-in. This policy explains, in plain language, what happens to your data when you use the copy of Kastel published by the project's author. It follows Brazil's General Data Protection Law (LGPD, Law 13,709/2018) and Brazil's Internet Civil Framework (Law 12,965/2014).</p>
+<p class="hint">Copies of Kastel published by other people, at other addresses, are the responsibility of whoever published them.</p>
+
+<h2 id="summary">1. Summary</h2>
+<ul>
+<li><b>No account and no sign-up.</b> We don't ask for your name, email, phone number or a login.</li>
+<li><b>No server holding your data.</b> Kastel has no database. Recordings, scenes, images, music, slides and the teleprompter text stay in your browser or in the files you save.</li>
+<li><b>No ads, no trackers and no usage analytics.</b></li>
+<li><b>Room broadcasts</b> go straight from one browser to the other, end-to-end encrypted with a key derived from the room code.</li>
+</ul>
+
+<h2 id="local">2. What is kept in your browser</h2>
+<ul>
+<li><b>Preferences</b> (localStorage): language, teleprompter settings, the relay server address and the counters of recordings and broadcasts shown on the home page.</li>
+<li><b>Teleprompter text</b>, only if you tick “Remember the text in this browser”.</li>
+<li><b>YouTube key and relay password</b>, only if you ask Kastel to remember them: they are encrypted with 256-bit AES-GCM, using a “non-exportable” key kept in IndexedDB.</li>
+</ul>
+<p>None of this is sent to us. You can erase it all on the home page, under “Clear Kastel data in this browser”, or by clearing the site's data in your browser settings.</p>
+
+<h2 id="third-parties">3. Third-party services your browser reaches</h2>
+<p>Some features depend on services run by other companies. They can see your IP address and technical connection data, as with any website:</p>
+<ul>
+<li><b>Website hosting</b> (GitHub Pages or Firebase Hosting): serves Kastel's files and may keep technical access logs under GitHub's and Google's policies.</li>
+<li><b>Room signalling</b> (the public PeerJS server): introduces the host's browser to the viewers' browsers. It sees an identifier derived from the room code (never the code itself) and the IP address of each side. The connection negotiation passes through it encrypted.</li>
+<li><b>Google STUN servers</b>: help browsers find each other on the internet during room broadcasts.</li>
+<li><b>YouTube relay, if you use it</b>: a server that you (or someone you trust) publish. It receives the video and the stream key in order to deliver them to YouTube. YouTube receives the video to publish it, under its own rules.</li>
+<li><b>Links to other websites</b> (GitHub, the author's other platforms): open in another tab and follow those websites' policies.</li>
+</ul>
+
+<h2 id="security">4. How Kastel protects you</h2>
+<ul>
+<li>Video and audio are processed in your browser.</li>
+<li><code>.kastel</code> files: the password becomes a key with Argon2id and protects a random AES-256-GCM key.</li>
+<li>Rooms: every video and audio frame is encrypted with 256-bit AES-GCM on top of WebRTC's own encryption (DTLS-SRTP).</li>
+<li>The site uses a Content Security Policy (CSP) that blocks scripts from other addresses, and it won't open inside frames on other websites.</li>
+<li>The code is open: anyone can check what it does.</li>
+</ul>
+
+<h2 id="risks">5. Risks you need to know</h2>
+<p><b>No system is 100% secure</b>, and part of the protection depends on you:</p>
+<ol class="risks">
+<li><b>Compromised device.</b> Viruses, spyware or remote access tools can see the screen and hear the microphone before any encryption happens. Keep your system and browser up to date.</li>
+<li><b>Browser extensions.</b> Extensions allowed to read every website can see what shows in Kastel. Use only trusted extensions, or a browser profile with no extensions for recording.</li>
+<li><b>Fake copies.</b> Because the code is open, anyone can publish a modified copy. Use the official address given in the project's repository. Kastel never asks for your file password, a room code or your YouTube key by email or message.</li>
+<li><b>Whoever has the code sees the broadcast.</b> Anyone with the room code can watch, record it or film it with another device. Send the code only to people who should watch.</li>
+<li><b>Metadata and IP addresses.</b> With a direct connection, the people in a room can see each other's IP address, and the third-party services above see the IP address of whoever connects.</li>
+<li><b>YouTube is not end-to-end.</b> The relay has to decrypt the video to convert it, and YouTube receives everything unencrypted. If your stream key leaks, create a new one in YouTube Studio.</li>
+<li><b>Lost password, lost file.</b> There is no way to recover the password of a <code>.kastel</code> file. Use long passphrases.</li>
+<li><b>Recording in memory only.</b> If the tab closes or crashes before you download, the recording is lost. For long recordings, use “Save straight to disk”.</li>
+<li><b>Software and third-party failures.</b> Browsers, libraries and third-party services can have bugs or go offline.</li>
+</ol>
+
+<h2 id="rights">6. Your rights</h2>
+<p>Because we don't keep your personal data on our servers, there is no account to look up, correct or delete. The data in your browser is under your control. For requests about data handled by third-party services, contact them. Questions about this policy: <a href="https://github.com/iagolirapasssos/kastel/issues" target="_blank" rel="noopener noreferrer">the project's issues on GitHub</a>.</p>
+
+<h2 id="children">7. Children and teenagers</h2>
+<p>In schools, children and teenagers should use Kastel under the guidance of parents, guardians or teachers, especially for broadcasts. Kastel doesn't collect personal data from the people who use it.</p>
+
+<h2 id="changes">8. Changes to this policy</h2>
+<p>Changes are recorded in the history of the project's GitHub repository, with the version date at the top of this page.</p>
+<p class="hint">See also the <a href="terms">Terms of Use</a>.</p>
+</article>
+<article data-raw data-lang="pt" lang="pt-BR" hidden>
+<p class="eyebrow">Documento · versão 3.0 · vigente desde 22 de dezembro de 2026</p>
+<h1>Política de Privacidade</h1>
+<p class="lead">O Kastel é um estúdio de gravação e transmissão de tela que funciona no navegador. Ele é grátis, de código aberto e não tem login. Esta política explica, em linguagem direta, o que acontece com os seus dados quando você usa o Kastel publicado pelo autor do projeto. Ela segue a Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018) e o Marco Civil da Internet (Lei nº 12.965/2014).</p>
+<p class="hint">Cópias do Kastel publicadas por outras pessoas, em outros endereços, são de responsabilidade de quem as publicou.</p>
+
+<h2 id="summary">1. Resumo</h2>
+<ul>
+<li><b>Sem conta e sem cadastro.</b> Não pedimos nome, e-mail, telefone nem login.</li>
+<li><b>Sem servidor com dados seus.</b> O Kastel não tem banco de dados. Gravações, cenas, imagens, músicas, slides e o texto do teleprompter ficam no seu navegador ou nos arquivos que você salvar.</li>
+<li><b>Sem anúncios, sem rastreadores e sem estatísticas de uso.</b></li>
+<li><b>Transmissões em sala</b> vão direto de um navegador para o outro, cifradas de ponta a ponta com uma chave que sai do código da sala.</li>
+</ul>
+
+<h2 id="local">2. O que fica guardado no seu navegador</h2>
+<ul>
+<li><b>Preferências</b> (localStorage): idioma, ajustes do teleprompter, endereço do servidor de retransmissão e os contadores de gravações e transmissões mostrados na página inicial.</li>
+<li><b>Texto do teleprompter</b>, só se você marcar “Lembrar o texto neste navegador”.</li>
+<li><b>Chave do YouTube e senha do retransmissor</b>, só se você pedir para lembrar: ficam cifradas com AES-GCM de 256 bits, com uma chave “não exportável” guardada no IndexedDB.</li>
+</ul>
+<p>Nada disso é enviado para nós. Você apaga tudo na página inicial, em “Apagar os dados do Kastel neste navegador”, ou limpando os dados do site nas configurações do navegador.</p>
+
+<h2 id="third-parties">3. Serviços de terceiros que o seu navegador acessa</h2>
+<p>Algumas funções dependem de serviços de outras empresas. Eles podem ver o seu endereço IP e dados técnicos da conexão, como acontece com qualquer site:</p>
+<ul>
+<li><b>Hospedagem do site</b> (GitHub Pages ou Firebase Hosting): entrega os arquivos do Kastel e pode manter registros técnicos de acesso conforme as políticas do GitHub e do Google.</li>
+<li><b>Sinalização das salas</b> (servidor público do PeerJS): apresenta o navegador de quem transmite ao de quem assiste. Ele vê um identificador derivado do código da sala (nunca o código) e o IP de cada lado. A negociação da conexão passa cifrada.</li>
+<li><b>Servidores STUN do Google</b>: ajudam os navegadores a se encontrarem na internet nas transmissões em sala.</li>
+<li><b>Retransmissor do YouTube, se você usar</b>: é um servidor que você (ou alguém em quem você confia) publica. Ele recebe o vídeo e a chave de transmissão para entregar ao YouTube. O YouTube recebe o vídeo para publicar, conforme as regras dele.</li>
+<li><b>Links para outros sites</b> (GitHub, outras plataformas do autor): abrem em outra aba e seguem as políticas desses sites.</li>
+</ul>
+
+<h2 id="security">4. Como protegemos</h2>
+<ul>
+<li>Vídeo e áudio são processados no seu navegador.</li>
+<li>Arquivos <code>.kastel</code>: a senha vira chave com Argon2id e protege uma chave aleatória AES-256-GCM.</li>
+<li>Salas: cada quadro de vídeo e áudio é cifrado com AES-GCM de 256 bits por cima da criptografia do próprio WebRTC (DTLS-SRTP).</li>
+<li>O site usa uma política de segurança de conteúdo (CSP) que impede carregar scripts de outros endereços, e não abre dentro de molduras de outros sites.</li>
+<li>O código é aberto: qualquer pessoa pode conferir o que ele faz.</li>
+</ul>
+
+<h2 id="risks">5. Riscos que você precisa conhecer</h2>
+<p><b>Nenhum sistema é 100% seguro</b>, e parte da proteção depende de você:</p>
+<ol class="risks">
+<li><b>Dispositivo comprometido.</b> Vírus, programas espiões ou acesso remoto podem ver a tela e ouvir o microfone antes de qualquer criptografia. Mantenha sistema e navegador atualizados.</li>
+<li><b>Extensões do navegador.</b> Extensões com permissão para ler todos os sites veem o que aparece no Kastel. Use só extensões de confiança, ou um perfil do navegador sem extensões para gravar.</li>
+<li><b>Cópias falsas.</b> Como o código é aberto, qualquer pessoa pode publicar uma cópia modificada. Use o endereço oficial informado no repositório do projeto. O Kastel nunca pede a senha dos seus arquivos, o código de uma sala ou a sua chave do YouTube por e-mail ou mensagem.</li>
+<li><b>Quem tem o código vê a transmissão.</b> Qualquer pessoa com o código da sala pode assistir, gravar ou filmar com outro aparelho. Mande o código só para quem deve assistir.</li>
+<li><b>Metadados e IP.</b> Na conexão direta, os participantes de uma sala podem ver o IP uns dos outros, e os serviços de terceiros acima veem o IP de quem se conecta.</li>
+<li><b>YouTube não é ponta a ponta.</b> O retransmissor precisa decifrar o vídeo para convertê-lo, e o YouTube recebe tudo em claro. Se a sua chave de transmissão vazar, gere outra no YouTube Studio.</li>
+<li><b>Senha perdida, arquivo perdido.</b> Não existe recuperação da senha de arquivos <code>.kastel</code>. Use frases longas.</li>
+<li><b>Gravação só na memória.</b> Se a aba fechar ou travar antes de você baixar, a gravação se perde. Para gravações longas, use “Salvar direto no disco”.</li>
+<li><b>Falhas de software e de terceiros.</b> Navegadores, bibliotecas e serviços de terceiros podem ter falhas ou ficar fora do ar.</li>
+</ol>
+
+<h2 id="rights">6. Seus direitos</h2>
+<p>Como não guardamos dados pessoais seus em servidores nossos, não há cadastro para consultar, corrigir ou excluir. Os dados no seu navegador ficam sob o seu controle. Para pedidos sobre dados tratados pelos serviços de terceiros, fale com eles. Dúvidas sobre esta política: <a href="https://github.com/iagolirapasssos/kastel/issues" target="_blank" rel="noopener noreferrer">issues do projeto no GitHub</a>.</p>
+
+<h2 id="children">7. Crianças e adolescentes</h2>
+<p>Em escolas, o uso por crianças e adolescentes deve ser orientado por responsáveis ou professores, principalmente em transmissões. O Kastel não coleta dados pessoais de quem o usa.</p>
+
+<h2 id="changes">8. Mudanças nesta política</h2>
+<p>As mudanças ficam registradas no histórico do repositório do projeto no GitHub, com a data da versão no topo desta página.</p>
+<p class="hint">Veja também os <a href="terms">Termos de Uso</a>.</p>
+</article>
+<article data-raw data-lang="es" lang="es" hidden>
+<p class="eyebrow">Documento · versión 3.0 · vigente desde el 22 de diciembre de 2026</p>
+<h1>Política de Privacidad</h1>
+<p class="lead">Kastel es un estudio de grabación y transmisión de pantalla que funciona en el navegador. Es gratis, de código abierto y no tiene inicio de sesión. Esta política explica, en lenguaje claro, qué pasa con tus datos cuando usas la copia de Kastel publicada por el autor del proyecto. Sigue la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018) y el Marco Civil de Internet de Brasil (Ley 12.965/2014).</p>
+<p class="hint">Las copias de Kastel publicadas por otras personas, en otras direcciones, son responsabilidad de quien las publicó.</p>
+
+<h2 id="summary">1. Resumen</h2>
+<ul>
+<li><b>Sin cuenta y sin registro.</b> No pedimos nombre, correo, teléfono ni inicio de sesión.</li>
+<li><b>Sin servidor con tus datos.</b> Kastel no tiene base de datos. Grabaciones, escenas, imágenes, música, diapositivas y el texto del teleprompter quedan en tu navegador o en los archivos que guardes.</li>
+<li><b>Sin anuncios, sin rastreadores y sin estadísticas de uso.</b></li>
+<li><b>Las transmisiones en sala</b> van directo de un navegador al otro, cifradas de extremo a extremo con una clave que sale del código de la sala.</li>
+</ul>
+
+<h2 id="local">2. Lo que queda guardado en tu navegador</h2>
+<ul>
+<li><b>Preferencias</b> (localStorage): idioma, ajustes del teleprompter, dirección del servidor de retransmisión y los contadores de grabaciones y transmisiones de la página de inicio.</li>
+<li><b>Texto del teleprompter</b>, solo si marcas “Recordar el texto en este navegador”.</li>
+<li><b>Clave de YouTube y contraseña del retransmisor</b>, solo si pides recordarlas: quedan cifradas con AES-GCM de 256 bits, con una clave “no exportable” guardada en IndexedDB.</li>
+</ul>
+<p>Nada de esto se nos envía. Puedes borrarlo todo en la página de inicio, en “Borrar los datos de Kastel en este navegador”, o limpiando los datos del sitio en la configuración del navegador.</p>
+
+<h2 id="third-parties">3. Servicios de terceros a los que accede tu navegador</h2>
+<p>Algunas funciones dependen de servicios de otras empresas. Pueden ver tu dirección IP y datos técnicos de la conexión, como ocurre con cualquier sitio web:</p>
+<ul>
+<li><b>Alojamiento del sitio</b> (GitHub Pages o Firebase Hosting): entrega los archivos de Kastel y puede guardar registros técnicos de acceso según las políticas de GitHub y Google.</li>
+<li><b>Señalización de las salas</b> (servidor público de PeerJS): presenta el navegador de quien transmite al de quien mira. Ve un identificador derivado del código de la sala (nunca el código) y la IP de cada lado. La negociación de la conexión pasa cifrada.</li>
+<li><b>Servidores STUN de Google</b>: ayudan a los navegadores a encontrarse en internet en las transmisiones en sala.</li>
+<li><b>Retransmisor de YouTube, si lo usas</b>: un servidor que tú (o alguien de tu confianza) publica. Recibe el video y la clave de transmisión para entregarlos a YouTube. YouTube recibe el video para publicarlo, según sus propias reglas.</li>
+<li><b>Enlaces a otros sitios</b> (GitHub, otras plataformas del autor): se abren en otra pestaña y siguen las políticas de esos sitios.</li>
+</ul>
+
+<h2 id="security">4. Cómo te protege Kastel</h2>
+<ul>
+<li>El video y el audio se procesan en tu navegador.</li>
+<li>Archivos <code>.kastel</code>: la contraseña se convierte en clave con Argon2id y protege una clave aleatoria AES-256-GCM.</li>
+<li>Salas: cada cuadro de video y audio se cifra con AES-GCM de 256 bits por encima del cifrado propio de WebRTC (DTLS-SRTP).</li>
+<li>El sitio usa una política de seguridad de contenido (CSP) que impide cargar scripts de otras direcciones, y no se abre dentro de marcos de otros sitios.</li>
+<li>El código es abierto: cualquiera puede comprobar lo que hace.</li>
+</ul>
+
+<h2 id="risks">5. Riesgos que debes conocer</h2>
+<p><b>Ningún sistema es 100 % seguro</b>, y parte de la protección depende de ti:</p>
+<ol class="risks">
+<li><b>Dispositivo comprometido.</b> Virus, programas espía o acceso remoto pueden ver la pantalla y oír el micrófono antes de cualquier cifrado. Mantén el sistema y el navegador actualizados.</li>
+<li><b>Extensiones del navegador.</b> Las extensiones con permiso para leer todos los sitios ven lo que aparece en Kastel. Usa solo extensiones de confianza, o un perfil del navegador sin extensiones para grabar.</li>
+<li><b>Copias falsas.</b> Como el código es abierto, cualquiera puede publicar una copia modificada. Usa la dirección oficial que indica el repositorio del proyecto. Kastel nunca pide la contraseña de tus archivos, el código de una sala ni tu clave de YouTube por correo o mensaje.</li>
+<li><b>Quien tiene el código ve la transmisión.</b> Cualquier persona con el código de la sala puede mirarla, grabarla o filmarla con otro aparato. Envía el código solo a quien deba mirar.</li>
+<li><b>Metadatos e IP.</b> En la conexión directa, los participantes de una sala pueden ver la IP de los demás, y los servicios de terceros de arriba ven la IP de quien se conecta.</li>
+<li><b>YouTube no es de extremo a extremo.</b> El retransmisor tiene que descifrar el video para convertirlo, y YouTube lo recibe todo sin cifrar. Si tu clave de transmisión se filtra, genera otra en YouTube Studio.</li>
+<li><b>Contraseña perdida, archivo perdido.</b> No hay forma de recuperar la contraseña de un archivo <code>.kastel</code>. Usa frases largas.</li>
+<li><b>Grabación solo en memoria.</b> Si la pestaña se cierra o se bloquea antes de descargar, la grabación se pierde. Para grabaciones largas, usa “Guardar directo en el disco”.</li>
+<li><b>Fallos de software y de terceros.</b> Navegadores, bibliotecas y servicios de terceros pueden tener fallos o dejar de funcionar.</li>
+</ol>
+
+<h2 id="rights">6. Tus derechos</h2>
+<p>Como no guardamos tus datos personales en servidores nuestros, no hay cuenta que consultar, corregir o borrar. Los datos de tu navegador quedan bajo tu control. Para pedidos sobre datos tratados por servicios de terceros, habla con ellos. Dudas sobre esta política: <a href="https://github.com/iagolirapasssos/kastel/issues" target="_blank" rel="noopener noreferrer">issues del proyecto en GitHub</a>.</p>
+
+<h2 id="children">7. Niños y adolescentes</h2>
+<p>En las escuelas, los niños y adolescentes deben usar Kastel con la orientación de sus padres, tutores o docentes, sobre todo en transmisiones. Kastel no recoge datos personales de quien lo usa.</p>
+
+<h2 id="changes">8. Cambios en esta política</h2>
+<p>Los cambios quedan registrados en el historial del repositorio del proyecto en GitHub, con la fecha de la versión arriba de esta página.</p>
+<p class="hint">Consulta también los <a href="terms">Términos de Uso</a>.</p>
+</article>
+</main>
+<footer class="foot"><a href="./">Kastel</a><a href="privacy">Privacy Policy</a><a href="terms">Terms of Use</a></footer>
+<script type="module" src="/src/legal.js"></script>
+</body></html>

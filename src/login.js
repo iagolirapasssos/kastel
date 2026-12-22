@@ -1,5 +1,5 @@
 import './guard.js';
-// Página de apresentação (pública). O Kastel não tem login: os botões levam direto para a página inicial.
+// Landing page (public). Kastel has no sign-in: the buttons go straight to the home page.
 import './fonts.js';
 import './base.css';
 import { mountPlatforms } from './platforms.js';

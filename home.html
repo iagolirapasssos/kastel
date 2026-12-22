@@ -1,50 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob: mediastream: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Kastel · Início</title></head>
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob: mediastream: https:; connect-src 'self' https: wss:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Kastel · Home</title></head>
 <body>
 <header class="top"><a class="brand" href="home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V9h4v4h4V9h4v4h4V9h4v4h4v15z" fill="currentColor"/><circle cx="16" cy="21" r="3.6" fill="#ff3b2f"/></svg> Kastel</a><span class="sp"></span><span id="dlApp"></span><span id="lang"></span></header>
 <main class="wrap">
   <section class="welcome">
     <div>
       <p class="eyebrow" id="when"></p>
-      <h1 id="hello">Olá!</h1>
-      <p class="lead">O que vamos criar hoje? Monte sua cena, grave em alta qualidade ou entre ao vivo.</p>
+      <h1 id="hello">Hello!</h1>
+      <p class="lead">What are we making today? Build your scene, record in high quality or go live.</p>
     </div>
-    <div class="mystats" id="mystats" aria-label="Seu uso">
-      <div><b id="sRecs">0</b><span>gravações</span></div><div><b id="sHours">0</b><span>horas gravadas</span></div><div><b id="sLives">0</b><span>transmissões</span></div>
+    <div class="mystats" id="mystats" aria-label="Your usage">
+      <div><b id="sRecs">0</b><span>recordings</span></div><div><b id="sHours">0</b><span>hours recorded</span></div><div><b id="sLives">0</b><span>streams</span></div>
     </div>
   </section>
 
   <div class="tiles big3">
-    <a class="tile main" href="studio"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Abrir o estúdio</b><p>Cenas, várias câmeras e microfones, música, slides, desenho e zoom. Grave ou transmita.</p><span class="arrow">→</span></a>
-    <a class="tile" href="studio#youtube"><span class="ic yt"><svg class="i" viewBox="0 0 24 24"><path d="M2 8.5c0-2 1.6-3.5 3.5-3.5h13C20.4 5 22 6.5 22 8.5v7c0 2-1.6 3.5-3.5 3.5h-13C3.6 19 2 17.5 2 15.5z"/><path d="m10 9 5 3-5 3z"/></svg></span><b>Ao vivo no YouTube</b><p>Cole a chave de transmissão do YouTube Studio e entre no ar pelo seu canal.</p><span class="arrow">→</span></a>
-    <a class="tile" href="assistir"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Assistir uma transmissão</b><p>Digite o código da sala que você recebeu. Dá para gravar o que está assistindo.</p><span class="arrow">→</span></a>
+    <a class="tile main" href="studio"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Open the studio</b><p>Scenes, several cameras and mics, music, slides, drawing and zoom. Record or stream.</p><span class="arrow">→</span></a>
+    <a class="tile" href="studio#youtube"><span class="ic yt"><svg class="i" viewBox="0 0 24 24"><path d="M2 8.5c0-2 1.6-3.5 3.5-3.5h13C20.4 5 22 6.5 22 8.5v7c0 2-1.6 3.5-3.5 3.5h-13C3.6 19 2 17.5 2 15.5z"/><path d="m10 9 5 3-5 3z"/></svg></span><b>Live on YouTube</b><p>Paste the stream key from YouTube Studio and go live on your channel.</p><span class="arrow">→</span></a>
+    <a class="tile" href="watch"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Watch a broadcast</b><p>Type the room code you received. You can record what you&#39;re watching.</p><span class="arrow">→</span></a>
   </div>
 
   <section class="tips">
-    <div><b>Dica rápida</b><p id="tip"></p></div><button id="nextTip" class="ib" title="Outra dica" aria-label="Outra dica">↻</button>
+    <div><b>Quick tip</b><p id="tip"></p></div><button id="nextTip" class="ib" title="Another tip" aria-label="Another tip">↻</button>
   </section>
 
   <div class="grid2">
     <section class="card" aria-labelledby="decT">
-      <h2 id="decT">Abrir gravação criptografada</h2>
-      <p class="hint">Arquivos .kastel são abertos aqui, no seu navegador, com a senha usada ao salvar. Nada é enviado para a internet.</p>
-      <label class="drop"><input type="file" id="dFile" accept=".kastel,application/octet-stream"><span id="dName">Escolher arquivo .kastel</span></label>
-      <input type="password" id="dPw" placeholder="Senha do arquivo" autocomplete="off">
-      <div class="row"><button class="go" id="dGo">Abrir</button><span class="hint" id="dSt"></span></div>
+      <h2 id="decT">Open an encrypted recording</h2>
+      <p class="hint">.kastel files are opened here, in your browser, with the password used when saving. Nothing is sent to the internet.</p>
+      <label class="drop"><input type="file" id="dFile" accept=".kastel,application/octet-stream"><span id="dName">Choose a .kastel file</span></label>
+      <input type="password" id="dPw" placeholder="File password" autocomplete="off">
+      <div class="row"><button class="go" id="dGo">Open</button><span class="hint" id="dSt"></span></div>
       <p class="err" id="dErr" role="alert"></p>
-      <div id="dOut" hidden class="col"><video class="player" id="dVid" controls playsinline></video><div class="row"><button id="dDl">Baixar vídeo sem criptografia</button></div></div>
+      <div id="dOut" hidden class="col"><video class="player" id="dVid" controls playsinline></video><div class="row"><button id="dDl">Download unencrypted video</button></div></div>
     </section>
     <section class="card" aria-labelledby="dataT">
-      <h2 id="dataT">Seus dados ficam com você</h2>
-      <p class="hint">O Kastel é grátis, não tem login e não tem servidor com dados de quem usa. Gravações, cenas, músicas e slides ficam só neste navegador ou nos arquivos que você salvar.</p>
-      <p class="hint">Este navegador guarda apenas preferências (idioma, ajustes do teleprompter), estes contadores e, se você pedir, a chave do YouTube cifrada.</p>
-      <div class="row"><button id="wipe">Apagar os dados do Kastel neste navegador</button></div>
+      <h2 id="dataT">Your data stays with you</h2>
+      <p class="hint">Kastel is free, has no sign-in and no server holding anyone&#39;s data. Recordings, scenes, music and slides stay in this browser or in the files you save.</p>
+      <p class="hint">This browser only keeps preferences (language, teleprompter settings), these counters and, if you ask, your encrypted YouTube key.</p>
+      <div class="row"><button id="wipe">Clear Kastel data in this browser</button></div>
       <p class="err" id="meErr" role="alert"></p>
-      <p class="hint"><a href="privacidade">Política de Privacidade</a> · <a href="termos">Termos de Uso</a> · <a href="privacidade#riscos">Riscos que você precisa conhecer</a></p>
+      <p class="hint"><a href="privacy">Privacy Policy</a> · <a href="terms">Terms of Use</a> · <a href="privacy#riscos">Risks you need to know</a></p>
     </section>
   </div>
 </main>
-<footer class="foot"><span>Kastel</span><a href="privacidade">Política de Privacidade</a><a href="termos">Termos de Uso</a></footer>
+<footer class="foot"><span>Kastel</span><a href="privacy">Privacy Policy</a><a href="terms">Terms of Use</a></footer>
 <script type="module" src="/src/home.js"></script>
 </body></html>

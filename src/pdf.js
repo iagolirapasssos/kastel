@@ -1,5 +1,5 @@
-// PDFs como slides: cada página é desenhada na hora, no navegador, com o pdf.js (o arquivo não sai do computador).
-// A biblioteca só é baixada quando alguém escolhe um PDF.
+// PDFs as slides: each page is drawn on demand, in the browser, with pdf.js (the file never leaves the computer).
+// The library is only downloaded when someone picks a PDF.
 let lib = null;
 async function pdfjs() {
   if (lib) return lib;
@@ -7,7 +7,7 @@ async function pdfjs() {
   m.GlobalWorkerOptions.workerSrc = w.default;
   return (lib = m);
 }
-// Arquivos de apoio em public/pdfjs, relativos à página (funciona na raiz do domínio ou numa subpasta, como no GitHub Pages).
+// Support files in public/pdfjs, relative to the page (works at a domain's root or in a subfolder, as on GitHub Pages).
 const asset = p => new URL('pdfjs/' + p, document.baseURI).href;
 export const isPdf = f => f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''));
 export async function openPdf(file) {
@@ -18,7 +18,7 @@ export async function openPdf(file) {
     cMapUrl: asset('cmaps/'), cMapPacked: true, standardFontDataUrl: asset('standard_fonts/'), wasmUrl: asset('wasm/'), iccUrl: asset('iccs/')
   }).promise;
 }
-// Desenha a página cabendo em maxW × maxH (a resolução de saída do estúdio), com fundo branco.
+// Draws the page to fit maxW × maxH (the studio's output resolution), on a white background.
 export async function renderPage(doc, n, maxW, maxH) {
   const page = await doc.getPage(n);
   const v1 = page.getViewport({ scale: 1 });

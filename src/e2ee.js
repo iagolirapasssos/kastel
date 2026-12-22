@@ -1,4 +1,4 @@
-// Detecta a API de transformação de quadros do navegador e liga o worker de criptografia.
+// Detects the browser's frame transform API and starts the encryption worker.
 export const E2EE_MODE = typeof window.RTCRtpScriptTransform === 'function' ? 'script'
   : (window.RTCRtpSender && 'createEncodedStreams' in RTCRtpSender.prototype) ? 'legacy' : null;
 export const pcExtra = () => (E2EE_MODE === 'legacy' ? { encodedInsertableStreams: true } : {});
@@ -13,7 +13,7 @@ export function makeCrypter(rawKey) {
     close() { w.terminate(); }
   };
 }
-// VP8 primeiro: o formato dos quadros cifrados depende do cabeçalho VP8.
+// VP8 first: the format of the encrypted frames depends on the VP8 header.
 export function preferVP8(t) {
   try {
     const caps = RTCRtpReceiver.getCapabilities('video');

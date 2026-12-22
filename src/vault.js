@@ -1,7 +1,7 @@
-// Cofre local para segredos pequenos (como a chave de transmissão do YouTube), só quando a pessoa pede para lembrar.
-// O texto fica cifrado (AES-GCM 256) no localStorage; a chave que decifra é gerada aqui como NÃO exportável e
-// guardada no IndexedDB como objeto CryptoKey, então nem o próprio site consegue ler os bytes dela.
-// Protege contra quem copia os arquivos do navegador; não protege contra malware no computador ou extensões maliciosas.
+// Local vault for small secrets (like the YouTube stream key), only when the person asks to remember them.
+// The text is kept encrypted (AES-GCM 256) in localStorage; the key that decrypts it is generated here as NON-exportable and
+// stored in IndexedDB as a CryptoKey object, so not even the site itself can read its bytes.
+// Protects against someone copying the browser's files; doesn't protect against malware on the computer or malicious extensions.
 const DB = 'kastel-vault', ST = 'keys', KID = 'k1';
 function idb() {
   return new Promise((res, rej) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(ST); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });

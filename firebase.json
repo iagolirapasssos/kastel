@@ -78,18 +78,18 @@
         "type": 301
       },
       {
-        "source": "/watch",
-        "destination": "/assistir",
+        "source": "/assistir",
+        "destination": "/watch",
         "type": 301
       },
       {
-        "source": "/privacy",
-        "destination": "/privacidade",
+        "source": "/privacidade",
+        "destination": "/privacy",
         "type": 301
       },
       {
-        "source": "/terms",
-        "destination": "/termos",
+        "source": "/termos",
+        "destination": "/terms",
         "type": 301
       }
     ]

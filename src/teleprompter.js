@@ -1,8 +1,8 @@
-// Teleprompter do Kastel, trazido do TelePrompter Pro (github.com/iagolirapasssos/TelePrompter-Pro):
-// texto que rola sozinho no tempo certo, linha de leitura destacada, Espaço para pausar, preferências lembradas
-// e rolagem junto com a gravação. Aqui ele ganha velocidade em palavras por minuto, espelho para vidro de
-// teleprompter, janela flutuante e notas [entre colchetes].
-// O teleprompter é só para quem fala: fica fora do canvas do programa, então não entra na gravação nem na transmissão.
+// Kastel's teleprompter, brought over from TelePrompter Pro (github.com/iagolirapasssos/TelePrompter-Pro):
+// text that scrolls by itself at the right pace, a highlighted reading line, Space to pause, remembered preferences
+// and scrolling together with the recording. Here it also gets a words-per-minute speed, a mirror for teleprompter
+// glass, a floating window and [bracketed] notes.
+// The teleprompter is only for the speaker: it stays outside the program canvas, so it isn't recorded or broadcast.
 
 const K_SET = 'kastel.tp', K_TXT = 'kastel.tp.text';
 const DEF = { mode: 'wpm', wpm: 140, dur: 60, size: 52, lh: 1.5, width: 88, line: 30, font: 'sans', align: 'left', hl: true, mx: false, my: false, sync: true, stopEnd: false, rem: false, pos: null };
@@ -26,8 +26,8 @@ const svg = n => n === 'rec'
   ? '<svg class="tpi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></svg>'
   : `<svg class="tpi" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 
-// Visual próprio (escuro, como o modo teleprompter do TelePrompter Pro) para funcionar igual no estúdio,
-// numa janela flutuante ou numa janela separada, que não têm o CSS do Kastel.
+// Its own look (dark, like TelePrompter Pro's teleprompter mode) so it works the same in the studio,
+// in a floating window or in a separate window, which don't have Kastel's CSS.
 const CSS = `
 .tpw{position:fixed;z-index:15;left:50%;top:70px;width:min(760px,calc(100vw - 24px));height:min(330px,60vh);transform:translateX(-50%);
  display:flex;flex-direction:column;background:#0b0c0e;color:#ebe8e2;border:1px solid #2a2f34;border-radius:12px;overflow:hidden;
@@ -68,12 +68,12 @@ export function initTeleprompter(o) {
   let text = '';
   try { if (S.rem) text = localStorage.getItem(K_TXT) || ''; } catch (e) {}
   let p = 0, playing = false, last = 0, raf = 0, rafWin = null, armed = false, pauseByRec = false, endTimer = 0;
-  let main = null, ext = null; // views: painel no estúdio e janela flutuante/separada
+  let main = null, ext = null; // views: panel in the studio and floating/separate window
   let lastTm = '';
 
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
 
-  /* ---------- configurações ---------- */
+  /* ---------- settings ---------- */
   function load() {
     let s = {};
     try { s = JSON.parse(localStorage.getItem(K_SET) || '{}') || {}; } catch (e) {}
@@ -110,21 +110,21 @@ export function initTeleprompter(o) {
     root.innerHTML = `<div class="tpbar">
       <b>${isExt ? '' : svg('grip')}<span class="tt">Teleprompter</span></b><span class="tm" aria-live="off">0:00 / 0:00</span>
       <button class="r" data-a="rec"></button>
-      <button data-a="back" title="${t('Voltar ao início (Home)')}">${svg('back')}</button>
+      <button data-a="back" title="${t('Back to the start (Home)')}">${svg('back')}</button>
       <button data-a="play"></button>
-      <button data-a="slow" title="${t('Mais devagar (−)')}">${svg('min')}</button><span class="sp"></span>
-      <button data-a="fast" title="${t('Mais rápido (+)')}">${svg('plus')}</button>
-      <button data-a="fdn" title="${t('Letra menor')}">A−</button><button data-a="fup" title="${t('Letra maior')}">A+</button>
-      <button data-a="mir" title="${t('Espelhar (vidro de teleprompter)')}">${svg('mir')}</button>
-      <button data-a="fs" title="${t('Tela cheia')}">${svg('fs')}</button>
-      <button data-a="${isExt ? 'dock' : 'out'}" title="${isExt ? t('Voltar para o estúdio') : t('Janela flutuante (fica por cima de outros apps)')}">${svg(isExt ? 'dock' : 'out')}</button>
-      <button data-a="edit" title="${t('Editar texto e ajustes')}">${svg('edit')}</button>
-      <button class="x" data-a="close" title="${t('Fechar teleprompter (Esc)')}">${svg('x')}</button>
+      <button data-a="slow" title="${t('Slower (−)')}">${svg('min')}</button><span class="sp"></span>
+      <button data-a="fast" title="${t('Faster (+)')}">${svg('plus')}</button>
+      <button data-a="fdn" title="${t('Smaller text')}">A−</button><button data-a="fup" title="${t('Larger text')}">A+</button>
+      <button data-a="mir" title="${t('Mirror (teleprompter glass)')}">${svg('mir')}</button>
+      <button data-a="fs" title="${t('Fullscreen')}">${svg('fs')}</button>
+      <button data-a="${isExt ? 'dock' : 'out'}" title="${isExt ? t('Back to the studio') : t('Floating window (stays on top of other apps)')}">${svg(isExt ? 'dock' : 'out')}</button>
+      <button data-a="edit" title="${t('Edit text and settings')}">${svg('edit')}</button>
+      <button class="x" data-a="close" title="${t('Close teleprompter (Esc)')}">${svg('x')}</button>
     </div><div class="tpvp" tabindex="0"><div class="tpst"><div class="tpln"></div><div class="tptx"></div></div></div><div class="tppr"><i></i></div>`;
     const q = s => root.querySelector(s);
     const v = { doc, win: doc.defaultView, root, isExt, bar: q('.tpbar'), tm: q('.tm'), sp: q('.sp'), vp: q('.tpvp'), stg: q('.tpst'), ln: q('.tpln'), tx: q('.tptx'), pr: q('.tppr i'), rec: q('[data-a=rec]'), play: q('[data-a=play]'), mir: q('[data-a=mir]'), max: 0, H: 0 };
     v.bar.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (b) act(b.dataset.a, v); });
-    // Clique no texto pausa ou continua; roda do mouse e arrastar ajustam a posição, como rolar uma folha.
+    // A click on the text pauses or resumes; the mouse wheel and dragging adjust the position, like scrolling a sheet.
     let drag = null;
     v.vp.addEventListener('pointerdown', e => { if (e.button !== 0) return; drag = { y: e.clientY, p, moved: false }; v.vp.setPointerCapture(e.pointerId); });
     v.vp.addEventListener('pointermove', e => { if (!drag) return; const dy = e.clientY - drag.y; if (Math.abs(dy) > 4) drag.moved = true; if (drag.moved && v.max > 0) { p = clamp01(drag.p - (dy * (S.my ? -1 : 1)) / v.max); last = performance.now(); paint(); } });
@@ -132,7 +132,7 @@ export function initTeleprompter(o) {
     v.vp.addEventListener('pointercancel', () => { drag = null; });
     v.vp.addEventListener('wheel', e => { e.preventDefault(); if (v.max > 0) { p = clamp01(p + (e.deltaY * (S.my ? -1 : 1)) / v.max); last = performance.now(); paint(); } }, { passive: false });
     if (!isExt) {
-      // Arrastar a barra move o painel; o tamanho muda pelo canto (resize do CSS). Posição e tamanho ficam lembrados.
+      // Dragging the bar moves the panel; the corner resizes it (CSS resize). Position and size are remembered.
       let mv = null;
       v.bar.addEventListener('pointerdown', e => {
         if (e.button !== 0 || e.target.closest('button') || doc.fullscreenElement) return;
@@ -172,7 +172,7 @@ export function initTeleprompter(o) {
 
   function renderText(v) {
     v.tx.textContent = '';
-    if (!text.trim()) { v.tx.classList.add('empty'); v.tx.textContent = t('Use o botão do lápis para colar o seu texto. Ele rola sozinho na velocidade escolhida e não aparece na gravação.'); return; }
+    if (!text.trim()) { v.tx.classList.add('empty'); v.tx.textContent = t('Use the pencil button to paste your text. It scrolls by itself at the speed you choose and doesn\'t show in the recording.'); return; }
     v.tx.classList.remove('empty');
     for (const part of text.split(CUE)) {
       if (!part) continue;
@@ -208,28 +208,28 @@ export function initTeleprompter(o) {
     if (tm !== lastTm) { lastTm = tm; for (const v of views()) v.tm.textContent = tm; }
   }
   function syncBar() {
-    const sp = S.mode === 'wpm' ? t('{n} ppm', { n: S.wpm }) : fmt(S.dur);
+    const sp = S.mode === 'wpm' ? t('{n} wpm', { n: S.wpm }) : fmt(S.dur);
     const r = isRec();
     for (const v of views()) {
       v.play.innerHTML = svg(playing ? 'pause' : 'play');
-      v.play.title = playing ? t('Pausar rolagem (Espaço)') : t('Rolar (Espaço)');
+      v.play.title = playing ? t('Pause scrolling (Space)') : t('Scroll (Space)');
       v.play.setAttribute('aria-label', v.play.title);
       v.sp.textContent = sp;
-      v.sp.title = S.mode === 'wpm' ? t('Palavras por minuto') : t('Duração total do texto');
+      v.sp.title = S.mode === 'wpm' ? t('Words per minute') : t('Total duration of the text');
       v.rec.innerHTML = svg('rec');
       v.rec.classList.toggle('on', r);
-      v.rec.title = r ? t('Parar gravação') : t('Gravar com teleprompter');
+      v.rec.title = r ? t('Stop recording') : t('Record with teleprompter');
       v.rec.setAttribute('aria-label', v.rec.title);
     }
     lastTm = ''; paint();
   }
   function refreshAll() { for (const v of [main, ext]) if (v) { renderText(v); applyStyle(v); } syncBar(); }
 
-  /* ---------- rolagem (pela duração, como no TelePrompter Pro) ---------- */
+  /* ---------- scrolling (by duration, as in TelePrompter Pro) ---------- */
   function loop() {
     raf = 0;
     if (!playing) return;
-    // O relógio é sempre o desta página: a janela flutuante ou separada tem outro marco zero no performance.now().
+    // The clock is always this page's: the floating or separate window has another performance.now() origin.
     const now = performance.now();
     const dt = Math.max(0, now - last); last = now;
     p = clamp01(p + dt / 1000 / total());
@@ -254,7 +254,7 @@ export function initTeleprompter(o) {
   function onEnd() {
     if (S.stopEnd && isRec()) {
       clearTimeout(endTimer);
-      toast(t('Texto terminado: a gravação para em 2 segundos.'), null, null, 2000);
+      toast(t('Text finished: recording stops in 2 seconds.'), null, null, 2000);
       endTimer = setTimeout(() => { if (isRec()) stopRec(); }, 2000);
     }
   }
@@ -290,7 +290,7 @@ export function initTeleprompter(o) {
     }
     if (!w) {
       w = window.open('', 'kastel-teleprompter', 'popup,width=900,height=520');
-      if (!w) { toast(t('O navegador bloqueou a janela. Libere pop-ups para este site e tente de novo.')); return; }
+      if (!w) { toast(t('The browser blocked the window. Allow pop-ups for this site and try again.')); return; }
     }
     if (ext && ext.win !== w) closeExt();
     const d = w.document;
@@ -307,18 +307,18 @@ export function initTeleprompter(o) {
     if (playing) schedule();
     w.focus(); ext.vp.focus();
   }
-  // Fecha a janela externa sem reabrir o painel (o pagehide só reabre quando a pessoa fecha a janela por conta própria).
+  // Closes the external window without reopening the panel (pagehide only reopens it when the person closes the window themselves).
   function closeExt() { if (!ext) return; const w = ext.win; ext = null; try { w.close(); } catch (e) {} }
   function dock() { closeExt(); show(); }
   function fullscreen(v) {
     const d = v.doc;
     if (d.fullscreenElement) d.exitFullscreen().catch(() => {});
-    else if (v.root.requestFullscreen) v.root.requestFullscreen().catch(() => toast(t('Tela cheia indisponível aqui.')));
+    else if (v.root.requestFullscreen) v.root.requestFullscreen().catch(() => toast(t('Full screen isn\'t available here.')));
   }
 
   function recGo() {
     if (isRec()) { stopRec(); return; }
-    if (!text.trim()) { openEditor(); toast(t('Cole o texto do roteiro antes de gravar.')); return; }
+    if (!text.trim()) { openEditor(); toast(t('Paste the script text before recording.')); return; }
     if (!isOpen()) show();
     armed = true; p = 0; paint();
     Promise.resolve(startRec()).finally(() => { armed = false; syncBar(); });
@@ -339,7 +339,7 @@ export function initTeleprompter(o) {
     else if (a === 'rec') recGo();
   }
 
-  /* ---------- gravação ---------- */
+  /* ---------- recording ---------- */
   function onRec(state) {
     if (state === 'start') {
       if (armed || (S.sync && isOpen() && text.trim())) { p = 0; play(); }
@@ -356,7 +356,7 @@ export function initTeleprompter(o) {
   }
 
   /* ---------- teclado ---------- */
-  // Devolve true quando a tecla foi do teleprompter.
+  // Returns true when the key belonged to the teleprompter.
   function onKey(e, modalOpen) {
     const tg = e.target;
     if (tg && tg.closest && tg.closest('input,textarea,select,[contenteditable]')) return false;
@@ -371,7 +371,7 @@ export function initTeleprompter(o) {
     return false;
   }
 
-  /* ---------- editor (modal do estúdio) ---------- */
+  /* ---------- editor (studio dialog) ---------- */
   const $ = s => document.getElementById(s);
   const md = $('mdTp');
   function fillForm() {
@@ -387,9 +387,9 @@ export function initTeleprompter(o) {
   function summary() {
     if (!md) return;
     const n = words();
-    $('tpSum').textContent = n ? t('{w} palavras · cerca de {d}', { w: n, d: fmt(total()) }) : '';
+    $('tpSum').textContent = n ? t('{w} words · about {d}', { w: n, d: fmt(total()) }) : '';
   }
-  function openEditor() { if (!md) return; fillForm(); $('tpText').value = text; $('tpText').placeholder = t('Cole aqui o texto que você vai ler…'); md.classList.add('on'); setTimeout(() => $('tpText').focus(), 30); }
+  function openEditor() { if (!md) return; fillForm(); $('tpText').value = text; $('tpText').placeholder = t('Paste the text you\'ll read here…'); md.classList.add('on'); setTimeout(() => $('tpText').focus(), 30); }
   if (md) {
     const num = (id, k, isFloat) => $(id).addEventListener('input', e => {
       const lim = LIM[k], v = isFloat ? parseFloat(e.target.value) : parseInt(e.target.value, 10);
@@ -409,7 +409,7 @@ export function initTeleprompter(o) {
     fi.onchange = async () => {
       const f = fi.files && fi.files[0]; fi.value = '';
       if (!f) return;
-      if (f.size > 2e6) { toast(t('Arquivo grande demais para o teleprompter (máximo 2 MB).')); return; }
+      if (f.size > 2e6) { toast(t('File too large for the teleprompter (2 MB max).')); return; }
       text = (await f.text()).replace(/\r\n?/g, '\n').slice(0, 200000);
       $('tpText').value = text; save(); summary(); refreshAll();
     };

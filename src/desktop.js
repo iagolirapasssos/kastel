@@ -1,16 +1,16 @@
-// Menu "Baixar app": links para o Kastel de computador (Windows, macOS e Linux), publicado nas Releases
-// do repositório kastel-desktop. Os links "latest/download" sempre levam à versão mais nova.
-// Dentro do próprio app de computador (window.kastelDesktop) o menu não aparece.
+// "Get the app" menu: links to the desktop Kastel (Windows, macOS and Linux), published in the Releases
+// of the kastel-desktop repository. The "latest/download" links always lead to the newest version.
+// Inside the desktop app itself (window.kastelDesktop) the menu doesn't show.
 import { t } from './i18n.js';
 
 const REPO = 'https://github.com/iagolirapasssos/kastel-desktop/releases';
 const DL = f => `${REPO}/latest/download/${f}`;
 const ITEMS = [
-  ['win', 'Windows', 'Instalador (.exe)', 'Kastel-Windows-Setup.exe'],
-  ['win', 'Windows', 'Sem instalar (.exe portátil)', 'Kastel-Windows-Portable.exe'],
-  ['mac', 'macOS', 'Intel e Apple Silicon (.dmg)', 'Kastel-macOS.dmg'],
-  ['linux', 'Linux', 'Qualquer distribuição (.AppImage)', 'Kastel-Linux.AppImage'],
-  ['linux', 'Linux', 'Ubuntu, Debian e Mint (.deb)', 'Kastel-Linux.deb']
+  ['win', 'Windows', 'Installer (.exe)', 'Kastel-Windows-Setup.exe'],
+  ['win', 'Windows', 'No install (portable .exe)', 'Kastel-Windows-Portable.exe'],
+  ['mac', 'macOS', 'Intel and Apple Silicon (.dmg)', 'Kastel-macOS.dmg'],
+  ['linux', 'Linux', 'Any distribution (.AppImage)', 'Kastel-Linux.AppImage'],
+  ['linux', 'Linux', 'Ubuntu, Debian and Mint (.deb)', 'Kastel-Linux.deb']
 ];
 const ICON = {
   dl: 'M12 4v11M7 10l5 5 5-5M5 20h14',
@@ -41,7 +41,7 @@ export function myOS() {
   return /win/.test(p) ? 'win' : /mac/.test(p) ? 'mac' : /linux|x11/.test(p) ? 'linux' : '';
 }
 
-// Coloca o botão "Baixar app" dentro de `where` (um elemento do cabeçalho). compact: só o ícone em telas pequenas.
+// Puts the "Get the app" button inside `where` (a header element). compact: icon only on small screens.
 export function mountDesktopMenu(where) {
   if (!where || window.kastelDesktop) return null;
   if (!document.getElementById('kastel-dl-css')) { const s = document.createElement('style'); s.id = 'kastel-dl-css'; s.textContent = CSS; document.head.append(s); }
@@ -49,15 +49,15 @@ export function mountDesktopMenu(where) {
   const w = document.createElement('span'); w.className = 'dlw';
   const b = document.createElement('button');
   b.type = 'button'; b.id = 'bDlApp'; b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false');
-  b.title = t('Kastel para computador: Windows, macOS e Linux');
-  b.innerHTML = `${svg('dl')}<span class="lbl">${t('Baixar app')}</span>`;
-  const m = document.createElement('div'); m.className = 'dlm'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', t('Baixar o Kastel para computador'));
+  b.title = t('Kastel for desktop: Windows, macOS and Linux');
+  b.innerHTML = `${svg('dl')}<span class="lbl">${t('Get the app')}</span>`;
+  const m = document.createElement('div'); m.className = 'dlm'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', t('Download Kastel for desktop'));
   const order = os ? [...ITEMS.filter(i => i[0] === os), ...ITEMS.filter(i => i[0] !== os)] : ITEMS;
   let first = true;
   m.innerHTML = order.map(([k, name, what, file]) => {
     const me = k === os && first; if (me) first = false;
-    return `<a role="menuitem" href="${DL(file)}" target="_blank" rel="noopener noreferrer"${me ? ' class="me"' : ''} data-raw>${svg(k, 'dli')}<span>${name}<small>${t(what)}</small></span>${me ? `<b class="tag">${t('Seu sistema')}</b>` : ''}</a>`;
-  }).join('') + `<hr><a role="menuitem" href="${REPO}/latest" target="_blank" rel="noopener noreferrer" data-raw>${svg('ext', 'dli')}<span>${t('Todas as versões e instruções')}<small>GitHub</small></span></a><p data-raw>${t('O app abre o Kastel com a sua conta e precisa de internet. Na primeira vez, o Windows e o macOS podem pedir confirmação porque o app não tem certificado pago.')}</p>`;
+    return `<a role="menuitem" href="${DL(file)}" target="_blank" rel="noopener noreferrer"${me ? ' class="me"' : ''} data-raw>${svg(k, 'dli')}<span>${name}<small>${t(what)}</small></span>${me ? `<b class="tag">${t('Your system')}</b>` : ''}</a>`;
+  }).join('') + `<hr><a role="menuitem" href="${REPO}/latest" target="_blank" rel="noopener noreferrer" data-raw>${svg('ext', 'dli')}<span>${t('All versions and instructions')}<small>GitHub</small></span></a><p data-raw>${t('The app opens Kastel with your account and needs the internet. The first time, Windows and macOS may ask you to confirm because the app has no paid certificate.')}</p>`;
   w.append(b, m);
   where.append(w);
   const close = (focus) => { m.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); if (focus) b.focus(); };

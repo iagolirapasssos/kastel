@@ -1,4 +1,4 @@
-// Testes do menu "Baixar app" (src/desktop.js) em jsdom: npm run test:menu
+// Tests for the "Get the app" menu (src/desktop.js) in jsdom: npm run test:menu
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 

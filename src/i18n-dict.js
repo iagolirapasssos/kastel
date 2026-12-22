@@ -1,1727 +1,823 @@
-// Traduções (gerado). Chave = texto em português; valor = [inglês, espanhol].
+// UI translations. Key = the English source text used in the code and HTML; value = [Portuguese (Brazil), Spanish].
+// Every user-facing string goes through t() or the DOM walker in i18n.js. Add new strings here when you add them to the UI.
 export default {
-"10 segundos": [
-"10 seconds",
-"10 segundos"
-],
-"1080×1080 (quadrado)": [
-"1080×1080 (square)",
-"1080×1080 (cuadrado)"
-],
-"1080×1920 (vertical, Reels/Shorts)": [
-"1080×1920 (vertical, Reels/Shorts)",
-"1080×1920 (vertical, Reels/Shorts)"
-],
-"3 segundos": [
-"3 seconds",
-"3 segundos"
-],
-"5 segundos": [
-"5 seconds",
-"5 segundos"
-],
-"A conexão falhou": [
-"Connection failed",
-"La conexión falló"
-],
-"A sala foi encerrada pelo administrador.": [
-"The room was closed by the administrator.",
-"El administrador cerró la sala."
-],
-"A senha precisa ter pelo menos 10 caracteres.": [
-"The password must have at least 10 characters.",
-"La contraseña debe tener al menos 10 caracteres."
-],
-"A última cena não pode ser excluída.": [
-"The last scene can't be deleted.",
-"La última escena no se puede eliminar."
-],
-"AO VIVO": [
-"LIVE",
-"EN VIVO"
-],
-"Aba": [
-"Tab",
-"Pestaña"
-],
-"Aberta em": [
-"Opened at",
-"Abierta el"
-],
-"Abra uma sala e mande o código ou o link para quem vai assistir. A pessoa entra no Kastel com a conta autorizada, digita o código e pronto. A imagem vai direto do seu navegador para o dela, criptografada de ponta a ponta com uma chave que sai do código. O servidor só repassa a negociação, cifrada, e apaga tudo assim que a conexão abre.": [
-"Open a room and send the code or link to whoever will watch. They sign in to Kastel with an approved account, type the code and that's it. The video goes straight from your browser to theirs, end-to-end encrypted with a key derived from the code. The server only relays the encrypted handshake and deletes it as soon as the connection opens.",
-"Abre una sala y envía el código o el enlace a quien vaya a mirar. La persona entra en Kastel con una cuenta autorizada, escribe el código y listo. La imagen va directo de tu navegador al suyo, cifrada de extremo a extremo con una clave que sale del código. El servidor solo reenvía la negociación cifrada y la borra en cuanto se abre la conexión."
-],
-"Abrir": [
-"Open",
-"Abrir"
-],
-"Abrir biblioteca": [
-"Open library",
-"Abrir biblioteca"
-],
-"Abrir gravação criptografada": [
-"Open an encrypted recording",
-"Abrir una grabación cifrada"
-],
-"Abrir o estúdio": [
-"Open the studio",
-"Abrir el estudio"
-],
-"Abrir sala": [
-"Open room",
-"Abrir sala"
-],
-"Acesso com autorização": [
-"Access requires approval",
-"Acceso con autorización"
-],
-"Acesso não autorizado": [
-"Access not approved",
-"Acceso no autorizado"
-],
-"Adicionar fonte": [
-"Add source",
-"Añadir fuente"
-],
-"Adicionar microfone": [
-"Add microphone",
-"Añadir micrófono"
-],
-"Adicione uma tela, câmera ou vídeo em “Fontes da cena”.\nArraste para posicionar. Desenhe por cima. Grave com Alt+R.": [
-"Add a screen, camera or video in “Scene sources”.\nDrag to position. Draw on top. Record with Alt+R.",
-"Añade una pantalla, cámara o video en “Fuentes de la escena”.\nArrastra para colocar. Dibuja encima. Graba con Alt+R."
-],
-"Administrador": [
-"Administrator",
-"Administrador"
-],
-"Aguardando": [
-"Pending",
-"Pendiente"
-],
-"Aguardando a aprovação do administrador. Esta tela abre sozinha quando o acesso for liberado.": [
-"Waiting for the administrator's approval. This screen opens by itself once access is granted.",
-"Esperando la aprobación del administrador. Esta pantalla se abre sola cuando se conceda el acceso."
-],
-"Aguardando imagem…": [
-"Waiting for video…",
-"Esperando imagen…"
-],
-"Aguardando…": [
-"Waiting…",
-"Esperando…"
-],
-"Ainda não baixado": [
-"Not downloaded yet",
-"Aún no descargado"
-],
-"Ainda não há imagem para gravar.": [
-"There's no video to record yet.",
-"Todavía no hay imagen para grabar."
-],
-"Ajustar à tela": [
-"Fit to screen",
-"Ajustar a la pantalla"
-],
-"Alinhamento": [
-"Alignment",
-"Alineación"
-],
-"Altura": [
-"Height",
-"Alto"
-],
-"Ao pedir acesso, o administrador vê seu nome, e-mail, foto, endereço IP, navegador, idioma, fuso horário e a data do pedido.": [
-"When you request access, the administrator sees your name, email, photo, IP address, browser, language, time zone and the request date.",
-"Al pedir acceso, el administrador ve tu nombre, correo, foto, dirección IP, navegador, idioma, zona horaria y la fecha de la solicitud."
-],
-"Ao vivo": [
-"Live",
-"En vivo"
-],
-"Ao vivo no servidor": [
-"Live on server",
-"En vivo en el servidor"
-],
-"Apagar": [
-"Delete",
-"Borrar"
-],
-"Apagar o registro desta pessoa": [
-"Delete this person's record",
-"Borrar el registro de esta persona"
-],
-"Apresentação": [
-"Presentation",
-"Presentación"
-],
-"Arquivo .kastel com parâmetros inválidos.": [
-".kastel file with invalid parameters.",
-"Archivo .kastel con parámetros no válidos."
-],
-"Arquivo corrompido ou alterado.": [
-"File corrupted or tampered with.",
-"Archivo dañado o alterado."
-],
-"Arquivo criptografado baixado.": [
-"Encrypted file downloaded.",
-"Archivo cifrado descargado."
-],
-"Arquivo de vídeo": [
-"Video file",
-"Archivo de video"
-],
-"Arquivo incompleto.": [
-"Incomplete file.",
-"Archivo incompleto."
-],
-"Arquivos .kastel abrem na página inicial do Kastel, com a senha. Sem a senha ninguém abre o arquivo.": [
-".kastel files open on the Kastel home page with the password. Without the password nobody can open them.",
-"Los archivos .kastel se abren en la página de inicio de Kastel con la contraseña. Sin la contraseña nadie puede abrirlos."
-],
-"Arquivos .kastel são abertos aqui, no seu navegador, com a senha usada ao salvar. Nada é enviado para a internet.": [
-".kastel files are opened here, in your browser, with the password used when saving. Nothing is sent to the internet.",
-"Los archivos .kastel se abren aquí, en tu navegador, con la contraseña usada al guardar. No se envía nada a internet."
-],
-"Arraste as fontes no monitor; os cantos redimensionam (Shift solta a proporção, Alt desliga o ímã). Setas movem 1 px, Shift+setas 10 px.": [
-"Drag sources on the monitor; corners resize (Shift frees the aspect ratio, Alt turns off snapping). Arrows move 1 px, Shift+arrows 10 px.",
-"Arrastra las fuentes en el monitor; las esquinas redimensionan (Shift libera la proporción, Alt desactiva el imán). Las flechas mueven 1 px, Shift+flechas 10 px."
-],
-"Arredondado": [
-"Rounded",
-"Redondeado"
-],
-"Arredondamento": [
-"Corner radius",
-"Redondeo"
-],
-"As senhas não conferem.": [
-"The passwords don't match.",
-"Las contraseñas no coinciden."
-],
-"Assistindo": [
-"Watching",
-"Mirando"
-],
-"Assistir": [
-"Watch",
-"Ver"
-],
-"Assistir uma transmissão": [
-"Watch a broadcast",
-"Ver una transmisión"
-],
-"Atalhos (?)": [
-"Shortcuts (?)",
-"Atajos (?)"
-],
-"Atalhos de teclado": [
-"Keyboard shortcuts",
-"Atajos de teclado"
-],
-"Autorizado": [
-"Approved",
-"Autorizado"
-],
-"Autorizados": [
-"Approved",
-"Autorizados"
-],
-"Autorizar": [
-"Approve",
-"Autorizar"
-],
-"Autorize pessoas e acompanhe as salas ao vivo.": [
-"Approve people and follow live rooms.",
-"Autoriza personas y sigue las salas en vivo."
-],
-"Ações": [
-"Actions",
-"Acciones"
-],
-"Baixar": [
-"Download",
-"Descargar"
-],
-"Baixar criptografado (.kastel)": [
-"Download encrypted (.kastel)",
-"Descargar cifrado (.kastel)"
-],
-"Baixar vídeo": [
-"Download video",
-"Descargar video"
-],
-"Baixar vídeo sem criptografia": [
-"Download unencrypted video",
-"Descargar video sin cifrar"
-],
-"Base": [
-"Bottom",
-"Abajo"
-],
-"Biblioteca": [
-"Library",
-"Biblioteca"
-],
-"Boas-vindas": [
-"Welcome",
-"Bienvenida"
-],
-"Borda": [
-"Border",
-"Borde"
-],
-"Borracha (E)": [
-"Eraser (E)",
-"Borrador (E)"
-],
-"Brilho": [
-"Brightness",
-"Brillo"
-],
-"Buscar por nome, e-mail ou IP": [
-"Search by name, email or IP",
-"Buscar por nombre, correo o IP"
-],
-"Cancelar": [
-"Cancel",
-"Cancelar"
-],
-"Cancelar contagem, sair do zoom, voltar a selecionar": [
-"Cancel countdown, exit zoom, back to select",
-"Cancelar cuenta atrás, salir del zoom, volver a seleccionar"
-],
-"Caneta (D)": [
-"Pen (D)",
-"Lápiz (D)"
-],
-"Caneta · marca-texto · seta · retângulo · elipse": [
-"Pen · highlighter · arrow · rectangle · ellipse",
-"Lápiz · resaltador · flecha · rectángulo · elipse"
-],
-"Canto inferior direito": [
-"Bottom right corner",
-"Esquina inferior derecha"
-],
-"Canto inferior esquerdo": [
-"Bottom left corner",
-"Esquina inferior izquierda"
-],
-"Canto superior direito": [
-"Top right corner",
-"Esquina superior derecha"
-],
-"Canto superior esquerdo": [
-"Top left corner",
-"Esquina superior izquierda"
-],
-"Captura": [
-"Capture",
-"Captura"
-],
-"Captura cancelada.": [
-"Capture cancelled.",
-"Captura cancelada."
-],
-"Captura encerrada": [
-"Capture ended",
-"Captura terminada"
-],
-"Captura encerrada: use Reconectar": [
-"Capture ended: use Reconnect",
-"Captura terminada: usa Reconectar"
-],
-"Carregando…": [
-"Loading…",
-"Cargando…"
-],
-"Cena vazia. Use + para adicionar tela, câmera, imagem, texto…": [
-"Empty scene. Use + to add a screen, camera, image, text…",
-"Escena vacía. Usa + para añadir pantalla, cámara, imagen, texto…"
-],
-"Cena {n}": [
-"Scene {n}",
-"Escena {n}"
-],
-"Cenas": [
-"Scenes",
-"Escenas"
-],
-"Centralizar": [
-"Center",
-"Centrar"
-],
-"Centro": [
-"Center",
-"Centro"
-],
-"Clique de novo para excluir": [
-"Click again to delete",
-"Haz clic de nuevo para eliminar"
-],
-"Clique de novo para remover": [
-"Click again to remove",
-"Haz clic de nuevo para quitar"
-],
-"Clique duas vezes para renomear. Troque com": [
-"Double-click to rename. Switch with",
-"Doble clic para renombrar. Cambia con"
-],
-"Cobrir": [
-"Cover",
-"Cubrir"
-],
-"Começar rápido": [
-"Quick start",
-"Inicio rápido"
-],
-"Como funciona": [
-"How it works",
-"Cómo funciona"
-],
-"Compositor": [
-"Compositor",
-"Compositor"
-],
-"Compressor no mestre (voz mais uniforme)": [
-"Compressor on master (more even voice)",
-"Compresor en el máster (voz más uniforme)"
-],
-"Conectando…": [
-"Connecting…",
-"Conectando…"
-],
-"Conexão instável": [
-"Unstable connection",
-"Conexión inestable"
-],
-"Confirmar?": [
-"Confirm?",
-"¿Confirmar?"
-],
-"Contagem regressiva": [
-"Countdown",
-"Cuenta atrás"
-],
-"Conter": [
-"Contain",
-"Contener"
-],
-"Continuar": [
-"Continue",
-"Continuar"
-],
-"Contraste": [
-"Contrast",
-"Contraste"
-],
-"Copiar código": [
-"Copy code",
-"Copiar código"
-],
-"Copiar link": [
-"Copy link",
-"Copiar enlace"
-],
-"Cor": [
-"Color",
-"Color"
-],
-"Cor 1": [
-"Color 1",
-"Color 1"
-],
-"Cor 2": [
-"Color 2",
-"Color 2"
-],
-"Cor ou degradê": [
-"Color or gradient",
-"Color o degradado"
-],
-"Cor sólida": [
-"Solid color",
-"Color sólido"
-],
-"Corte seco": [
-"Hard cut",
-"Corte seco"
-],
-"Criptografado": [
-"Encrypted",
-"Cifrado"
-],
-"Criptografando…": [
-"Encrypting…",
-"Cifrando…"
-],
-"Criptografar o arquivo com senha (AES-256, gera um .kastel)": [
-"Encrypt the file with a password (AES-256, creates a .kastel)",
-"Cifrar el archivo con contraseña (AES-256, genera un .kastel)"
-],
-"Criptografia": [
-"Encryption",
-"Cifrado"
-],
-"Criptografia de ponta a ponta ativa": [
-"End-to-end encryption on",
-"Cifrado de extremo a extremo activo"
-],
-"Criptografia do WebRTC (DTLS-SRTP)": [
-"WebRTC encryption (DTLS-SRTP)",
-"Cifrado de WebRTC (DTLS-SRTP)"
-],
-"Câmera": [
-"Camera",
-"Cámara"
-],
-"Câmera cheia com legenda do nome": [
-"Full camera with name caption",
-"Cámara completa con rótulo del nombre"
-],
-"Círculo": [
-"Circle",
-"Círculo"
-],
-"Código copiado.": [
-"Code copied.",
-"Código copiado."
-],
-"Código da sala": [
-"Room code",
-"Código de la sala"
-],
-"Código inválido. Ele tem 12 letras e números, como ABCD-EFGH-JK23.": [
-"Invalid code. It has 12 letters and numbers, like ABCD-EFGH-JK23.",
-"Código no válido. Tiene 12 letras y números, como ABCD-EFGH-JK23."
-],
-"Decidido em {d}": [
-"Decided on {d}",
-"Decidido el {d}"
-],
-"Degradê": [
-"Gradient",
-"Degradado"
-],
-"Descartar": [
-"Discard",
-"Descartar"
-],
-"Descer camada": [
-"Move layer down",
-"Bajar capa"
-],
-"Desconectar todos": [
-"Disconnect everyone",
-"Desconectar a todos"
-],
-"Descriptografando…": [
-"Decrypting…",
-"Descifrando…"
-],
-"Descriptografando… {p}%": [
-"Decrypting… {p}%",
-"Descifrando… {p}%"
-],
-"Desfazer (Ctrl+Z)": [
-"Undo (Ctrl+Z)",
-"Deshacer (Ctrl+Z)"
-],
-"Desfazer desenho": [
-"Undo drawing",
-"Deshacer dibujo"
-],
-"Deslizar": [
-"Slide",
-"Deslizar"
-],
-"Destino": [
-"Destination",
-"Destino"
-],
-"Destravar": [
-"Unlock",
-"Desbloquear"
-],
-"Desvanecer": [
-"Fade out",
-"Desvanecer"
-],
-"Dica": [
-"Tip",
-"Consejo"
-],
-"Digite a senha.": [
-"Type the password.",
-"Escribe la contraseña."
-],
-"Digite o código da sala que recebeu. Você também pode gravar o que está assistindo.": [
-"Type the room code you received. You can also record what you're watching.",
-"Escribe el código de sala que recibiste. También puedes grabar lo que estás mirando."
-],
-"Direita": [
-"Right",
-"Derecha"
-],
-"Disco": [
-"Disk",
-"Disco"
-],
-"Disco (criptografado)": [
-"Disk (encrypted)",
-"Disco (cifrado)"
-],
-"Dispositivo": [
-"Device",
-"Dispositivo"
-],
-"Do início": [
-"From the start",
-"Desde el inicio"
-],
-"Duplicar": [
-"Duplicate",
-"Duplicar"
-],
-"Duplicar cena": [
-"Duplicate scene",
-"Duplicar escena"
-],
-"Duração:": [
-"Duration:",
-"Duración:"
-],
-"E-mail": [
-"Email",
-"Correo"
-],
-"Elipse (O)": [
-"Ellipse (O)",
-"Elipse (O)"
-],
-"Encaixe": [
-"Fit",
-"Ajuste"
-],
-"Encerrado": [
-"Ended",
-"Terminado"
-],
-"Encerrar sala": [
-"Close room",
-"Cerrar sala"
-],
-"Entrar": [
-"Join",
-"Entrar"
-],
-"Entrar com Google": [
-"Sign in with Google",
-"Entrar con Google"
-],
-"Enviando ao vivo": [
-"Sending live",
-"Enviando en vivo"
-],
-"Erro na gravação: {m}": [
-"Recording error: {m}",
-"Error en la grabación: {m}"
-],
-"Esc ou clique para cancelar": [
-"Esc or click to cancel",
-"Esc o clic para cancelar"
-],
-"Escolha um arquivo .kastel.": [
-"Choose a .kastel file.",
-"Elige un archivo .kastel."
-],
-"Escolha um vídeo para começar.": [
-"Choose a video to start.",
-"Elige un video para empezar."
-],
-"Esmaecer": [
-"Fade",
-"Fundido"
-],
-"Espelhar": [
-"Mirror",
-"Espejo"
-],
-"Espessura": [
-"Thickness",
-"Grosor"
-],
-"Espessura da borda": [
-"Border thickness",
-"Grosor del borde"
-],
-"Esquerda": [
-"Left",
-"Izquierda"
-],
-"Esta lista": [
-"This list",
-"Esta lista"
-],
-"Esta sala usa criptografia de ponta a ponta que o seu navegador não suporta. Use Chrome, Edge, Firefox ou Safari atualizados.": [
-"This room uses end-to-end encryption your browser doesn't support. Use an up-to-date Chrome, Edge, Firefox or Safari.",
-"Esta sala usa cifrado de extremo a extremo que tu navegador no admite. Usa Chrome, Edge, Firefox o Safari actualizados."
-],
-"Este domínio ainda não está autorizado no Firebase Authentication.": [
-"This domain isn't authorized in Firebase Authentication yet.",
-"Este dominio aún no está autorizado en Firebase Authentication."
-],
-"Este navegador não grava vídeo (MediaRecorder).": [
-"This browser can't record video (MediaRecorder).",
-"Este navegador no graba video (MediaRecorder)."
-],
-"Este não é um arquivo .kastel válido.": [
-"This isn't a valid .kastel file.",
-"Este no es un archivo .kastel válido."
-],
-"Esticar": [
-"Stretch",
-"Estirar"
-],
-"Estúdio de gravação no navegador, com cenas, câmera, mixer de áudio e transmissão criptografada de ponta a ponta.": [
-"A recording studio in your browser, with scenes, camera, audio mixer and end-to-end encrypted broadcasting.",
-"Estudio de grabación en el navegador, con escenas, cámara, mezclador de audio y transmisión cifrada de extremo a extremo."
-],
-"Excluir cena": [
-"Delete scene",
-"Eliminar escena"
-],
-"Expira": [
-"Expires",
-"Caduca"
-],
-"Falhou": [
-"Failed",
-"Falló"
-],
-"Falhou: {m} (o servidor precisa permitir CORS)": [
-"Failed: {m} (the server must allow CORS)",
-"Falló: {m} (el servidor debe permitir CORS)"
-],
-"Fechar": [
-"Close",
-"Cerrar"
-],
-"Fechar player": [
-"Close player",
-"Cerrar reproductor"
-],
-"Ferramentas de anotação": [
-"Annotation tools",
-"Herramientas de anotación"
-],
-"Filtros": [
-"Filters",
-"Filtros"
-],
-"Fonte": [
-"Font",
-"Fuente"
-],
-"Fontes": [
-"Sources",
-"Fuentes"
-],
-"Fontes da cena": [
-"Scene sources",
-"Fuentes de la escena"
-],
-"Fontes de outras cenas": [
-"Sources from other scenes",
-"Fuentes de otras escenas"
-],
-"Forma": [
-"Shape",
-"Forma"
-],
-"Forma e enquadramento": [
-"Shape and framing",
-"Forma y encuadre"
-],
-"Formato": [
-"Format",
-"Formato"
-],
-"Formato do arquivo": [
-"File format",
-"Formato del archivo"
-],
-"Foto do programa (PNG)": [
-"Program snapshot (PNG)",
-"Foto del programa (PNG)"
-],
-"Foto do programa em PNG (Alt+S)": [
-"Program snapshot as PNG (Alt+S)",
-"Foto del programa en PNG (Alt+S)"
-],
-"Funciona sem permissões": [
-"Works without permissions",
-"Funciona sin permisos"
-],
-"Fundo": [
-"Background",
-"Fondo"
-],
-"Gravar": [
-"Record",
-"Grabar"
-],
-"Gravar (Alt+R)": [
-"Record (Alt+R)",
-"Grabar (Alt+R)"
-],
-"Gravar / parar": [
-"Record / stop",
-"Grabar / detener"
-],
-"Gravar transmissão": [
-"Record broadcast",
-"Grabar transmisión"
-],
-"Gravação cancelada.": [
-"Recording cancelled.",
-"Grabación cancelada."
-],
-"Gravação não suportada neste navegador": [
-"Recording not supported in this browser",
-"Grabación no compatible con este navegador"
-],
-"Gravação pausada": [
-"Recording paused",
-"Grabación en pausa"
-],
-"Gravação pronta ({d}, {s}). Baixe antes de fechar a página.": [
-"Recording ready ({d}, {s}). Download it before closing the page.",
-"Grabación lista ({d}, {s}). Descárgala antes de cerrar la página."
-],
-"Gravação pronta: {s} MB. Baixe antes de sair da página.": [
-"Recording ready: {s} MB. Download it before leaving the page.",
-"Grabación lista: {s} MB. Descárgala antes de salir de la página."
-],
-"Gravação salva no arquivo {f}.": [
-"Recording saved to {f}.",
-"Grabación guardada en {f}."
-],
-"Gravação {d}": [
-"Recording {d}",
-"Grabación {d}"
-],
-"Grave, desenhe e transmita sua tela.": [
-"Record, draw on and broadcast your screen.",
-"Graba, dibuja y transmite tu pantalla."
-],
-"Hora atual": [
-"Current time",
-"Hora actual"
-],
-"Idioma": [
-"Language",
-"Idioma"
-],
-"Idioma e fuso": [
-"Language and time zone",
-"Idioma y zona horaria"
-],
-"Imagem": [
-"Image",
-"Imagen"
-],
-"Iniciar envio": [
-"Start sending",
-"Iniciar envío"
-],
-"Instável": [
-"Unstable",
-"Inestable"
-],
-"Início": [
-"Home",
-"Inicio"
-],
-"Janela": [
-"Window",
-"Ventana"
-],
-"Janela flutuante indisponível neste navegador ou visualizador.": [
-"Floating window not available in this browser.",
-"Ventana flotante no disponible en este navegador."
-],
-"Já baixado": [
-"Downloaded",
-"Ya descargado"
-],
-"Kastel · Administração": [
-"Kastel · Admin",
-"Kastel · Administración"
-],
-"Kastel · Assistir": [
-"Kastel · Watch",
-"Kastel · Ver"
-],
-"Kastel · Entrar": [
-"Kastel · Sign in",
-"Kastel · Entrar"
-],
-"Kastel · Início": [
-"Kastel · Home",
-"Kastel · Inicio"
-],
-"Largura": [
-"Width",
-"Ancho"
-],
-"Laser (L)": [
-"Laser (L)",
-"Láser (L)"
-],
-"Laser · borracha": [
-"Laser · eraser",
-"Láser · borrador"
-],
-"Limpar desenhos": [
-"Clear drawings",
-"Borrar dibujos"
-],
-"Limpar desenhos (Shift+C)": [
-"Clear drawings (Shift+C)",
-"Borrar dibujos (Shift+C)"
-],
-"Link copiado.": [
-"Link copied.",
-"Enlace copiado."
-],
-"Login cancelado.": [
-"Sign-in cancelled.",
-"Inicio de sesión cancelado."
-],
-"Mande o código só para quem deve assistir: quem tem o código e uma conta autorizada consegue entrar. Para trocar o código, encerre e abra outra sala.": [
-"Only send the code to people who should watch: anyone with the code and an approved account can join. To change the code, close this room and open another.",
-"Envía el código solo a quien deba mirar: cualquiera con el código y una cuenta autorizada puede entrar. Para cambiar el código, cierra la sala y abre otra."
-],
-"Marca-texto (H)": [
-"Highlighter (H)",
-"Resaltador (H)"
-],
-"Marcador de capítulo": [
-"Chapter marker",
-"Marcador de capítulo"
-],
-"Marcador de capítulo (Alt+B)": [
-"Chapter marker (Alt+B)",
-"Marcador de capítulo (Alt+B)"
-],
-"Marcador em {t}": [
-"Marker at {t}",
-"Marcador en {t}"
-],
-"Marcador {n}": [
-"Marker {n}",
-"Marcador {n}"
-],
-"Marcar": [
-"Mark",
-"Marcar"
-],
-"Mestre (vai para a gravação)": [
-"Master (goes into the recording)",
-"Máster (va a la grabación)"
-],
-"Microfone": [
-"Microphone",
-"Micrófono"
-],
-"Microfone ligado": [
-"Microphone on",
-"Micrófono activado"
-],
-"Microfone silenciado": [
-"Microphone muted",
-"Micrófono silenciado"
-],
-"Mini controles flutuantes": [
-"Floating mini controls",
-"Minicontroles flotantes"
-],
-"Monitor de programa": [
-"Program monitor",
-"Monitor de programa"
-],
-"Monitor flutuante aberto. Mini controles completos exigem Chrome ou Edge recentes.": [
-"Floating monitor open. Full mini controls need a recent Chrome or Edge.",
-"Monitor flotante abierto. Los minicontroles completos requieren Chrome o Edge recientes."
-],
-"Monte cenas, grave a tela e transmita para quem você quiser.": [
-"Build scenes, record your screen and broadcast to whoever you want.",
-"Arma escenas, graba la pantalla y transmite a quien quieras."
-],
-"Mostrar": [
-"Show",
-"Mostrar"
-],
-"Mover fonte (Shift = 10 px)": [
-"Move source (Shift = 10 px)",
-"Mover fuente (Shift = 10 px)"
-],
-"Muitos pedidos. Tente de novo em uma hora.": [
-"Too many requests. Try again in an hour.",
-"Demasiadas solicitudes. Inténtalo de nuevo en una hora."
-],
-"Nada por aqui.": [
-"Nothing here.",
-"Nada por aquí."
-],
-"Navegador": [
-"Browser",
-"Navegador"
-],
-"Negrito": [
-"Bold",
-"Negrita"
-],
-"Nenhum canal de áudio ainda. Adicione um microfone, compartilhe uma tela com áudio ou use um arquivo de vídeo.": [
-"No audio channels yet. Add a microphone, share a screen with audio or use a video file.",
-"Aún no hay canales de audio. Añade un micrófono, comparte una pantalla con audio o usa un archivo de video."
-],
-"Nenhum dispositivo encontrado para {w}.": [
-"No device found for {w}.",
-"No se encontró ningún dispositivo para {w}."
-],
-"Nenhuma encontrada": [
-"None found",
-"Ninguna encontrada"
-],
-"Nenhuma gravação nesta sessão. Clique em Gravar (ou Alt+R). O Kastel não guarda nada: baixe o vídeo antes de fechar a página.": [
-"No recordings in this session. Click Record (or Alt+R). Kastel keeps nothing: download the video before closing the page.",
-"No hay grabaciones en esta sesión. Haz clic en Grabar (o Alt+R). Kastel no guarda nada: descarga el video antes de cerrar la página."
-],
-"Nenhuma sala aberta agora.": [
-"No rooms open right now.",
-"No hay salas abiertas ahora."
-],
-"Ninguém assistindo ainda": [
-"Nobody watching yet",
-"Nadie mirando todavía"
-],
-"Nome": [
-"Name",
-"Nombre"
-],
-"Nova cena": [
-"New scene",
-"Nueva escena"
-],
-"Não consegui abrir essa imagem.": [
-"Couldn't open that image.",
-"No se pudo abrir esa imagen."
-],
-"Não foi possível abrir a sala: {m}": [
-"Couldn't open the room: {m}",
-"No se pudo abrir la sala: {m}"
-],
-"Não foi possível encerrar.": [
-"Couldn't close it.",
-"No se pudo cerrar."
-],
-"Não foi possível entrar.": [
-"Couldn't join.",
-"No se pudo entrar."
-],
-"Não foi possível entrar. Tente de novo.": [
-"Couldn't sign in. Try again.",
-"No se pudo entrar. Inténtalo de nuevo."
-],
-"Não foi possível enviar o pedido. Tente de novo.": [
-"Couldn't send the request. Try again.",
-"No se pudo enviar la solicitud. Inténtalo de nuevo."
-],
-"Não foi possível gravar no disco. Parando…": [
-"Couldn't write to disk. Stopping…",
-"No se pudo escribir en el disco. Deteniendo…"
-],
-"Não foi possível iniciar a gravação: {m}": [
-"Couldn't start recording: {m}",
-"No se pudo iniciar la grabación: {m}"
-],
-"Não foi possível salvar.": [
-"Couldn't save.",
-"No se pudo guardar."
-],
-"Não foi possível usar {w}: {m}": [
-"Couldn't use {w}: {m}",
-"No se pudo usar {w}: {m}"
-],
-"O Kastel não guarda nada: a gravação fica só na memória desta aba até você baixar, ou vai direto para um arquivo no seu disco enquanto grava.": [
-"Kastel keeps nothing: the recording stays only in this tab's memory until you download it, or goes straight to a file on your disk while recording.",
-"Kastel no guarda nada: la grabación queda solo en la memoria de esta pestaña hasta que la descargues, o va directo a un archivo en tu disco mientras grabas."
-],
-"O Kastel é liberado pelo administrador. Peça acesso e você entra assim que ele aprovar.": [
-"Kastel access is granted by the administrator. Request access and you're in as soon as it's approved.",
-"El administrador habilita el acceso a Kastel. Pide acceso y entrarás en cuanto lo apruebe."
-],
-"O acesso é liberado pelo administrador. Nenhuma gravação sai do seu computador.": [
-"Access is granted by the administrator. No recording ever leaves your computer.",
-"El acceso lo habilita el administrador. Ninguna grabación sale de tu computadora."
-],
-"O administrador não autorizou este acesso. Você pode pedir de novo mais tarde.": [
-"The administrator didn't approve this access. You can ask again later.",
-"El administrador no autorizó este acceso. Puedes pedirlo de nuevo más tarde."
-],
-"O arquivo no disco pode ter ficado incompleto.": [
-"The file on disk may be incomplete.",
-"Es posible que el archivo en el disco haya quedado incompleto."
-],
-"O dispositivo de {w} está em uso por outro app.": [
-"The device for {w} is in use by another app.",
-"El dispositivo de {w} está siendo usado por otra app."
-],
-"O navegador bloqueou a janela de login. Libere pop-ups para este site.": [
-"The browser blocked the sign-in window. Allow pop-ups for this site.",
-"El navegador bloqueó la ventana de inicio de sesión. Permite ventanas emergentes para este sitio."
-],
-"O painel mostra só o que existe neste momento. O conteúdo das transmissões e os códigos das salas não passam pelo servidor e não aparecem aqui. Encerrar uma sala impede novas pessoas de entrar e desliga a transmissão no estúdio de quem transmite.": [
-"This panel only shows what exists right now. Broadcast content and room codes never pass through the server and don't appear here. Closing a room stops new people from joining and turns off the broadcast in the host's studio.",
-"El panel solo muestra lo que existe en este momento. El contenido de las transmisiones y los códigos de sala no pasan por el servidor y no aparecen aquí. Cerrar una sala impide que entren personas nuevas y apaga la transmisión en el estudio de quien transmite."
-],
-"O áudio do sistema ou da aba vem junto quando você marca “Compartilhar áudio” ao escolher a tela. O fone de cada canal liga o retorno; deixe desligado para não gerar eco.": [
-"System or tab audio comes along when you tick “Share audio” while choosing the screen. Each channel's headphone button turns on monitoring; keep it off to avoid echo.",
-"El audio del sistema o de la pestaña se incluye cuando marcas “Compartir audio” al elegir la pantalla. El auricular de cada canal activa el retorno; déjalo apagado para no generar eco."
-],
-"Ocultar": [
-"Hide",
-"Ocultar"
-],
-"Olá!": [
-"Hello!",
-"¡Hola!"
-],
-"Olá, {n}!": [
-"Hello, {n}!",
-"¡Hola, {n}!"
-],
-"Onde ficam as gravações": [
-"Where recordings go",
-"Dónde quedan las grabaciones"
-],
-"Opacidade": [
-"Opacity",
-"Opacidad"
-],
-"Opacidade do fundo": [
-"Background opacity",
-"Opacidad del fondo"
-],
-"Os atalhos funcionam com a janela do Kastel em foco. Para controlar enquanto usa outro app, abra os mini controles flutuantes.": [
-"Shortcuts work while the Kastel window is focused. To control it while using another app, open the floating mini controls.",
-"Los atajos funcionan con la ventana de Kastel enfocada. Para controlar mientras usas otra app, abre los minicontroles flotantes."
-],
-"Ouvir retorno": [
-"Monitor audio",
-"Escuchar retorno"
-],
-"PROGRAMA": [
-"PROGRAM",
-"PROGRAMA"
-],
-"Painel do administrador": [
-"Admin panel",
-"Panel del administrador"
-],
-"Para quem tem um servidor próprio": [
-"For those with their own server",
-"Para quien tiene su propio servidor"
-],
-"Parar": [
-"Stop",
-"Detener"
-],
-"Parar gravação": [
-"Stop recording",
-"Detener grabación"
-],
-"Parar sozinho após": [
-"Stop automatically after",
-"Detener solo después de"
-],
-"Pausar": [
-"Pause",
-"Pausar"
-],
-"Pausar / continuar": [
-"Pause / resume",
-"Pausar / continuar"
-],
-"Pausar / continuar (Alt+P)": [
-"Pause / resume (Alt+P)",
-"Pausar / continuar (Alt+P)"
-],
-"Pedido em": [
-"Requested on",
-"Solicitado el"
-],
-"Pedido enviado": [
-"Request sent",
-"Solicitud enviada"
-],
-"Pedido feito em {d}": [
-"Requested on {d}",
-"Solicitud hecha el {d}"
-],
-"Pedidos de acesso": [
-"Access requests",
-"Solicitudes de acceso"
-],
-"Pedir acesso": [
-"Request access",
-"Pedir acceso"
-],
-"Pedir novamente": [
-"Ask again",
-"Pedir de nuevo"
-],
-"Permissão negada ou captura cancelada ({w}).": [
-"Permission denied or capture cancelled ({w}).",
-"Permiso denegado o captura cancelada ({w})."
-],
-"Pessoa": [
-"Person",
-"Persona"
-],
-"Ponta a ponta": [
-"End-to-end",
-"Extremo a extremo"
-],
-"Por segurança, use um endereço https://.": [
-"For security, use an https:// address.",
-"Por seguridad, usa una dirección https://."
-],
-"Posição e tamanho": [
-"Position and size",
-"Posición y tamaño"
-],
-"Preencher": [
-"Fill",
-"Rellenar"
-],
-"Pronto.": [
-"Done.",
-"Listo."
-],
-"Propriedades": [
-"Properties",
-"Propiedades"
-],
-"Quadro": [
-"Frame",
-"Cuadro"
-],
-"Quadros por segundo": [
-"Frames per second",
-"Cuadros por segundo"
-],
-"Quem pode usar o Kastel": [
-"Who can use Kastel",
-"Quién puede usar Kastel"
-],
-"Quem transmite": [
-"Host",
-"Quién transmite"
-],
-"Reconectar": [
-"Reconnect",
-"Reconectar"
-],
-"Recortar (%)": [
-"Crop (%)",
-"Recortar (%)"
-],
-"Reiniciar câmera": [
-"Restart camera",
-"Reiniciar cámara"
-],
-"Rejeitado": [
-"Rejected",
-"Rechazado"
-],
-"Rejeitados": [
-"Rejected",
-"Rechazados"
-],
-"Rejeitar": [
-"Reject",
-"Rechazar"
-],
-"Relógio": [
-"Clock",
-"Reloj"
-],
-"Relógio ou cronômetro": [
-"Clock or timer",
-"Reloj o cronómetro"
-],
-"Remover": [
-"Remove",
-"Quitar"
-],
-"Remover da cena": [
-"Remove from scene",
-"Quitar de la escena"
-],
-"Remover da sessão": [
-"Remove from session",
-"Quitar de la sesión"
-],
-"Remover fonte da cena": [
-"Remove source from scene",
-"Quitar fuente de la escena"
-],
-"Renomear": [
-"Rename",
-"Renombrar"
-],
-"Repetir": [
-"Loop",
-"Repetir"
-],
-"Repita a senha": [
-"Repeat the password",
-"Repite la contraseña"
-],
-"Resolução": [
-"Resolution",
-"Resolución"
-],
-"Respiro": [
-"Padding",
-"Margen"
-],
-"Retângulo": [
-"Rectangle",
-"Rectángulo"
-],
-"Retângulo (Q)": [
-"Rectangle (Q)",
-"Rectángulo (Q)"
-],
-"Revogar": [
-"Revoke",
-"Revocar"
-],
-"Sair": [
-"Sign out",
-"Salir"
-],
-"Sair da sala": [
-"Leave room",
-"Salir de la sala"
-],
-"Sala aberta": [
-"Room open",
-"Sala abierta"
-],
-"Sala com código": [
-"Room with code",
-"Sala con código"
-],
-"Sala não encontrada ou já encerrada.": [
-"Room not found or already closed.",
-"Sala no encontrada o ya cerrada."
-],
-"Salas ao vivo": [
-"Live rooms",
-"Salas en vivo"
-],
-"Salvar direto no disco enquanto grava (recomendado para gravações longas)": [
-"Save straight to disk while recording (recommended for long recordings)",
-"Guardar directo en el disco mientras grabas (recomendado para grabaciones largas)"
-],
-"Salvo no disco: {f}": [
-"Saved to disk: {f}",
-"Guardado en el disco: {f}"
-],
-"Saturação": [
-"Saturation",
-"Saturación"
-],
-"Saída": [
-"Output",
-"Salida"
-],
-"Selecionar e mover": [
-"Select and move",
-"Seleccionar y mover"
-],
-"Selecionar e mover (V)": [
-"Select and move (V)",
-"Seleccionar y mover (V)"
-],
-"Selecione uma fonte no monitor ou na lista para ajustar posição, forma, recorte e filtros.": [
-"Select a source on the monitor or in the list to adjust position, shape, crop and filters.",
-"Selecciona una fuente en el monitor o en la lista para ajustar posición, forma, recorte y filtros."
-],
-"Sem contagem": [
-"No countdown",
-"Sin cuenta atrás"
-],
-"Sem limite": [
-"No limit",
-"Sin límite"
-],
-"Sem permissão para ler os pedidos. Confira se as regras do Firestore foram publicadas e se o seu e-mail está em kastelConfig/admins.": [
-"No permission to read requests. Check that the Firestore rules were published and that your email is in kastelConfig/admins.",
-"Sin permiso para leer las solicitudes. Comprueba que las reglas de Firestore se publicaron y que tu correo está en kastelConfig/admins."
-],
-"Sem resposta de quem transmite. A sala ainda está aberta?": [
-"No answer from the host. Is the room still open?",
-"Sin respuesta de quien transmite. ¿La sala sigue abierta?"
-],
-"Senha": [
-"Password",
-"Contraseña"
-],
-"Senha do arquivo": [
-"File password",
-"Contraseña del archivo"
-],
-"Senha do arquivo criptografado": [
-"Encrypted file password",
-"Contraseña del archivo cifrado"
-],
-"Senha incorreta.": [
-"Wrong password.",
-"Contraseña incorrecta."
-],
-"Seta (A)": [
-"Arrow (A)",
-"Flecha (A)"
-],
-"Setas": [
-"Arrows",
-"Flechas"
-],
-"Seu navegador não permite capturar a tela (celulares em geral não permitem).": [
-"Your browser can't capture the screen (phones usually can't).",
-"Tu navegador no permite capturar la pantalla (los móviles en general no lo permiten)."
-],
-"Seu navegador não suporta WebRTC.": [
-"Your browser doesn't support WebRTC.",
-"Tu navegador no admite WebRTC."
-],
-"Seu nome\nO que você faz": [
-"Your name\nWhat you do",
-"Tu nombre\nA qué te dedicas"
-],
-"Seu servidor (WHIP)": [
-"Your server (WHIP)",
-"Tu servidor (WHIP)"
-],
-"Seu título aqui": [
-"Your title here",
-"Tu título aquí"
-],
-"Silenciar": [
-"Mute",
-"Silenciar"
-],
-"Silenciar / ligar microfone": [
-"Mute / unmute microphone",
-"Silenciar / activar micrófono"
-],
-"Situação": [
-"Status",
-"Estado"
-],
-"Sombra": [
-"Shadow",
-"Sombra"
-],
-"Sua sessão termina quando você fecha o navegador. O Kastel não guarda suas gravações, cenas ou transmissões.": [
-"Your session ends when you close the browser. Kastel doesn't keep your recordings, scenes or broadcasts.",
-"Tu sesión termina cuando cierras el navegador. Kastel no guarda tus grabaciones, escenas ni transmisiones."
-],
-"Subir camada": [
-"Move layer up",
-"Subir capa"
-],
-"Supressão de ruído e eco no microfone": [
-"Noise and echo suppression on the microphone",
-"Supresión de ruido y eco en el micrófono"
-],
-"Só a criptografia padrão do WebRTC (navegador sem suporte a ponta a ponta)": [
-"Standard WebRTC encryption only (browser without end-to-end support)",
-"Solo el cifrado estándar de WebRTC (navegador sin soporte de extremo a extremo)"
-],
-"Só isso: você não precisa devolver nenhum código. O código também é a chave que descriptografa a imagem, então ele nunca sai do seu navegador.": [
-"That's it: you don't need to send any code back. The code is also the key that decrypts the video, so it never leaves your browser.",
-"Eso es todo: no necesitas devolver ningún código. El código también es la clave que descifra la imagen, así que nunca sale de tu navegador."
-],
-"Tamanho": [
-"Size",
-"Tamaño"
-],
-"Taxa": [
-"Bitrate",
-"Tasa"
-],
-"Tela cheia": [
-"Fullscreen",
-"Pantalla completa"
-],
-"Tela cheia + câmera redonda + microfone": [
-"Full screen + round camera + microphone",
-"Pantalla completa + cámara redonda + micrófono"
-],
-"Tela emoldurada sobre degradê": [
-"Framed screen over a gradient",
-"Pantalla enmarcada sobre degradado"
-],
-"Tela inteira": [
-"Entire screen",
-"Pantalla completa"
-],
-"Tela, janela ou aba": [
-"Screen, window or tab",
-"Pantalla, ventana o pestaña"
-],
-"Tempo de gravação": [
-"Recording time",
-"Tiempo de grabación"
-],
-"Texto": [
-"Text",
-"Texto"
-],
-"Tipo": [
-"Type",
-"Tipo"
-],
-"Tocar": [
-"Play",
-"Reproducir"
-],
-"Todos": [
-"All",
-"Todos"
-],
-"Token Bearer (opcional)": [
-"Bearer token (optional)",
-"Token Bearer (opcional)"
-],
-"Topo": [
-"Top",
-"Arriba"
-],
-"Transição de cena": [
-"Scene transition",
-"Transición de escena"
-],
-"Transmissão encerrada": [
-"Broadcast ended",
-"Transmisión terminada"
-],
-"Transmitir": [
-"Broadcast",
-"Transmitir"
-],
-"Travar": [
-"Lock",
-"Bloquear"
-],
-"Trocar de cena": [
-"Switch scene",
-"Cambiar de escena"
-],
-"Trocar o que é capturado": [
-"Change what is captured",
-"Cambiar lo que se captura"
-],
-"Tutorial": [
-"Tutorial",
-"Tutorial"
-],
-"Título da apresentação": [
-"Presentation title",
-"Título de la presentación"
-],
-"URL do endpoint WHIP": [
-"WHIP endpoint URL",
-"URL del endpoint WHIP"
-],
-"URL inválida.": [
-"Invalid URL.",
-"URL no válida."
-],
-"Use pelo menos 10 caracteres. Sem a senha ninguém abre o arquivo, nem você: não existe recuperação.": [
-"Use at least 10 characters. Without the password nobody can open the file, not even you: there is no recovery.",
-"Usa al menos 10 caracteres. Sin la contraseña nadie abre el archivo, ni tú: no hay recuperación."
-],
-"Vídeo": [
-"Video",
-"Video"
-],
-"Vídeo local": [
-"Local video",
-"Video local"
-],
-"Vídeo:": [
-"Video:",
-"Video:"
-],
-"WHIP é o padrão aberto para enviar WebRTC a um servidor (MediaMTX, Janus, LiveKit, Cloudflare Stream e o próprio OBS 30+ via servidores compatíveis). Navegadores não falam RTMP; para chegar ao YouTube ou Twitch, aponte o WHIP para o seu servidor e deixe ele repassar em RTMP. A chave é usada só nesta sessão: o Kastel não salva, não registra e apaga o campo ao encerrar. Use apenas endereços https:// em que você confia.": [
-"WHIP is the open standard for sending WebRTC to a server (MediaMTX, Janus, LiveKit, Cloudflare Stream and OBS 30+ through compatible servers). Browsers don't speak RTMP; to reach YouTube or Twitch, point WHIP at your own server and let it relay over RTMP. The key is used only in this session: Kastel doesn't save or log it and clears the field when you stop. Only use https:// addresses you trust.",
-"WHIP es el estándar abierto para enviar WebRTC a un servidor (MediaMTX, Janus, LiveKit, Cloudflare Stream y el propio OBS 30+ mediante servidores compatibles). Los navegadores no hablan RTMP; para llegar a YouTube o Twitch, apunta WHIP a tu servidor y deja que lo reenvíe por RTMP. La clave se usa solo en esta sesión: Kastel no la guarda ni la registra y borra el campo al terminar. Usa solo direcciones https:// en las que confíes."
-],
-"Webcam": [
-"Webcam",
-"Webcam"
-],
-"Zerar filtros": [
-"Reset filters",
-"Restablecer filtros"
-],
-"Zoom (arraste uma área)": [
-"Zoom (drag an area)",
-"Zoom (arrastra un área)"
-],
-"Zoom: arraste uma área (Z). Esc volta": [
-"Zoom: drag an area (Z). Esc goes back",
-"Zoom: arrastra un área (Z). Esc vuelve"
-],
-"a captura de tela": [
-"screen capture",
-"la captura de pantalla"
-],
-"a câmera": [
-"the camera",
-"la cámara"
-],
-"bem-vindo": [
-"welcome",
-"bienvenido"
-],
-"o microfone": [
-"the microphone",
-"el micrófono"
-],
-"padrão": [
-"default",
-"predeterminado"
-],
-"parou": [
-"stopped",
-"se detuvo"
-],
-"pedidos aguardando": [
-"pending requests",
-"solicitudes pendientes"
-],
-"pessoas assistindo": [
-"people watching",
-"personas mirando"
-],
-"pessoas autorizadas": [
-"approved people",
-"personas autorizadas"
-],
-"salas ao vivo": [
-"live rooms",
-"salas en vivo"
-],
-"sem permissão": [
-"no permission",
-"sin permiso"
-],
-"sem registro": [
-"not recorded",
-"sin registro"
-],
-"servidor respondeu {s}": [
-"server answered {s}",
-"el servidor respondió {s}"
-],
-"{n} (cópia)": [
-"{n} (copy)",
-"{n} (copia)"
-],
-"{n} (áudio)": [
-"{n} (audio)",
-"{n} (audio)"
-],
-"{n} assistindo": [
-"{n} watching",
-"{n} mirando"
-],
-"{n} gravação(ões) nesta sessão · {s}": [
-"{n} recording(s) in this session · {s}",
-"{n} grabación(es) en esta sesión · {s}"
-],
-"{n} marcadores": [
-"{n} markers",
-"{n} marcadores"
-],
-"{n} pessoa(s) assistindo": [
-"{n} people watching",
-"{n} persona(s) mirando"
-],
-"Áudio": [
-"Audio",
-"Audio"
-],
-"Áudio:": [
-"Audio:",
-"Audio:"
-],
-"Ângulo": [
-"Angle",
-"Ángulo"
-],
-"“{n}” parou de ser compartilhada.": [
-"“{n}” stopped being shared.",
-"“{n}” dejó de compartirse."
-],
-"Gravação": [
-"Recording",
-"Grabación"
-],
-"Câmera:": [
-"Camera:",
-"Cámara:"
-],
-"Mbps": [
-"Mbps",
-"Mbps"
-],
-"5 min": [
-"5 min",
-"5 min"
-],
-"15 min": [
-"15 min",
-"15 min"
-],
-"30 min": [
-"30 min",
-"30 min"
-],
-"60 min": [
-"60 min",
-"60 min"
-],
-"Memória": [
-"Memory",
-"Memoria"
-],
-"Conta Google com e-mail verificado é obrigatória.": [
-"A Google account with a verified email is required.",
-"Se requiere una cuenta de Google con correo verificado."
-],
-"Assistindo agora": [
-"Watching now",
-"Mirando ahora"
-]
+". Your recordings never leave your computer.": [". Suas gravações nunca saem do seu computador.",". Tus grabaciones nunca salen de tu computadora."],
+".kastel file with invalid parameters.": ["Arquivo .kastel com parâmetros inválidos.","Archivo .kastel con parámetros no válidos."],
+".kastel files are encrypted with Argon2id and AES-256. Without the password nobody can open them, not even you.": ["Arquivos .kastel são criptografados com Argon2id e AES-256. Sem a senha, ninguém abre, nem você.","Los archivos .kastel se cifran con Argon2id y AES-256. Sin la contraseña nadie los abre, ni tú."],
+".kastel files are opened here, in your browser, with the password used when saving. Nothing is sent to the internet.": ["Arquivos .kastel são abertos aqui, no seu navegador, com a senha usada ao salvar. Nada é enviado para a internet.","Los archivos .kastel se abren aquí, en tu navegador, con la contraseña usada al guardar. No se envía nada a internet."],
+".kastel files open on the Kastel home page with the password. Without the password nobody can open them.": ["Arquivos .kastel abrem na página inicial do Kastel, com a senha. Sem a senha ninguém abre o arquivo.","Los archivos .kastel se abren en la página de inicio de Kastel con la contraseña. Sin la contraseña nadie puede abrirlos."],
+"“{n}” didn't play: the link must point straight to the audio and the site must allow it (CORS). Skipping…": ["“{n}” não tocou: o link precisa ser direto para o áudio e o site precisa permitir (CORS). Pulando…","“{n}” no sonó: el enlace debe ir directo al audio y el sitio debe permitirlo (CORS). Saltando…"],
+"“{n}” stopped being shared.": ["“{n}” parou de ser compartilhada.","“{n}” dejó de compartirse."],
+"(a microphone is already in the mixer)": ["(já tem microfone no mixer)","(ya hay un micrófono en el mezclador)"],
+"(already in the mixer)": ["(já no mixer)","(ya en el mezclador)"],
+"(in use: the same feed will be reused)": ["(já em uso: a mesma imagem será reaproveitada)","(en uso: se reutilizará la misma imagen)"],
+"(optional)": ["(opcional)","(opcional)"],
+"(streaming services don't allow playback outside their own app)": ["(serviços de streaming não permitem tocar fora do app deles)","(los servicios de streaming no permiten reproducir fuera de su app)"],
+"(the site doesn't allow reading the list: download the file and use “Open file”)": ["(o site não deixa ler a lista: baixe o arquivo e use “Abrir arquivo”)","(el sitio no permite leer la lista: descarga el archivo y usa “Abrir archivo”)"],
+"{n} (audio)": ["{n} (áudio)","{n} (audio)"],
+"{n} (copy)": ["{n} (cópia)","{n} (copia)"],
+"{n} images": ["{n} imagens","{n} imágenes"],
+"{n} images loaded.": ["{n} imagens carregadas.","{n} imágenes cargadas."],
+"{n} markers": ["{n} marcadores","{n} marcadores"],
+"{n} pages ready. Advance with ← → or in the Slides panel.": ["{n} páginas prontas. Avance com as setas ← → ou no painel Slides.","{n} páginas listas. Avanza con ← → o en el panel Diapositivas."],
+"{n} people watching": ["{n} pessoa(s) assistindo","{n} persona(s) mirando"],
+"{n} recording(s) in this session · {s}": ["{n} gravação(ões) nesta sessão · {s}","{n} grabación(es) en esta sesión · {s}"],
+"{n} scenes": ["{n} cenas","{n} escenas"],
+"{n} songs in the playlist.": ["{n} músicas na playlist.","{n} canciones en la playlist."],
+"{n} watching": ["{n} assistindo","{n} mirando"],
+"{n} web tracks in the playlist.": ["{n} faixas da web na playlist.","{n} pistas de la web en la lista."],
+"{n} wpm": ["{n} ppm","{n} ppm"],
+"{w} words · about {d}": ["{w} palavras · cerca de {d}","{w} palabras · unos {d}"],
+"10 seconds": ["10 segundos","10 segundos"],
+"1080×1080 (square)": ["1080×1080 (quadrado)","1080×1080 (cuadrado)"],
+"1080×1920 (vertical, Reels/Shorts)": ["1080×1920 (vertical, Reels/Shorts)","1080×1920 (vertical, Reels/Shorts)"],
+"12 Mbps (best quality at 1080p)": ["12 Mbps (máxima qualidade em 1080p)","12 Mbps (máxima calidad en 1080p)"],
+"15 min": ["15 min","15 min"],
+"2 framed cameras": ["2 câmeras com moldura","2 cámaras con marco"],
+"2D/3D CAD in the browser for laser cutting and 3D printing.": ["CAD 2D/3D no navegador para corte a laser e impressão 3D.","CAD 2D/3D en el navegador para corte láser e impresión 3D."],
+"3 Mbps (weak connection)": ["3 Mbps (internet fraca)","3 Mbps (internet lenta)"],
+"3 seconds": ["3 segundos","3 segundos"],
+"30 min": ["30 min","30 min"],
+"4.5 Mbps (720p)": ["4,5 Mbps (720p)","4,5 Mbps (720p)"],
+"5 min": ["5 min","5 min"],
+"5 seconds": ["5 segundos","5 segundos"],
+"5-minute break": ["Intervalo de 5 minutos","Pausa de 5 minutos"],
+"6.8 Mbps (1080p 30 fps)": ["6,8 Mbps (1080p 30 fps)","6,8 Mbps (1080p 30 fps)"],
+"60 min": ["60 min","60 min"],
+"9 Mbps (1080p 60 fps)": ["9 Mbps (1080p 60 fps)","9 Mbps (1080p 60 fps)"],
+"90 modular Blockly and AI-literacy lessons aligned with Brazil's BNCC.": ["90 aulas modulares de Blockly e letramento em IA alinhadas à BNCC.","90 clases modulares de Blockly y alfabetización en IA alineadas con la BNCC."],
+"A full-screen video file. Works without camera or microphone.": ["Um arquivo de vídeo em tela cheia. Funciona sem câmera e sem microfone.","Un archivo de vídeo a pantalla completa. Funciona sin cámara ni micrófono."],
+"A video from your computer on the left and your big camera beside it.": ["Vídeo do seu computador à esquerda e sua câmera grande ao lado.","Vídeo de tu ordenador a la izquierda y tu cámara grande al lado."],
+"Ad created. Show it again from the Ads panel or with Shift+{n}.": ["Anúncio criado. Mostre de novo pelo painel Anúncios ou com Shift+{n}.","Anuncio creado. Muéstralo de nuevo desde el panel Anuncios o con Shift+{n}."],
+"Ad or bumper": ["Anúncio ou vinheta","Anuncio o cortinilla"],
+"Ad: appears when you press its button": ["Anúncio: aparece quando você aperta o botão","Anuncio: aparece cuando pulsas el botón"],
+"Add": ["Adicionar","Añadir"],
+"Add a screen, camera or video in “Scene sources”.\nDrag to position. Draw on top. Record with Alt+R.": ["Adicione uma tela, câmera ou vídeo em “Fontes da cena”.\nArraste para posicionar. Desenhe por cima. Grave com Alt+R.","Añade una pantalla, cámara o video en “Fuentes de la escena”.\nArrastra para colocar. Dibuja encima. Graba con Alt+R."],
+"Add files": ["Adicionar arquivos","Añadir archivos"],
+"Add microphones": ["Adicionar microfones","Añadir micrófonos"],
+"Add source": ["Adicionar fonte","Añadir fuente"],
+"Add to playlist": ["Adicionar à playlist","Añadir a la lista"],
+"Add to scene": ["Adicionar na cena","Añadir a la escena"],
+"Ads": ["Anúncios","Anuncios"],
+"Ads (appear at the press of a button)": ["Anúncios (aparecem com um botão)","Anuncios (aparecen con un botón)"],
+"Ads in this scene": ["Anúncios desta cena","Anuncios de esta escena"],
+"Alignment": ["Alinhamento","Alineación"],
+"All": ["Todos","Todos"],
+"All scenes": ["Todas as cenas","Todas las escenas"],
+"All versions and instructions": ["Todas as versões e instruções","Todas las versiones e instrucciones"],
+"and the": ["e a","y la"],
+"Angle": ["Ângulo","Ángulo"],
+"Annotation tools": ["Ferramentas de anotação","Herramientas de anotación"],
+"Another tip": ["Outra dica","Otro consejo"],
+"Any distribution (.AppImage)": ["Qualquer distribuição (.AppImage)","Cualquier distribución (.AppImage)"],
+"Arrow (A)": ["Seta (A)","Flecha (A)"],
+"Arrows": ["Setas","Flechas"],
+"Audio": ["Áudio","Audio"],
+"Audio:": ["Áudio:","Audio:"],
+"Auto display (slides + music)": ["Telão automático (slides + música)","Pantalla automática (diapositivas + música)"],
+"Automatic": ["Automático","Automático"],
+"Automatic (every X seconds)": ["Automático (a cada X segundos)","Automático (cada X segundos)"],
+"Automatic (YouTube's recommendation)": ["Automática (recomendada pelo YouTube)","Automática (recomendada por YouTube)"],
+"Autoplay / stop": ["Passar sozinho / parar","Pasar solo / parar"],
+"Back to the start (Home)": ["Voltar ao início (Home)","Volver al principio (Inicio)"],
+"Back to the studio": ["Voltar para o estúdio","Volver al estudio"],
+"Background": ["Fundo","Fondo"],
+"Background image": ["Imagem de fundo","Imagen de fondo"],
+"Background image added and locked. Unlock it with the padlock to move it.": ["Imagem de fundo adicionada e travada. Destrave no cadeado para mover.","Imagen de fondo añadida y bloqueada. Desbloquéala con el candado para moverla."],
+"Background music: computer folder": ["Músicas de fundo: pasta do computador","Música de fondo: carpeta del equipo"],
+"Background music: files": ["Músicas de fundo: arquivos","Música de fondo: archivos"],
+"Background opacity": ["Opacidade do fundo","Opacidad del fondo"],
+"Background roundness": ["Arredondamento do fundo","Redondeo del fondo"],
+"Be right back!": ["Já voltamos!","¡Ya volvemos!"],
+"Bearer token (optional)": ["Token Bearer (opcional)","Token Bearer (opcional)"],
+"before using it.": ["antes de usar.","antes de usarlo."],
+"Bitrate": ["Taxa","Tasa"],
+"Black": ["Black","Black"],
+"Block programming for Arduino, ESP32 and educational robotics.": ["Programação em blocos para Arduino, ESP32 e robótica educacional.","Programación en bloques para Arduino, ESP32 y robótica educativa."],
+"Blue": ["Azul","Azul"],
+"Blue neon": ["Neon azul","Neón azul"],
+"Bold": ["Negrito","Negrita"],
+"Bold title": ["Título impactante","Título impactante"],
+"Border style": ["Estilo da borda","Estilo del borde"],
+"Border width": ["Espessura da borda","Grosor del borde"],
+"Bottom": ["Base","Abajo"],
+"Bottom left corner": ["Canto inferior esquerdo","Esquina inferior izquierda"],
+"Bottom right corner": ["Canto inferior direito","Esquina inferior derecha"],
+"Break · be right back": ["Intervalo · já voltamos","Pausa · ya volvemos"],
+"Break with gradient text, music and a sponsor ad.": ["Pausa com texto em degradê, música e anúncio de patrocinador.","Pausa con texto degradado, música y anuncio de patrocinador."],
+"Brightness": ["Brilho","Brillo"],
+"Bring to front": ["Trazer para frente","Traer al frente"],
+"Broadcast": ["Transmitir","Transmitir"],
+"Broadcast ended": ["Transmissão encerrada","Transmisión terminada"],
+"Build scenes with your screen, several cameras and mics, music and slides. Draw on top, record in high quality and stream with end-to-end encryption or to YouTube.": ["Monte cenas com tela, várias câmeras e microfones, música e slides. Desenhe por cima, grave em alta qualidade e transmita com criptografia de ponta a ponta ou para o YouTube.","Arma escenas con pantalla, varias cámaras y micrófonos, música y diapositivas. Dibuja encima, graba en alta calidad y transmite con cifrado de extremo a extremo o a YouTube."],
+"Build your scene": ["Monte a cena","Arma la escena"],
+"By speed (words per minute)": ["Por velocidade (palavras por minuto)","Por velocidad (palabras por minuto)"],
+"By total duration of the text": ["Por duração total do texto","Por duración total del texto"],
+"Camera": ["Câmera","Cámara"],
+"Camera (pick one or more)": ["Câmera (escolher uma ou várias)","Cámara (elige una o varias)"],
+"Camera + music + ad": ["Câmera + música + anúncio","Cámara + música + anuncio"],
+"Camera with a green screen? Turn on chroma key in the camera's properties.": ["Câmera com fundo verde? Ligue o chroma key nas propriedades da câmera.","¿Cámara con fondo verde? Activa el chroma key en las propiedades de la cámara."],
+"Can't reach the signalling server. Check your connection and try again.": ["Sem conexão com o servidor de sinalização. Confira a internet e tente de novo.","Sin conexión con el servidor de señalización. Revisa la conexión e inténtalo de nuevo."],
+"Cancel": ["Cancelar","Cancelar"],
+"Cancel countdown, exit zoom, back to select": ["Cancelar contagem, sair do zoom, voltar a selecionar","Cancelar cuenta atrás, salir del zoom, volver a seleccionar"],
+"Caption": ["Legenda","Subtítulo"],
+"Capture": ["Captura","Captura"],
+"Capture cancelled.": ["Captura cancelada.","Captura cancelada."],
+"Capture ended": ["Captura encerrada","Captura terminada"],
+"Capture ended: use Reconnect": ["Captura encerrada: use Reconectar","Captura terminada: usa Reconectar"],
+"Center": ["Centralizar","Centrar"],
+"Centered": ["Centralizado","Centrado"],
+"Change folder": ["Trocar pasta","Cambiar carpeta"],
+"Change what is captured": ["Trocar o que é capturado","Cambiar lo que se captura"],
+"Chapter marker": ["Marcador de capítulo","Marcador de capítulo"],
+"Chapter marker (Alt+B)": ["Marcador de capítulo (Alt+B)","Marcador de capítulo (Alt+B)"],
+"Choose a .kastel file": ["Escolher arquivo .kastel","Elegir archivo .kastel"],
+"Choose a .kastel file.": ["Escolha um arquivo .kastel.","Elige un archivo .kastel."],
+"Choose cameras": ["Escolher câmeras","Elegir cámaras"],
+"Choose devices": ["Escolher dispositivos","Elegir dispositivos"],
+"Choose microphones": ["Escolher microfones","Elegir micrófonos"],
+"Choose the {n} cameras": ["Escolher as {n} câmeras","Elegir las {n} cámaras"],
+"Choose the 2 cameras": ["Escolher as 2 câmeras","Elegir las 2 cámaras"],
+"Choose the ad image": ["Escolher a imagem da propaganda","Elegir la imagen del anuncio"],
+"Choose the camera": ["Escolher a câmera","Elegir la cámara"],
+"Choose the microphone": ["Escolher o microfone","Elegir el micrófono"],
+"Choose the music folder": ["Escolher a pasta de músicas","Elegir la carpeta de música"],
+"Choose the screen, window or tab": ["Escolher a tela, janela ou aba","Elegir la pantalla, ventana o pestaña"],
+"Choose the slides folder (images)": ["Escolher a pasta de slides (imagens)","Elegir la carpeta de diapositivas (imágenes)"],
+"Choose the video file": ["Escolher o arquivo de vídeo","Elegir el archivo de vídeo"],
+"Choose…": ["Escolher…","Elegir…"],
+"Chroma key unavailable: this browser has no WebGL.": ["Chroma key indisponível: o navegador não oferece WebGL.","Chroma key no disponible: el navegador no ofrece WebGL."],
+"Circle": ["Círculo","Círculo"],
+"Circuit and Arduino Uno simulator in the browser.": ["Simulador de circuitos e de Arduino Uno no navegador.","Simulador de circuitos y de Arduino Uno en el navegador."],
+"Circular gradient": ["Degradê circular","Degradado circular"],
+"Classic white": ["Branco clássico","Blanco clásico"],
+"Clear drawings": ["Limpar desenhos","Borrar dibujos"],
+"Clear drawings (Shift+C)": ["Limpar desenhos (Shift+C)","Borrar dibujos (Shift+C)"],
+"Clear Kastel data in this browser": ["Apagar os dados do Kastel neste navegador","Borrar los datos de Kastel en este navegador"],
+"Clear playlist": ["Limpar playlist","Vaciar playlist"],
+"Clear the text": ["Apagar o texto","Borrar el texto"],
+"Click again to clear": ["Clique de novo para apagar","Haz clic de nuevo para borrar"],
+"Click again to delete": ["Clique de novo para excluir","Haz clic de nuevo para eliminar"],
+"Click again to remove": ["Clique de novo para remover","Haz clic de nuevo para quitar"],
+"Click each step. Skip anything you don't want: you can add it later with the sources + button.": ["Clique em cada passo. Pode pular o que não quiser: dá para adicionar depois pelo botão + das fontes.","Haz clic en cada paso. Puedes saltar lo que no quieras: se puede añadir después con el botón + de fuentes."],
+"Click to show or hide. Shortcut:": ["Clique para mostrar ou esconder. Atalho:","Haz clic para mostrar u ocultar. Atajo:"],
+"Clock": ["Relógio","Reloj"],
+"Clock or timer": ["Relógio ou cronômetro","Reloj o cronómetro"],
+"Close": ["Fechar","Cerrar"],
+"Close player": ["Fechar player","Cerrar reproductor"],
+"Close room": ["Encerrar sala","Cerrar sala"],
+"Close teleprompter (Esc)": ["Fechar teleprompter (Esc)","Cerrar teleprompter (Esc)"],
+"Code copied.": ["Código copiado.","Código copiado."],
+"Code on GitHub": ["Código no GitHub","Código en GitHub"],
+"Collaborative digital boards for classes and teams.": ["Murais digitais colaborativos para turmas e equipes.","Murales digitales colaborativos para clases y equipos."],
+"Color": ["Cor","Color"],
+"Color 1": ["Cor 1","Color 1"],
+"Color 2": ["Cor 2","Color 2"],
+"Color or gradient": ["Cor ou degradê","Color o degradado"],
+"Colors": ["Cores","Colores"],
+"Compositor": ["Compositor","Compositor"],
+"Compressor on master (more even voice)": ["Compressor no mestre (voz mais uniforme)","Compresor en el máster (voz más uniforme)"],
+"Computer audio": ["Som do computador","Sonido del equipo"],
+"Computer audio is in the mixer. Use headphones to avoid echo.": ["Som do computador no mixer. Use fone de ouvido para não gerar eco.","Sonido del equipo en el mezclador. Usa auriculares para evitar eco."],
+"Connecting to the relay…": ["Conectando ao retransmissor…","Conectando al retransmisor…"],
+"Connecting…": ["Conectando…","Conectando…"],
+"Connection dropped. Reconnecting…": ["Conexão caiu. Reconectando…","Se cayó la conexión. Reconectando…"],
+"Connection failed": ["A conexão falhou","La conexión falló"],
+"Contain": ["Conter","Contener"],
+"Continue": ["Continuar","Continuar"],
+"Contrast": ["Contraste","Contraste"],
+"Copy code": ["Copiar código","Copiar código"],
+"Copy link": ["Copiar link","Copiar enlace"],
+"Corner rounding": ["Arredondamento dos cantos","Redondeo de esquinas"],
+"Couldn't clear it right now. Try again.": ["Não foi possível apagar agora. Tente de novo.","No se pudo borrar ahora. Inténtalo de nuevo."],
+"Couldn't connect to the relay.": ["Não foi possível conectar ao retransmissor.","No se pudo conectar al retransmisor."],
+"Couldn't join.": ["Não foi possível entrar.","No se pudo entrar."],
+"Couldn't open that image.": ["Não consegui abrir essa imagem.","No se pudo abrir esa imagen."],
+"Couldn't open the PDF “{n}”.": ["Não consegui abrir o PDF “{n}”.","No pude abrir el PDF “{n}”."],
+"Couldn't open the room: {m}": ["Não foi possível abrir a sala: {m}","No se pudo abrir la sala: {m}"],
+"Couldn't open the room. Try again.": ["Não foi possível abrir a sala. Tente de novo.","No se pudo abrir la sala. Inténtalo de nuevo."],
+"Couldn't play “{n}”. Skipping…": ["Não consegui tocar “{n}”. Pulando…","No pude reproducir “{n}”. Saltando…"],
+"Couldn't start recording: {m}": ["Não foi possível iniciar a gravação: {m}","No se pudo iniciar la grabación: {m}"],
+"Couldn't start: {m}": ["Não foi possível começar: {m}","No se pudo empezar: {m}"],
+"Couldn't use {w}: {m}": ["Não foi possível usar {w}: {m}","No se pudo usar {w}: {m}"],
+"Couldn't write to disk. Stopping…": ["Não foi possível gravar no disco. Parando…","No se pudo escribir en el disco. Deteniendo…"],
+"Countdown": ["Contagem regressiva","Cuenta atrás"],
+"Coupon: KASTEL20": ["Cupom: KASTEL20","Cupón: KASTEL20"],
+"Cover": ["Cobrir","Cubrir"],
+"Crop (%)": ["Recortar (%)","Recortar (%)"],
+"Current time": ["Hora atual","Hora actual"],
+"Dashed": ["Tracejada","Discontinua"],
+"Data cleared": ["Dados apagados","Datos borrados"],
+"Decrypting…": ["Descriptografando…","Descifrando…"],
+"Decrypting… {p}%": ["Descriptografando… {p}%","Descifrando… {p}%"],
+"default": ["padrão","predeterminado"],
+"Delete scene": ["Excluir cena","Eliminar escena"],
+"Deployed from the project's relay/ folder (Cloud Run or any server with Docker), with the password in the RELAY_TOKEN variable. Only use relays you trust: they see the video and the key.": ["Publicado a partir da pasta relay/ do projeto (Cloud Run ou qualquer servidor com Docker), com a senha na variável RELAY_TOKEN. Use só retransmissores em que você confia: eles veem o vídeo e a chave.","Publicado desde la carpeta relay/ del proyecto (Cloud Run o cualquier servidor con Docker), con la contraseña en la variable RELAY_TOKEN. Usa solo retransmisores de confianza: ven el video y la clave."],
+"Destination": ["Destino","Destino"],
+"Device": ["Dispositivo","Dispositivo"],
+"Diamond": ["Losango","Rombo"],
+"Discard": ["Descartar","Descartar"],
+"Disconnect everyone": ["Desconectar todos","Desconectar a todos"],
+"Disk": ["Disco","Disco"],
+"Disk (encrypted)": ["Disco (criptografado)","Disco (cifrado)"],
+"Display": ["Títulos","Títulos"],
+"Done": ["Pronto","Listo"],
+"Done.": ["Pronto.","Listo."],
+"Dotted": ["Pontilhada","Punteada"],
+"Double": ["Dupla","Doble"],
+"Double-click to rename. Switch with": ["Clique duas vezes para renomear. Troque com","Doble clic para renombrar. Cambia con"],
+"Download": ["Baixar","Descargar"],
+"Download .kastel": ["Baixar .kastel","Descargar .kastel"],
+"Download encrypted (.kastel)": ["Baixar criptografado (.kastel)","Descargar cifrado (.kastel)"],
+"Download Kastel for desktop": ["Baixar o Kastel para computador","Descargar Kastel para escritorio"],
+"Download unencrypted video": ["Baixar vídeo sem criptografia","Descargar video sin cifrar"],
+"Download video": ["Baixar vídeo","Descargar video"],
+"Downloaded": ["Já baixado","Ya descargado"],
+"Drag sources on the monitor; corners resize (Shift frees the aspect ratio, Alt turns off snapping). Arrows move 1 px, Shift+arrows 10 px.": ["Arraste as fontes no monitor; os cantos redimensionam (Shift solta a proporção, Alt desliga o ímã). Setas movem 1 px, Shift+setas 10 px.","Arrastra las fuentes en el monitor; las esquinas redimensionan (Shift libera la proporción, Alt desactiva el imán). Las flechas mueven 1 px, Shift+flechas 10 px."],
+"Drag to reorder layers: what's at the top of the list is drawn on top.": ["Arraste para mudar a ordem das camadas: o que está no topo da lista aparece por cima.","Arrastra para cambiar el orden de las capas: lo que está arriba en la lista se ve encima."],
+"Draw and zoom": ["Desenhe e dê zoom","Dibuja y haz zoom"],
+"Duplicate scene": ["Duplicar cena","Duplicar escena"],
+"Duration:": ["Duração:","Duración:"],
+"Each template creates a new scene. Nothing you've built is deleted.": ["Cada modelo cria uma cena nova. Nada do que você já montou é apagado.","Cada plantilla crea una escena nueva. No se borra nada de lo que ya montaste."],
+"Edge smoothness": ["Suavidade da borda","Suavidad del borde"],
+"Edit text and settings": ["Editar texto e ajustes","Editar texto y ajustes"],
+"Education": ["Educação","Educación"],
+"Ellipse (O)": ["Elipse (O)","Elipse (O)"],
+"Empty scene. Use + to add a screen, camera, image, text…": ["Cena vazia. Use + para adicionar tela, câmera, imagem, texto…","Escena vacía. Usa + para añadir pantalla, cámara, imagen, texto…"],
+"Encrypt the file with a password (AES-256, creates a .kastel)": ["Criptografar o arquivo com senha (AES-256, gera um .kastel)","Cifrar el archivo con contraseña (AES-256, genera un .kastel)"],
+"Encrypted": ["Criptografado","Cifrado"],
+"Encrypted file downloaded.": ["Arquivo criptografado baixado.","Archivo cifrado descargado."],
+"Encrypted file password": ["Senha do arquivo criptografado","Contraseña del archivo cifrado"],
+"Encrypting…": ["Criptografando…","Cifrando…"],
+"End": ["Encerrar","Terminar"],
+"End-to-end · AES-256": ["Ponta a ponta · AES-256","Extremo a extremo · AES-256"],
+"End-to-end encryption on": ["Criptografia de ponta a ponta ativa","Cifrado de extremo a extremo activo"],
+"Ended": ["Encerrado","Terminado"],
+"Enter the relay password (the server's RELAY_TOKEN variable).": ["Informe a senha do retransmissor (a variável RELAY_TOKEN do servidor).","Indica la contraseña del retransmisor (la variable RELAY_TOKEN del servidor)."],
+"Enter the relay server address (wss://…/ws).": ["Informe o endereço do servidor de retransmissão (wss://…/ws).","Indica la dirección del servidor de retransmisión (wss://…/ws)."],
+"Entire screen": ["Tela inteira","Pantalla completa"],
+"Entrance": ["Entrada","Entrada"],
+"Eraser (E)": ["Borracha (E)","Borrador (E)"],
+"Esc or click to cancel": ["Esc ou clique para cancelar","Esc o clic para cancelar"],
+"Events": ["Eventos","Eventos"],
+"Everything a live show needs, nothing to install": ["Tudo o que uma live precisa, sem instalar nada","Todo lo que necesita un directo, sin instalar nada"],
+"Extra bold": ["Extranegrito","Extranegrita"],
+"Fade": ["Esmaecer","Fundido"],
+"Fade out": ["Desvanecer","Desvanecer"],
+"Fades": ["Esmaece","Se desvanece"],
+"Failed": ["Falhou","Falló"],
+"Failed: {m} (the server must allow CORS)": ["Falhou: {m} (o servidor precisa permitir CORS)","Falló: {m} (el servidor debe permitir CORS)"],
+"Failed.": ["Falhou.","Falló."],
+"Faster (+)": ["Mais rápido (+)","Más rápido (+)"],
+"Features": ["Recursos","Funciones"],
+"File corrupted or tampered with.": ["Arquivo corrompido ou alterado.","Archivo dañado o alterado."],
+"File format": ["Formato do arquivo","Formato del archivo"],
+"File password": ["Senha do arquivo","Contraseña del archivo"],
+"File too large for the teleprompter (2 MB max).": ["Arquivo grande demais para o teleprompter (máximo 2 MB).","Archivo demasiado grande para el teleprompter (máximo 2 MB)."],
+"Files are read from your computer and never go to the internet. Only use music you have the rights to, especially in public streams.": ["Os arquivos são lidos do seu computador e não vão para a internet. Use só músicas que você tem direito de usar, principalmente em transmissões públicas.","Los archivos se leen de tu computadora y no van a internet. Usa solo música que tengas derecho a usar, sobre todo en transmisiones públicas."],
+"Fill": ["Preencher","Rellenar"],
+"Filters": ["Filtros","Filtros"],
+"Finish the template": ["Complete o modelo","Completa la plantilla"],
+"Finish the template: {n}": ["Complete o modelo: {n}","Completa la plantilla: {n}"],
+"First": ["Primeiro","Primero"],
+"Fit": ["Encaixe","Ajuste"],
+"Fit to screen": ["Ajustar à tela","Ajustar a la pantalla"],
+"Flip vertically": ["Inverter na vertical","Invertir en vertical"],
+"Floating mini controls": ["Mini controles flutuantes","Minicontroles flotantes"],
+"Floating monitor open. Full mini controls need a recent Chrome or Edge.": ["Monitor flutuante aberto. Mini controles completos exigem Chrome ou Edge recentes.","Monitor flotante abierto. Los minicontroles completos requieren Chrome o Edge recientes."],
+"Floating window (stays on top of other apps)": ["Janela flutuante (fica por cima de outros apps)","Ventana flotante (queda encima de otras apps)"],
+"Floating window not available in this browser.": ["Janela flutuante indisponível neste navegador ou visualizador.","Ventana flotante no disponible en este navegador."],
+"Follow the channel ❤": ["Siga o canal ❤","Sigue el canal ❤"],
+"Font": ["Fonte","Fuente"],
+"Font size (px):": ["Tamanho da letra (px):","Tamaño de letra (px):"],
+"For security, the relay must use wss:// (TLS).": ["Por segurança, o retransmissor precisa usar wss:// (TLS).","Por seguridad, el retransmisor debe usar wss:// (TLS)."],
+"For security, use an https:// address.": ["Por segurança, use um endereço https://.","Por seguridad, usa una dirección https://."],
+"For those with their own server": ["Para quem tem um servidor próprio","Para quien tiene su propio servidor"],
+"Format": ["Formato","Formato"],
+"Frame": ["Moldura","Marco"],
+"Frame preset": ["Moldura pronta","Marco predefinido"],
+"Frame time": ["Quadro","Cuadro"],
+"Frame with inlay": ["Moldura com filete","Marco con filete"],
+"Framed screen, rounded camera at the side and a topic banner.": ["Tela emoldurada, câmera arredondada ao lado e faixa com o tema.","Pantalla enmarcada, cámara redondeada al lado y franja con el tema."],
+"Frames per second": ["Quadros por segundo","Cuadros por segundo"],
+"Free · no sign-in · open source": ["Grátis · sem login · código aberto","Gratis · sin inicio de sesión · código abierto"],
+"Free and open source": ["Grátis e de código aberto","Gratis y de código abierto"],
+"From the start": ["Do início","Desde el inicio"],
+"From the web": ["Da web","De la web"],
+"Full camera with a caption for your name and job.": ["Câmera cheia com legenda do nome e da profissão.","Cámara completa con rótulo de nombre y profesión."],
+"Full screen isn't available here.": ["Tela cheia indisponível aqui.","Pantalla completa no disponible aquí."],
+"Full screen, round camera with a gradient frame and recording time.": ["Tela cheia, câmera redonda com moldura em degradê e tempo de gravação.","Pantalla completa, cámara redonda con marco degradado y tiempo de grabación."],
+"Full-screen camera, name banner, background music and a “Subscribe” ad.": ["Câmera em tela cheia, faixa com seu nome, música de fundo e anúncio “Inscreva-se”.","Cámara a pantalla completa, franja con tu nombre, música de fondo y anuncio “Suscríbete”."],
+"Full-screen game, neon hexagon camera, clock and a “Follow” ad.": ["Jogo em tela cheia, câmera em hexágono neon, relógio e anúncio “Siga o canal”.","Juego a pantalla completa, cámara en hexágono neón, reloj y anuncio “Sigue el canal”."],
+"Full-screen slides that advance by themselves, music and a clock. Great for events and lobbies.": ["Slides em tela cheia passando sozinhos, música e relógio. Ótimo para eventos e recepção.","Diapositivas a pantalla completa que pasan solas, música y reloj. Ideal para eventos y recepción."],
+"Fullscreen": ["Tela cheia","Pantalla completa"],
+"Gameplay with hexagon camera": ["Gameplay com câmera hexagonal","Gameplay con cámara hexagonal"],
+"Get the app": ["Baixar app","Descargar app"],
+"Go live": ["Entrar ao vivo","Salir en vivo"],
+"Goes above every other layer": ["Fica por cima de todas as outras camadas","Queda encima de todas las demás capas"],
+"Goes beneath every other layer": ["Fica por baixo de todas as outras camadas","Queda debajo de todas las demás capas"],
+"Gold": ["Ouro","Oro"],
+"Good afternoon": ["Boa tarde","Buenas tardes"],
+"Good evening": ["Boa noite","Buenas noches"],
+"Good morning": ["Bom dia","Buenos días"],
+"Gradient": ["Degradê","Degradado"],
+"Gradient angle": ["Ângulo do degradê","Ángulo del degradado"],
+"Gradient to": ["Degradê até","Degradado hasta"],
+"Green": ["Verde","Verde"],
+"Green screen (chroma key)": ["Fundo verde (chroma key)","Pantalla verde (chroma key)"],
+"Green spill reduction": ["Redução de reflexo verde","Reducción de reflejo verde"],
+"Grows": ["Cresce","Crece"],
+"Guest": ["Convidado(a)","Invitado(a)"],
+"Handwriting": ["Manuscritas","Manuscritas"],
+"Handwritten note": ["Anotação à mão","Nota a mano"],
+"Hard cut": ["Corte seco","Corte seco"],
+"Heart": ["Coração","Corazón"],
+"Height": ["Altura","Alto"],
+"Hello!": ["Olá!","¡Hola!"],
+"Hexagon": ["Hexágono","Hexágono"],
+"Hidden until I press its button": ["Fica escondido e aparece só quando eu apertar o botão","Queda oculto y aparece solo cuando pulso el botón"],
+"Hide": ["Ocultar","Ocultar"],
+"Highlight the reading line": ["Destacar a linha de leitura","Resaltar la línea de lectura"],
+"Highlighter (H)": ["Marca-texto (H)","Resaltador (H)"],
+"Holding screen with music, clock and background images rolling.": ["Tela de espera com música, relógio e imagens de fundo passando.","Pantalla de espera con música, reloj e imágenes de fondo pasando."],
+"Home": ["Início","Inicio"],
+"Host": ["Apresentador(a)","Presentador(a)"],
+"hours recorded": ["horas gravadas","horas grabadas"],
+"How it works": ["Como funciona","Cómo funciona"],
+"How to advance": ["Como avançar","Cómo avanzar"],
+"Ice": ["Gelo","Hielo"],
+"Image": ["Imagem","Imagen"],
+"Image ad": ["Anúncio com imagem","Anuncio con imagen"],
+"Images and video": ["Imagens e vídeo","Imágenes y video"],
+"In every scene": ["Em todas as cenas","En todas las escenas"],
+"In manual mode, advance with": ["No modo manual, avance com","En modo manual, avanza con"],
+"In the studio, “Add source” → Camera lets you pick which camera to use. Repeat to put several in the same scene.": ["No estúdio, “Adicionar fonte” → Câmera deixa escolher qual câmera usar. Repita para colocar várias na mesma cena.","En el estudio, “Añadir fuente” → Cámara deja elegir qué cámara usar. Repite para poner varias en la misma escena."],
+"In YouTube Studio, open “Go live” → “Stream”, copy the stream key and paste it here. Browsers don't speak RTMP, so Kastel sends the video, encrypted (TLS), to a relay server that converts it to H.264/AAC and delivers it to YouTube. Kastel offers no public relay: deploy your own from the project's relay/ folder (Cloud Run or Docker) and enter its address and password below. This part isn't end-to-end: the relay processes the video in memory (without saving it) and YouTube receives it to publish.": ["No YouTube Studio, abra “Transmitir ao vivo” → “Stream”, copie a chave de transmissão e cole aqui. Navegadores não falam RTMP, então o Kastel envia o vídeo, cifrado (TLS), para um servidor de retransmissão que converte para H.264/AAC e entrega ao YouTube. O Kastel não oferece um retransmissor público: publique o seu a partir da pasta relay/ do projeto (Cloud Run ou Docker) e informe o endereço e a senha abaixo. Esse trecho não é ponta a ponta: o retransmissor processa o vídeo em memória (sem gravar) e o YouTube recebe para publicar.","En YouTube Studio, abre “Emitir en directo” → “Emisión”, copia la clave de transmisión y pégala aquí. Los navegadores no hablan RTMP, así que Kastel envía el video, cifrado (TLS), a un servidor de retransmisión que lo convierte a H.264/AAC y lo entrega a YouTube. Kastel no ofrece un retransmisor público: publica el tuyo desde la carpeta relay/ del proyecto (Cloud Run o Docker) e indica abajo la dirección y la contraseña. Este tramo no es de extremo a extremo: el retransmisor procesa el video en memoria (sin guardarlo) y YouTube lo recibe para publicarlo."],
+"Incomplete file.": ["Arquivo incompleto.","Archivo incompleto."],
+"Ingest server": ["Servidor de ingestão","Servidor de ingesta"],
+"Installer (.exe)": ["Instalador (.exe)","Instalador (.exe)"],
+"Intel and Apple Silicon (.dmg)": ["Intel e Apple Silicon (.dmg)","Intel y Apple Silicon (.dmg)"],
+"Invalid code. It has 12 letters and numbers, like ABCD-EFGH-JK23.": ["Código inválido. Ele tem 12 letras e números, como ABCD-EFGH-JK23.","Código no válido. Tiene 12 letras y números, como ABCD-EFGH-JK23."],
+"Invalid ingest server or stream key.": ["Servidor de ingestão ou chave de transmissão inválidos.","Servidor de ingesta o clave de transmisión inválidos."],
+"Invalid URL.": ["URL inválida.","URL no válida."],
+"Italic": ["Itálico","Cursiva"],
+"Join": ["Entrar","Entrar"],
+"Kastel · Home": ["Kastel · Início","Kastel · Inicio"],
+"Kastel · Privacy Policy": ["Kastel · Política de Privacidade","Kastel · Política de Privacidad"],
+"Kastel · Recording and streaming studio": ["Kastel · Estúdio de gravação e transmissão","Kastel · Estudio de grabación y transmisión"],
+"Kastel · Terms of Use": ["Kastel · Termos de Uso","Kastel · Términos de Uso"],
+"Kastel · Watch": ["Kastel · Assistir","Kastel · Ver"],
+"Kastel for desktop: Windows, macOS and Linux": ["Kastel para computador: Windows, macOS e Linux","Kastel para escritorio: Windows, macOS y Linux"],
+"Kastel has no plans, ads or sign-in. Everything runs in your browser, and the code is open on GitHub for anyone to read, study or contribute to.": ["O Kastel não tem planos, anúncios nem login. Tudo roda no seu navegador e o código está aberto no GitHub para quem quiser ler, estudar ou contribuir.","Kastel no tiene planes, anuncios ni inicio de sesión. Todo se ejecuta en tu navegador y el código está abierto en GitHub para quien quiera leerlo, estudiarlo o contribuir."],
+"Kastel is free, has no sign-in and no server holding anyone's data. Recordings, scenes, music and slides stay in this browser or in the files you save.": ["O Kastel é grátis, não tem login e não tem servidor com dados de quem usa. Gravações, cenas, músicas e slides ficam só neste navegador ou nos arquivos que você salvar.","Kastel es gratis, no tiene inicio de sesión ni servidor con datos de quien lo usa. Grabaciones, escenas, música y diapositivas quedan solo en este navegador o en los archivos que guardes."],
+"Kastel keeps nothing: the recording stays only in this tab's memory until you download it, or goes straight to a file on your disk while recording.": ["O Kastel não guarda nada: a gravação fica só na memória desta aba até você baixar, ou vai direto para um arquivo no seu disco enquanto grava.","Kastel no guarda nada: la grabación queda solo en la memoria de esta pestaña hasta que la descargues, o va directo a un archivo en tu disco mientras grabas."],
+"Kastel processes video and audio in your browser. Nobody receives your recordings. Room streams are encrypted frame by frame with a key only people with the code know.": ["O Kastel processa vídeo e áudio no seu navegador. Ninguém recebe as suas gravações. Transmissões em sala são cifradas quadro a quadro com uma chave que só quem tem o código conhece.","Kastel procesa video y audio en tu navegador. Nadie recibe tus grabaciones. Las transmisiones en sala se cifran cuadro a cuadro con una clave que solo conoce quien tiene el código."],
+"Keyboard shortcuts": ["Atalhos de teclado","Atajos de teclado"],
+"Larger text": ["Letra maior","Letra más grande"],
+"Laser · eraser": ["Laser · borracha","Láser · borrador"],
+"Laser (L)": ["Laser (L)","Láser (L)"],
+"Launch": ["Lançamento","Lanzamiento"],
+"Leave room": ["Sair da sala","Salir de la sala"],
+"Left": ["Esquerda","Izquierda"],
+"Lesson title": ["Título da aula","Título de la clase"],
+"Lesson with screen and side camera": ["Aula com tela e câmera lateral","Clase con pantalla y cámara lateral"],
+"Lesson with slides": ["Aula com slides","Clase con diapositivas"],
+"Letter spacing": ["Espaço entre letras","Espacio entre letras"],
+"Library": ["Biblioteca","Biblioteca"],
+"Light": ["Fino","Fina"],
+"Line height": ["Altura da linha","Altura de línea"],
+"Line spacing:": ["Entre linhas:","Interlineado:"],
+"Link copied.": ["Link copiado.","Enlace copiado."],
+"Link in the description ↓": ["Link na descrição ↓","Enlace en la descripción ↓"],
+"Live": ["Ao vivo","En vivo"],
+"LIVE": ["AO VIVO","EN VIVO"],
+"Live on server": ["Ao vivo no servidor","En vivo en el servidor"],
+"Live on your YouTube channel": ["Ao vivo no seu canal do YouTube","En vivo en tu canal de YouTube"],
+"Live on YouTube": ["Ao vivo no YouTube","En vivo en YouTube"],
+"Loading…": ["Carregando…","Cargando…"],
+"Local video": ["Vídeo local","Video local"],
+"Lock": ["Travar","Bloquear"],
+"Long recording? Tick “Save straight to disk” in the Output tab so you don't depend on memory.": ["Gravação longa? Marque “Salvar direto no disco” na aba Saída para não depender da memória.","¿Grabación larga? Marca “Guardar directo en el disco” en la pestaña Salida para no depender de la memoria."],
+"Loop": ["Repetir","Repetir"],
+"Loop at the end": ["Recomeçar no fim","Repetir al final"],
+"Lower the music when someone speaks into the mic": ["Abaixar a música quando alguém falar no microfone","Bajar la música cuando alguien hable al micrófono"],
+"main risks": ["principais riscos","principales riesgos"],
+"Manual": ["Manual","Manual"],
+"Manual (buttons, ← → keys or a presentation clicker)": ["Manual (botões, setas ← → ou passador de slides)","Manual (botones, flechas ← → o pasador de diapositivas)"],
+"Mark": ["Marcar","Marcar"],
+"Marker {n}": ["Marcador {n}","Marcador {n}"],
+"Marker at {t}": ["Marcador em {t}","Marcador en {t}"],
+"Master (goes into the recording)": ["Mestre (vai para a gravação)","Máster (va a la grabación)"],
+"Mbps": ["Mbps","Mbps"],
+"Medium": ["Médio","Media"],
+"Memory": ["Memória","Memoria"],
+"Microphone": ["Microfone","Micrófono"],
+"Microphone (all scenes or just this one)": ["Microfone (em todas as cenas ou só nesta)","Micrófono (en todas las escenas o solo en esta)"],
+"Microphone muted": ["Microfone silenciado","Micrófono silenciado"],
+"Microphone on": ["Microfone ligado","Micrófono activado"],
+"Mirror": ["Espelhar","Espejo"],
+"Mirror (teleprompter glass)": ["Espelhar (vidro de teleprompter)","Reflejar (cristal de teleprompter)"],
+"Mirror horizontally (teleprompter glass)": ["Espelhar na horizontal (vidro de teleprompter)","Reflejar en horizontal (cristal de teleprompter)"],
+"Monitor audio": ["Ouvir retorno","Escuchar retorno"],
+"Monospace": ["Monoespaçada","Monoespaciada"],
+"More platforms": ["Mais plataformas","Más plataformas"],
+"Move layer down": ["Descer camada","Bajar capa"],
+"Move layer up": ["Subir camada","Subir capa"],
+"Move source (Shift = 10 px)": ["Mover fonte (Shift = 10 px)","Mover fuente (Shift = 10 px)"],
+"Multiple cameras and mics": ["Várias câmeras e microfones","Varias cámaras y micrófonos"],
+"Music": ["Música","Música"],
+"Music and slides from folders": ["Músicas e slides de pastas","Música y diapositivas desde carpetas"],
+"Music playlist": ["Playlist de músicas","Playlist de música"],
+"Music volume while talking:": ["Volume da música durante a fala:","Volumen de la música al hablar:"],
+"Mute": ["Silenciar","Silenciar"],
+"Mute / unmute microphone": ["Silenciar / ligar microfone","Silenciar / activar micrófono"],
+"Name": ["Nome","Nombre"],
+"Name strap (lower third)": ["Faixa de nome (lower third)","Rótulo de nombre (lower third)"],
+"Neon": ["Neon","Neón"],
+"Neon (glow)": ["Neon (brilho)","Neón (brillo)"],
+"New scene": ["Nova cena","Nueva escena"],
+"Next": ["Próxima","Siguiente"],
+"Next (→)": ["Próximo (→)","Siguiente (→)"],
+"Next song in the playlist": ["Próxima música da playlist","Siguiente canción de la playlist"],
+"No account needed.": ["Sem criar conta.","Sin crear cuenta."],
+"No ads and no trackers": ["Sem anúncios e sem rastreadores","Sin anuncios ni rastreadores"],
+"No answer from the host. Is the room still open?": ["Sem resposta de quem transmite. A sala ainda está aberta?","Sin respuesta de quien transmite. ¿La sala sigue abierta?"],
+"No audio channels yet. Add a microphone, share a screen with audio or use a video file.": ["Nenhum canal de áudio ainda. Adicione um microfone, compartilhe uma tela com áudio ou use um arquivo de vídeo.","Aún no hay canales de audio. Añade un micrófono, comparte una pantalla con audio o usa un archivo de video."],
+"No countdown": ["Sem contagem","Sin cuenta atrás"],
+"No device found for {w}.": ["Nenhum dispositivo encontrado para {w}.","No se encontró ningún dispositivo para {w}."],
+"No frame": ["Sem moldura","Sin marco"],
+"No https:// links found in that file.": ["Nenhum link https:// encontrado nesse arquivo.","No se encontraron enlaces https:// en ese archivo."],
+"No images or PDFs found. Pick a folder with JPG, PNG, WebP, GIF or PDF.": ["Nenhuma imagem ou PDF encontrado. Escolha uma pasta com JPG, PNG, WebP, GIF ou PDF.","No se encontraron imágenes ni PDF. Elige una carpeta con JPG, PNG, WebP, GIF o PDF."],
+"No install (portable .exe)": ["Sem instalar (.exe portátil)","Sin instalar (.exe portátil)"],
+"No limit": ["Sem limite","Sin límite"],
+"No music found. Formats: MP3, M4A, AAC, OGG, OPUS, WAV, FLAC.": ["Nenhuma música encontrada. Formatos: MP3, M4A, AAC, OGG, OPUS, WAV, FLAC.","No se encontró música. Formatos: MP3, M4A, AAC, OGG, OPUS, WAV, FLAC."],
+"No playlist track could play.": ["Nenhuma faixa da playlist conseguiu tocar.","Ninguna pista de la lista pudo sonar."],
+"No recordings in this session. Click Record (or Alt+R). Kastel keeps nothing: download the video before closing the page.": ["Nenhuma gravação nesta sessão. Clique em Gravar (ou Alt+R). O Kastel não guarda nada: baixe o vídeo antes de fechar a página.","No hay grabaciones en esta sesión. Haz clic en Grabar (o Alt+R). Kastel no guarda nada: descarga el video antes de cerrar la página."],
+"No server of ours keeps your data": ["Nenhum servidor nosso guarda dados seus","Ningún servidor nuestro guarda tus datos"],
+"No sign-in and no sign-up": ["Sem login e sem cadastro","Sin inicio de sesión ni registro"],
+"No sign-up: just open it and use it. By using it, you agree to the": ["Sem cadastro: abra e use. Ao usar, você concorda com os","Sin registro: ábrelo y úsalo. Al usarlo, aceptas los"],
+"No song": ["Nenhuma música","Ninguna canción"],
+"No sound came through. In the sharing window, turn on “Share system audio” (Windows and ChromeOS, entire screen) or pick a tab and turn on “Share tab audio” (on Mac, only tabs have sound).": ["Nenhum som veio junto. Na janela de compartilhamento, ligue “Compartilhar áudio do sistema” (Windows e ChromeOS, tela inteira) ou escolha uma aba e ligue “Compartilhar áudio da aba” (no Mac, só abas têm som).","No llegó sonido. En la ventana de compartir, activa “Compartir audio del sistema” (Windows y ChromeOS, pantalla completa) o elige una pestaña y activa “Compartir audio de la pestaña” (en Mac, solo las pestañas tienen sonido)."],
+"No system is 100% secure: an infected computer, browser extensions or a forwarded room code can expose what you record. Read the": ["Nenhum sistema é 100% seguro: um computador infectado, extensões do navegador ou um código de sala repassado podem expor o que você grava. Leia os","Ningún sistema es 100% seguro: una computadora infectada, extensiones del navegador o un código de sala reenviado pueden exponer lo que grabas. Lee los"],
+"Nobody watching yet": ["Ninguém assistindo ainda","Nadie mirando todavía"],
+"Noise and echo suppression on the microphone": ["Supressão de ruído e eco no microfone","Supresión de ruido y eco en el micrófono"],
+"None found": ["Nenhuma encontrada","Ninguna encontrada"],
+"Not accepted: {v}": ["Não aceitos: {v}","No aceptados: {v}"],
+"Not downloaded yet": ["Ainda não baixado","Aún no descargado"],
+"Now playing": ["Música tocando","Sonando ahora"],
+"Octagon": ["Octógono","Octágono"],
+"One color": ["Uma cor","Un color"],
+"Only in scene: {n}": ["Só na cena: {n}","Solo en la escena: {n}"],
+"Only in: {n}": ["Só em: {n}","Solo en: {n}"],
+"Only you see the teleprompter: it stays outside the program, so it isn't recorded or streamed. While it's open, Space scrolls or pauses, + and − change the speed, Home goes back to the start and Esc closes it. Click the text to pause; drag or use the mouse wheel to adjust the position. The separate window can go to another monitor, near the camera.": ["O teleprompter aparece só para você: ele fica fora do programa, então não entra na gravação nem na transmissão. Com ele aberto, Espaço rola ou pausa, + e − mudam a velocidade, Home volta ao início e Esc fecha. Clique no texto para pausar; arraste ou use a roda do mouse para ajustar a posição. A janela separada pode ir para outro monitor, perto da câmera.","Solo tú ves el teleprompter: queda fuera del programa, así que no entra en la grabación ni en la transmisión. Con él abierto, Espacio desplaza o pausa, + y − cambian la velocidad, Inicio vuelve al principio y Esc lo cierra. Haz clic en el texto para pausar; arrastra o usa la rueda del ratón para ajustar la posición. La ventana aparte puede ir a otro monitor, cerca de la cámara."],
+"Opacity": ["Opacidade","Opacidad"],
+"Open": ["Abrir","Abrir"],
+"Open .m3u or .pls file": ["Abrir arquivo .m3u ou .pls","Abrir archivo .m3u o .pls"],
+"Open .txt": ["Abrir .txt","Abrir .txt"],
+"Open / close teleprompter": ["Abrir / fechar teleprompter","Abrir / cerrar teleprompter"],
+"Open a music folder as a playlist that ducks automatically when you talk, and an image folder as a slideshow.": ["Abra uma pasta de músicas como playlist, com volume que abaixa sozinho quando você fala, e uma pasta de imagens como apresentação.","Abre una carpeta de música como playlist, con volumen que baja solo cuando hablas, y una carpeta de imágenes como presentación."],
+"Open a music folder in the Audio tab: the volume ducks automatically when you speak into the mic.": ["Abra uma pasta de músicas na aba Áudio: o volume abaixa sozinho quando você fala no microfone.","Abre una carpeta de música en la pestaña Audio: el volumen baja solo cuando hablas al micrófono."],
+"Open a room and send the code or link to whoever will watch. They open the link (no sign-in) and that's it. The picture goes straight from your browser to theirs, end-to-end encrypted with a key derived from the code. The public signalling server (PeerJS) only introduces the two browsers: it sees a number derived from the code, never the code, and the negotiation is encrypted.": ["Abra uma sala e mande o código ou o link para quem vai assistir. A pessoa abre o link (sem login), e pronto. A imagem vai direto do seu navegador para o dela, criptografada de ponta a ponta com uma chave que sai do código. O servidor público de sinalização (PeerJS) só apresenta os dois navegadores: ele vê um número derivado do código, nunca o código, e a negociação vai cifrada.","Abre una sala y envía el código o el enlace a quien vaya a ver. La persona abre el enlace (sin iniciar sesión) y listo. La imagen va directo de tu navegador al suyo, cifrada de extremo a extremo con una clave que sale del código. El servidor público de señalización (PeerJS) solo presenta los dos navegadores: ve un número derivado del código, nunca el código, y la negociación va cifrada."],
+"Open an encrypted recording": ["Abrir gravação criptografada","Abrir una grabación cifrada"],
+"Open folder": ["Abrir pasta","Abrir carpeta"],
+"Open in another window": ["Abrir em outra janela","Abrir en otra ventana"],
+"Open Kastel": ["Abrir o Kastel","Abrir Kastel"],
+"Open library": ["Abrir biblioteca","Abrir biblioteca"],
+"Open room": ["Abrir sala","Abrir sala"],
+"Open source for anyone to check": ["Código aberto para qualquer um conferir","Código abierto para que cualquiera lo revise"],
+"Open the studio": ["Abrir o estúdio","Abrir el estudio"],
+"Openers": ["Abertura","Apertura"],
+"Opening the PDF…": ["Abrindo o PDF…","Abriendo el PDF…"],
+"or with a presentation clicker (PageUp/PageDown).": ["ou com um passador de slides (PageUp/PageDown).","o con un pasador de diapositivas (PageUp/PageDown)."],
+"Other free tools by Kastel's author, for education, coding and science.": ["Outras ferramentas gratuitas do mesmo autor do Kastel, para educação, programação e ciência.","Otras herramientas gratuitas del mismo autor de Kastel, para educación, programación y ciencia."],
+"Outline": ["Contorno","Contorno"],
+"Outline and shadow": ["Contorno e sombra","Contorno y sombra"],
+"Outline width": ["Espessura do contorno","Grosor del contorno"],
+"Output": ["Saída","Salida"],
+"Outro": ["Encerramento","Cierre"],
+"Padding": ["Respiro","Margen"],
+"Password": ["Senha","Contraseña"],
+"Paste direct audio links (MP3, AAC, OGG, OPUS), online radios or M3U/PLS lists, one per line. https:// only. The source site must allow access (CORS); many radios do. YouTube, Spotify and similar services don't allow playback outside their own app.": ["Cole links diretos de áudio (MP3, AAC, OGG, OPUS), rádios on-line ou listas M3U/PLS, um por linha. Só endereços https://. O site de origem precisa permitir acesso (CORS); muitas rádios permitem. YouTube, Spotify e serviços parecidos não deixam tocar fora do app deles.","Pega enlaces directos de audio (MP3, AAC, OGG, OPUS), radios en línea o listas M3U/PLS, uno por línea. Solo https://. El sitio de origen debe permitir el acceso (CORS); muchas radios lo permiten. YouTube, Spotify y similares no permiten reproducir fuera de su app."],
+"Paste the script text before recording.": ["Cole o texto do roteiro antes de gravar.","Pega el texto del guion antes de grabar."],
+"Paste the stream key from YouTube Studio and go live on your channel.": ["Cole a chave de transmissão do YouTube Studio e entre no ar pelo seu canal.","Pega la clave de transmisión de YouTube Studio y sal en vivo en tu canal."],
+"Paste the stream key from YouTube Studio.": ["Cole a chave de transmissão do YouTube Studio.","Pega la clave de transmisión de YouTube Studio."],
+"Paste the text you'll read here…": ["Cole aqui o texto que você vai ler…","Pega aquí el texto que vas a leer…"],
+"Pause": ["Pausar","Pausar"],
+"Pause / resume": ["Pausar / continuar","Pausar / continuar"],
+"Pause / resume (Alt+P)": ["Pausar / continuar (Alt+P)","Pausar / continuar (Alt+P)"],
+"Pause scrolling (Space)": ["Pausar rolagem (Espaço)","Pausar desplazamiento (Espacio)"],
+"Pen · highlighter · arrow · rectangle · ellipse": ["Caneta · marca-texto · seta · retângulo · elipse","Lápiz · resaltador · flecha · rectángulo · elipse"],
+"Pen (D)": ["Caneta (D)","Lápiz (D)"],
+"Pen, highlighter, arrows, shapes, laser and smooth zoom on what matters, live and in the recording.": ["Caneta, marca-texto, setas, formas, laser e zoom suave na área que importa, ao vivo e na gravação.","Lápiz, marcador, flechas, formas, láser y zoom suave en lo que importa, en vivo y en la grabación."],
+"Pentagon": ["Pentágono","Pentágono"],
+"Permission denied or capture cancelled ({w}).": ["Permissão negada ou captura cancelada ({w}).","Permiso denegado o captura cancelada ({w})."],
+"Pick a template: it creates a new scene with background, text, frames and ads. Then just choose the screen, cameras, microphone and folders. Everything stays editable.": ["Escolha um modelo: ele cria uma cena nova com fundo, textos, molduras e anúncios. Depois é só indicar a tela, as câmeras, o microfone e as pastas. Tudo continua editável.","Elige una plantilla: crea una escena nueva con fondo, textos, marcos y anuncios. Luego solo indica la pantalla, las cámaras, el micrófono y las carpetas. Todo sigue siendo editable."],
+"Pick each device and use several at once, with a mixer, green screen (chroma key) and noise suppression.": ["Escolha cada dispositivo e use vários ao mesmo tempo, com mixer, fundo verde (chroma key) e supressão de ruído.","Elige cada dispositivo y usa varios a la vez, con mezclador, pantalla verde (chroma key) y supresión de ruido."],
+"Pink neon": ["Neon rosa","Neón rosa"],
+"Pixel art, sprite animation, color-by-number and a 3D voxel editor, offline.": ["Pixel art, animação de sprites, pintura por números e editor 3D voxel, offline.","Pixel art, animación de sprites, pintar por números y editor 3D vóxel, sin conexión."],
+"Plain": ["Lisa","Lisa"],
+"Play": ["Tocar","Reproducir"],
+"Play / pause": ["Tocar / pausar","Reproducir / pausar"],
+"Podcast": ["Podcast","Podcast"],
+"Podcast (2 people)": ["Podcast (2 pessoas)","Podcast (2 personas)"],
+"Podcast name": ["Nome do podcast","Nombre del podcast"],
+"Podcast name · Ep. 01": ["Nome do podcast · Ep. 01","Nombre del podcast · Ep. 01"],
+"Position and size": ["Posição e tamanho","Posición y tamaño"],
+"Preparing encryption…": ["Preparando a criptografia…","Preparando el cifrado…"],
+"Preset style": ["Estilo pronto","Estilo listo"],
+"Press Z and drag to zoom into an area while recording. Esc goes back.": ["Aperte Z e arraste para dar zoom numa área da tela durante a gravação. Esc volta.","Pulsa Z y arrastra para hacer zoom en un área durante la grabación. Esc vuelve."],
+"Previous": ["Anterior","Anterior"],
+"Previous (←)": ["Anterior (←)","Anterior (←)"],
+"Previous / next slide (with nothing selected or the slides selected)": ["Slide anterior / próximo (sem nada selecionado ou com o slide selecionado)","Diapositiva anterior / siguiente (sin nada seleccionado o con las diapositivas seleccionadas)"],
+"Privacy Policy": ["Política de Privacidade","Política de Privacidad"],
+"Private room with a code and end-to-end encryption, YouTube over RTMP/RTMPS, or your own WHIP server.": ["Sala privada com código e criptografia de ponta a ponta, YouTube por RTMP/RTMPS ou o seu servidor WHIP.","Sala privada con código y cifrado de extremo a extremo, YouTube por RTMP/RTMPS o tu servidor WHIP."],
+"Product demo with ads": ["Apresentação de produto com anúncios","Presentación de producto con anuncios"],
+"PROGRAM": ["PROGRAMA","PROGRAMA"],
+"Program monitor": ["Monitor de programa","Monitor de programa"],
+"Program snapshot (PNG)": ["Foto do programa (PNG)","Foto del programa (PNG)"],
+"Program snapshot as PNG (Alt+S)": ["Foto do programa em PNG (Alt+S)","Foto del programa en PNG (Alt+S)"],
+"Properties": ["Propriedades","Propiedades"],
+"Quick tip": ["Dica rápida","Consejo rápido"],
+"Rainbow": ["Arco-íris","Arcoíris"],
+"Reading line (% of height):": ["Linha de leitura (% da altura):","Línea de lectura (% de la altura):"],
+"Real privacy, no magic promises": ["Privacidade de verdade, sem promessas mágicas","Privacidad de verdad, sin promesas mágicas"],
+"Reconnect": ["Reconectar","Reconectar"],
+"Record": ["Gravar","Grabar"],
+"Record (Alt+R)": ["Gravar (Alt+R)","Grabar (Alt+R)"],
+"Record / stop": ["Gravar / parar","Grabar / detener"],
+"Record broadcast": ["Gravar transmissão","Grabar transmisión"],
+"Record or stream": ["Grave ou transmita","Graba o transmite"],
+"Record up to 4K straight to your disk, optionally encrypted with a password (AES-256 + Argon2id).": ["Gravação em até 4K direto no seu disco, com opção de criptografar com senha (AES-256 + Argon2id).","Graba hasta 4K directo a tu disco, con opción de cifrar con contraseña (AES-256 + Argon2id)."],
+"Record with teleprompter": ["Gravar com teleprompter","Grabar con teleprompter"],
+"Recording {d}": ["Gravação {d}","Grabación {d}"],
+"Recording cancelled.": ["Gravação cancelada.","Grabación cancelada."],
+"Recording error: {m}": ["Erro na gravação: {m}","Error en la grabación: {m}"],
+"Recording not supported in this browser": ["Gravação não suportada neste navegador","Grabación no compatible con este navegador"],
+"Recording password": ["Senha da gravação","Contraseña de la grabación"],
+"Recording paused": ["Gravação pausada","Grabación en pausa"],
+"Recording ready ({d}, {s}). Download it before closing the page.": ["Gravação pronta ({d}, {s}). Baixe antes de fechar a página.","Grabación lista ({d}, {s}). Descárgala antes de cerrar la página."],
+"Recording ready: {s} MB. Download it before leaving the page.": ["Gravação pronta: {s} MB. Baixe antes de sair da página.","Grabación lista: {s} MB. Descárgala antes de salir de la página."],
+"Recording saved to {f}.": ["Gravação salva no arquivo {f}.","Grabación guardada en {f}."],
+"Recording time": ["Tempo de gravação","Tiempo de grabación"],
+"recordings": ["gravações","grabaciones"],
+"Recordings that stay yours": ["Gravações só suas","Grabaciones solo tuyas"],
+"Rectangle": ["Retângulo","Rectángulo"],
+"Rectangle (Q)": ["Retângulo (Q)","Rectángulo (Q)"],
+"Relay address (wss://…/ws)": ["Endereço do relay (wss://…/ws)","Dirección del relay (wss://…/ws)"],
+"Relay password": ["Senha do retransmissor","Contraseña del retransmisor"],
+"Relay ready. Waiting for YouTube to accept the video…": ["Retransmissor pronto. Esperando o YouTube aceitar o vídeo…","Retransmisor listo. Esperando que YouTube acepte el vídeo…"],
+"Relay server": ["Servidor de retransmissão","Servidor de retransmisión"],
+"Remember the key in this browser (encrypted with AES-256 and a non-exportable key)": ["Lembrar a chave neste navegador (fica cifrada com AES-256 e uma chave não exportável)","Recordar la clave en este navegador (cifrada con AES-256 y una clave no exportable)"],
+"Remember the text in this browser": ["Lembrar o texto neste navegador","Recordar el texto en este navegador"],
+"Remove": ["Remover","Quitar"],
+"Remove background color": ["Remover cor de fundo","Quitar color de fondo"],
+"Remove from scene": ["Remover da cena","Quitar de la escena"],
+"Remove from session": ["Remover da sessão","Quitar de la sesión"],
+"Remove source from scene": ["Remover fonte da cena","Quitar fuente de la escena"],
+"Rename": ["Renomear","Renombrar"],
+"Repeat the password": ["Repita a senha","Repite la contraseña"],
+"Repeat the playlist": ["Repetir a playlist","Repetir la playlist"],
+"Reset filters": ["Zerar filtros","Restablecer filtros"],
+"Resolution": ["Resolução","Resolución"],
+"Restart camera": ["Reiniciar câmera","Reiniciar cámara"],
+"Right": ["Direita","Derecha"],
+"right in your browser.": ["direto no navegador.","directo en el navegador."],
+"Rises from below": ["Sobe de baixo","Sube desde abajo"],
+"Risks you need to know": ["Riscos que você precisa conhecer","Riesgos que debes conocer"],
+"Room code": ["Código da sala","Código de la sala"],
+"Room not found or already closed.": ["Sala não encontrada ou já encerrada.","Sala no encontrada o ya cerrada."],
+"Room open": ["Sala aberta","Sala abierta"],
+"Room with code": ["Sala com código","Sala con código"],
+"Rounded": ["Arredondado","Redondeado"],
+"Sales": ["Vendas","Ventas"],
+"Sans serif": ["Sem serifa","Sin serifa"],
+"Saturation": ["Saturação","Saturación"],
+"Save .txt": ["Salvar .txt","Guardar .txt"],
+"Save straight to disk while recording (recommended for long recordings)": ["Salvar direto no disco enquanto grava (recomendado para gravações longas)","Guardar directo en el disco mientras grabas (recomendado para grabaciones largas)"],
+"Saved to disk: {f}": ["Salvo no disco: {f}","Guardado en el disco: {f}"],
+"Scene {n}": ["Cena {n}","Escena {n}"],
+"Scene sources": ["Fontes da cena","Fuentes de la escena"],
+"Scene transition": ["Transição de cena","Transición de escena"],
+"Scenes": ["Cenas","Escenas"],
+"Scenes like a TV studio": ["Cenas como num estúdio de TV","Escenas como en un estudio de TV"],
+"Scenes, several cameras and mics, music, slides, drawing and zoom. Record or stream.": ["Cenas, várias câmeras e microfones, música, slides, desenho e zoom. Grave ou transmita.","Escenas, varias cámaras y micrófonos, música, diapositivas, dibujo y zoom. Graba o transmite."],
+"Schools can publish their own copy at their own address by following the project's README.": ["Escolas podem publicar a própria cópia, com o próprio endereço, seguindo o README do projeto.","Las escuelas pueden publicar su propia copia, con su propia dirección, siguiendo el README del proyecto."],
+"Screen": ["Tela","Pantalla"],
+"Screen + round camera": ["Tela + câmera redonda","Pantalla + cámara redonda"],
+"screen capture": ["a captura de tela","la captura de pantalla"],
+"Screen tutorial": ["Tutorial de tela","Tutorial de pantalla"],
+"Screen, camera with a spinning rainbow and three ads to fire with one button.": ["Tela, câmera com arco-íris girando e três anúncios para soltar com um botão.","Pantalla, cámara con arcoíris girando y tres anuncios para lanzar con un botón."],
+"Screen, cameras, microphones, slides and music.": ["Tela, câmeras, microfones, slides e música.","Pantalla, cámaras, micrófonos, diapositivas y música."],
+"Screen, window or tab": ["Tela, janela ou aba","Pantalla, ventana o pestaña"],
+"Screen, window or tab, images, videos, text with modern fonts, clock and backgrounds. Switch scenes with transitions.": ["Tela, janela ou aba, imagens, vídeos, textos com fontes modernas, relógio e fundos. Troque de cena com transições.","Pantalla, ventana o pestaña, imágenes, videos, textos con fuentes modernas, reloj y fondos. Cambia de escena con transiciones."],
+"Script text": ["Texto do roteiro","Texto del guion"],
+"Scroll (Space)": ["Rolar (Espaço)","Desplazar (Espacio)"],
+"Scroll pace": ["Ritmo da rolagem","Ritmo del desplazamiento"],
+"Scroll with the recording (starts, pauses and stops with it)": ["Rolar junto com a gravação (começa, pausa e para com ela)","Desplazar junto con la grabación (empieza, pausa y se detiene con ella)"],
+"Security": ["Segurança","Seguridad"],
+"See all 15 templates": ["Ver todos os 15 modelos","Ver las 15 plantillas"],
+"See everything at profiagolira.web.app": ["Ver tudo em profiagolira.web.app","Ver todo en profiagolira.web.app"],
+"See you next time": ["Até a próxima","Hasta la próxima"],
+"Select a source on the monitor or in the list to adjust position, shape, crop and filters.": ["Selecione uma fonte no monitor ou na lista para ajustar posição, forma, recorte e filtros.","Selecciona una fuente en el monitor o en la lista para ajustar posición, forma, recorte y filtros."],
+"Select and move": ["Selecionar e mover","Seleccionar y mover"],
+"Select and move (V)": ["Selecionar e mover (V)","Seleccionar y mover (V)"],
+"Semibold": ["Seminegrito","Seminegrita"],
+"Send the code only to people who should watch: anyone with the code can watch. To change the code, close the room and open another. Up to 50 people per room; each one gets the video straight from your computer, so your connection needs to keep up.": ["Mande o código só para quem deve assistir: quem tem o código consegue assistir. Para trocar o código, encerre e abra outra sala. Até 50 pessoas por sala; cada uma recebe o vídeo direto do seu computador, então a sua internet precisa dar conta.","Envía el código solo a quien deba ver: quien tiene el código puede ver. Para cambiar el código, cierra la sala y abre otra. Hasta 50 personas por sala; cada una recibe el video directo de tu computadora, así que tu conexión debe aguantar."],
+"Send to back": ["Enviar para trás","Enviar al fondo"],
+"Sending {k} kbps. You need at least {u} Mbps of upload bandwidth.": ["Enviando {k} kbps. Precisa de pelo menos {u} Mbps de upload na sua internet.","Enviando {k} kbps. Necesitas al menos {u} Mbps de subida en tu internet."],
+"Sending live": ["Enviando ao vivo","Enviando en vivo"],
+"Serif": ["Com serifa","Con serifa"],
+"Serif (Georgia)": ["Com serifa (Georgia)","Con serifa (Georgia)"],
+"server answered {s}": ["servidor respondeu {s}","el servidor respondió {s}"],
+"Shadow": ["Sombra","Sombra"],
+"Shadow/glow": ["Sombra/brilho","Sombra/brillo"],
+"Shadow/glow size": ["Tamanho da sombra/brilho","Tamaño de sombra/brillo"],
+"Shape": ["Forma","Forma"],
+"Shape and framing": ["Forma e enquadramento","Forma y encuadre"],
+"Shortcuts (?)": ["Atalhos (?)","Atajos (?)"],
+"Shortcuts work while the Kastel window is focused. To control it while using another app, open the floating mini controls.": ["Os atalhos funcionam com a janela do Kastel em foco. Para controlar enquanto usa outro app, abra os mini controles flutuantes.","Los atajos funcionan con la ventana de Kastel enfocada. Para controlar mientras usas otra app, abre los minicontroles flotantes."],
+"Show": ["Mostrar","Mostrar"],
+"Show in scene": ["Mostrar na cena","Mostrar en escena"],
+"Show now": ["Mostrar agora","Mostrar ahora"],
+"Show or hide the key": ["Mostrar ou ocultar a chave","Mostrar u ocultar la clave"],
+"Show scene ad": ["Mostrar anúncio da cena","Mostrar anuncio de la escena"],
+"Show teleprompter": ["Mostrar teleprompter","Mostrar teleprompter"],
+"Shows the playing song's name in the current scene": ["Mostra o nome da música tocando na cena atual","Muestra el nombre de la canción en la escena actual"],
+"Shuffle": ["Ordem aleatória","Orden aleatorio"],
+"Similarity": ["Semelhança","Similitud"],
+"Size": ["Tamanho","Tamaño"],
+"Slide": ["Deslizar","Deslizar"],
+"Slides": ["Slides","Diapositivas"],
+"Slides + hexagon camera": ["Slides + câmera hexagonal","Diapositivas + cámara hexagonal"],
+"Slides from a folder (images and PDFs)": ["Slides de uma pasta (imagens e PDFs)","Diapositivas de una carpeta (imágenes y PDF)"],
+"Slides from a folder on the left, teacher in a neon hexagon and the lesson title.": ["Slides de uma pasta à esquerda, professor em hexágono com neon e título da aula.","Diapositivas de una carpeta a la izquierda, profesor en hexágono neón y título de la clase."],
+"Slides from a PDF": ["Slides de um PDF","Diapositivas de un PDF"],
+"Slides in from the right": ["Entra pela direita","Entra por la derecha"],
+"Slides in this scene": ["Slides desta cena","Diapositivas de esta escena"],
+"Slower (−)": ["Mais devagar (−)","Más despacio (−)"],
+"Smaller text": ["Letra menor","Letra más pequeña"],
+"Solid color": ["Cor sólida","Color sólido"],
+"Solo podcast with cover": ["Podcast solo com capa","Podcast en solitario con portada"],
+"Song name added to the scene.": ["Nome da música adicionado à cena.","Nombre de la canción añadido a la escena."],
+"Song position": ["Posição da música","Posición de la canción"],
+"Sources": ["Fontes","Fuentes"],
+"Sources from other scenes": ["Fontes de outras cenas","Fuentes de otras escenas"],
+"Space": ["Espaço","Espacio"],
+"SPECIAL OFFER · 20% OFF": ["OFERTA ESPECIAL · 20% OFF","OFERTA ESPECIAL · 20% DTO."],
+"Speed (words per minute):": ["Velocidade (palavras por minuto):","Velocidad (palabras por minuto):"],
+"Spin the colors": ["Girar as cores","Girar los colores"],
+"Spinning rainbow": ["Arco-íris girando","Arcoíris girando"],
+"Sponsored by: your brand here": ["Oferecimento: sua marca aqui","Patrocina: tu marca aquí"],
+"Standard WebRTC encryption only (browser without end-to-end support)": ["Só a criptografia padrão do WebRTC (navegador sem suporte a ponta a ponta)","Solo el cifrado estándar de WebRTC (navegador sin soporte de extremo a extremo)"],
+"Star": ["Estrela","Estrella"],
+"Start sending": ["Iniciar envio","Iniciar envío"],
+"Starting soon": ["Começando em breve","Empezamos en breve"],
+"Stop": ["Parar","Detener"],
+"Stop automatically after": ["Parar sozinho após","Detener solo después de"],
+"Stop recording": ["Parar gravação","Detener grabación"],
+"Stop recording when the text ends": ["Parar a gravação quando o texto acabar","Detener la grabación cuando termine el texto"],
+"stopped": ["parou","se detuvo"],
+"Stream duration limit reached.": ["Limite de duração da transmissão atingido.","Se alcanzó el límite de duración de la transmisión."],
+"Stream ended.": ["Transmissão encerrada.","Transmisión terminada."],
+"Stream key": ["Chave de transmissão","Clave de transmisión"],
+"Stream your way": ["Transmita do seu jeito","Transmite a tu manera"],
+"streams": ["transmissões","transmisiones"],
+"Stretch": ["Esticar","Estirar"],
+"Subscribe and hit the bell 🔔": ["Inscreva-se e ative o sininho 🔔","Suscríbete y activa la campanita 🔔"],
+"Subscribe to the channel!": ["Inscreva-se no canal!","¡Suscríbete al canal!"],
+"Subscribe to the channel! 🔔": ["Inscreva-se no canal! 🔔","¡Suscríbete al canal! 🔔"],
+"Sunset": ["Pôr do sol","Atardecer"],
+"Support the podcast: link in the description": ["Apoie o podcast: link na descrição","Apoya el podcast: enlace en la descripción"],
+"Switch scene": ["Trocar de cena","Cambiar de escena"],
+"Symbolic and numerical computer algebra system for physics.": ["Sistema de álgebra computacional simbólica e numérica para física.","Sistema de álgebra computacional simbólica y numérica para física."],
+"System": ["Do sistema","Del sistema"],
+"System default": ["Padrão do sistema","Predeterminado del sistema"],
+"System or tab audio comes along when you tick “Share audio” while choosing the screen. Each channel's headphone button turns on monitoring; leave it off to avoid echo. Each microphone has its own channel: switch the device from the list inside it.": ["O áudio do sistema ou da aba vem junto quando você marca “Compartilhar áudio” ao escolher a tela. O fone de cada canal liga o retorno; deixe desligado para não gerar eco. Cada microfone tem o seu canal: troque o aparelho pela lista dentro dele.","El audio del sistema o de la pestaña viene cuando marcas “Compartir audio” al elegir la pantalla. El auricular de cada canal activa el retorno; déjalo apagado para evitar eco. Cada micrófono tiene su canal: cambia el aparato desde la lista dentro de él."],
+"Tab": ["Aba","Pestaña"],
+"Teacher Your Name": ["Prof. Seu nome","Prof. Tu nombre"],
+"Teleprompter (Alt+T)": ["Teleprompter (Alt+T)","Teleprompter (Alt+T)"],
+"Teleprompter: back to the start": ["Teleprompter: voltar ao início","Teleprompter: volver al principio"],
+"Teleprompter: faster / slower": ["Teleprompter: mais rápido / mais devagar","Teleprompter: más rápido / más despacio"],
+"Teleprompter: scroll / pause (while open)": ["Teleprompter: rolar / pausar (com ele aberto)","Teleprompter: desplazar / pausar (con él abierto)"],
+"Templates": ["Modelos","Plantillas"],
+"Teresina table tennis association portal: tournaments, live scores and rankings.": ["Portal da associação de tênis de mesa de Teresina: torneios, placares ao vivo e rankings.","Portal de la asociación de tenis de mesa de Teresina: torneos, marcadores en vivo y rankings."],
+"Terminal": ["Terminal","Terminal"],
+"Terms of Use": ["Termos de Uso","Términos de Uso"],
+"Text": ["Texto","Texto"],
+"Text ad": ["Anúncio de texto","Anuncio de texto"],
+"Text finished: recording stops in 2 seconds.": ["Texto terminado: a gravação para em 2 segundos.","Texto terminado: la grabación se detiene en 2 segundos."],
+"Text in [brackets] shows in red on the teleprompter, as notes just for you: [PAUSE], [SMILE], [SHOW THE SCREEN].": ["Trechos entre [colchetes] aparecem em vermelho no teleprompter, como notas só para você: [PAUSA], [SORRIR], [MOSTRAR A TELA].","Los fragmentos entre [corchetes] aparecen en rojo en el teleprompter, como notas solo para ti: [PAUSA], [SONREÍR], [MOSTRAR LA PANTALLA]."],
+"Text width (%):": ["Largura do texto (%):","Ancho del texto (%):"],
+"Thank-you message, small camera and a subscribe ad.": ["Agradecimento, câmera pequena e anúncio para se inscrever.","Agradecimiento, cámara pequeña y anuncio para suscribirse."],
+"Thanks for watching!": ["Obrigado por assistir!","¡Gracias por ver!"],
+"That's it: you don't need to send any code back. The code is also the key that decrypts the video, so it never leaves your browser.": ["Só isso: você não precisa devolver nenhum código. O código também é a chave que descriptografa a imagem, então ele nunca sai do seu navegador.","Eso es todo: no necesitas devolver ningún código. El código también es la clave que descifra la imagen, así que nunca sale de tu navegador."],
+"The “Slides from a folder” source advances images by itself, with a fade between them.": ["A fonte “Slides de uma pasta” passa as imagens sozinha, com esmaecer entre elas.","La fuente “Diapositivas de una carpeta” pasa las imágenes sola, con fundido entre ellas."],
+"The app opens Kastel with your account and needs the internet. The first time, Windows and macOS may ask you to confirm because the app has no paid certificate.": ["O app abre o Kastel com a sua conta e precisa de internet. Na primeira vez, o Windows e o macOS podem pedir confirmação porque o app não tem certificado pago.","La app abre Kastel con tu cuenta y necesita internet. La primera vez, Windows y macOS pueden pedir confirmación porque la app no tiene un certificado de pago."],
+"The browser blocked the window. Allow pop-ups for this site and try again.": ["O navegador bloqueou a janela. Libere pop-ups para este site e tente de novo.","El navegador bloqueó la ventana. Permite ventanas emergentes para este sitio e inténtalo de nuevo."],
+"the camera": ["a câmera","la cámara"],
+"The device for {w} is in use by another app.": ["O dispositivo de {w} está em uso por outro app.","El dispositivo de {w} está siendo usado por otra app."],
+"The file on disk may be incomplete.": ["O arquivo no disco pode ter ficado incompleto.","Es posible que el archivo en el disco haya quedado incompleto."],
+"The last scene can't be deleted.": ["A última cena não pode ser excluída.","La última escena no se puede eliminar."],
+"the microphone": ["o microfone","el micrófono"],
+"The password must have at least 10 characters.": ["A senha precisa ter pelo menos 10 caracteres.","La contraseña debe tener al menos 10 caracteres."],
+"The passwords don't match.": ["As senhas não conferem.","Las contraseñas no coinciden."],
+"The relay is busy with other streams. Try again shortly.": ["O retransmissor está ocupado com outras transmissões. Tente em instantes.","El retransmisor está ocupado con otras transmisiones. Inténtalo en un momento."],
+"The relay rejected the password. Check the relay password under “Relay server”.": ["O retransmissor recusou a senha. Confira a senha do retransmissor em “Servidor de retransmissão”.","El retransmisor rechazó la contraseña. Revisa la contraseña del retransmisor en “Servidor de retransmisión”."],
+"The room is full.": ["A sala está cheia.","La sala está llena."],
+"The room was closed: the connection to the signalling server dropped. Open another room.": ["A sala foi encerrada: a conexão com o servidor de sinalização caiu. Abra outra sala.","La sala se cerró: se cayó la conexión con el servidor de señalización. Abre otra sala."],
+"The rtmp://a.rtmp.youtube.com/live2 address YouTube shows uses the same key: Kastel delivers over RTMPS, its encrypted version.": ["O endereço rtmp://a.rtmp.youtube.com/live2 que o YouTube mostra usa a mesma chave: o Kastel entrega pelo RTMPS, que é a versão cifrada dele.","La dirección rtmp://a.rtmp.youtube.com/live2 que muestra YouTube usa la misma clave: Kastel envía por RTMPS, su versión cifrada."],
+"The stream starts soon. Grab a coffee ☕": ["A live já vai começar. Pegue seu café ☕","El directo empieza pronto. Toma un café ☕"],
+"There's no video to record yet.": ["Ainda não há imagem para gravar.","Todavía no hay imagen para grabar."],
+"Thickness": ["Espessura","Grosor"],
+"This browser can't record video (MediaRecorder).": ["Este navegador não grava vídeo (MediaRecorder).","Este navegador no graba video (MediaRecorder)."],
+"This browser can't send video to YouTube (MediaRecorder).": ["Este navegador não consegue enviar vídeo para o YouTube (MediaRecorder).","Este navegador no puede enviar video a YouTube (MediaRecorder)."],
+"This browser doesn't give access to cameras and microphones.": ["Este navegador não dá acesso a câmeras e microfones.","Este navegador no da acceso a cámaras y micrófonos."],
+"This browser only keeps preferences (language, teleprompter settings), these counters and, if you ask, your encrypted YouTube key.": ["Este navegador guarda apenas preferências (idioma, ajustes do teleprompter), estes contadores e, se você pedir, a chave do YouTube cifrada.","Este navegador solo guarda preferencias (idioma, ajustes del teleprompter), estos contadores y, si lo pides, tu clave de YouTube cifrada."],
+"This document is only available in Brazilian Portuguese, which prevails. It follows Brazilian data-protection and consumer law. Use your browser's translator if needed.": ["Este documento está disponível apenas em português do Brasil, idioma que prevalece. Ele segue as leis brasileiras de proteção de dados e do consumidor. Use o tradutor do seu navegador se precisar.","Este documento solo está disponible en portugués de Brasil, que prevalece. Sigue las leyes brasileñas de protección de datos y del consumidor. Usa el traductor de tu navegador si lo necesitas."],
+"This isn't a valid .kastel file.": ["Este não é um arquivo .kastel válido.","Este no es un archivo .kastel válido."],
+"This list": ["Esta lista","Esta lista"],
+"This room uses end-to-end encryption your browser doesn't support. Use an up-to-date Chrome, Edge, Firefox or Safari.": ["Esta sala usa criptografia de ponta a ponta que o seu navegador não suporta. Use Chrome, Edge, Firefox ou Safari atualizados.","Esta sala usa cifrado de extremo a extremo que tu navegador no admite. Usa Chrome, Edge, Firefox o Safari actualizados."],
+"This site isn't allowed on the relay (ALLOWED_ORIGINS variable).": ["Este site não está liberado no retransmissor (variável ALLOWED_ORIGINS).","Este sitio no está habilitado en el retransmisor (variable ALLOWED_ORIGINS)."],
+"This template's scene was deleted.": ["A cena deste modelo foi excluída.","La escena de esta plantilla fue eliminada."],
+"This text shows the song playing in the playlist and updates by itself.": ["Este texto mostra a música tocando na playlist e muda sozinho.","Este texto muestra la canción que suena en la playlist y cambia solo."],
+"Tick one or more cameras. Each becomes a source in the current scene; drag to position.": ["Marque uma ou mais câmeras. Cada uma vira uma fonte na cena atual; arraste para posicionar.","Marca una o más cámaras. Cada una se vuelve una fuente en la escena actual; arrastra para colocarla."],
+"Tick one or more microphones. Each gets its own mixer channel with its own volume and mute.": ["Marque um ou mais microfones. Cada um ganha um canal no mixer, com volume e silêncio próprios.","Marca uno o más micrófonos. Cada uno tiene su canal en el mezclador, con volumen y silencio propios."],
+"Time on screen (s)": ["Tempo na tela (s)","Tiempo en pantalla (s)"],
+"Time per image (s)": ["Tempo de cada imagem (s)","Tiempo por imagen (s)"],
+"Tip": ["Dica","Consejo"],
+"To your disk, in a room with a code or on YouTube.": ["No seu disco, numa sala com código ou no YouTube.","En tu disco, en una sala con código o en YouTube."],
+"Today's episode": ["Episódio de hoje","Episodio de hoy"],
+"Today's lesson topic": ["Tema da aula de hoje","Tema de la clase de hoy"],
+"Top": ["Topo","Arriba"],
+"Top left corner": ["Canto superior esquerdo","Esquina superior izquierda"],
+"Top right corner": ["Canto superior direito","Esquina superior derecha"],
+"Total duration in seconds": ["Duração total em segundos","Duración total en segundos"],
+"Total duration of the text": ["Duração total do texto","Duración total del texto"],
+"Transition": ["Transição","Transición"],
+"Transition length (ms)": ["Duração da transição (ms)","Duración de la transición (ms)"],
+"Triangle": ["Triângulo","Triángulo"],
+"Two side-by-side cameras with gold frames, names and the episode title.": ["Duas câmeras lado a lado com moldura dourada, nomes e nome do episódio.","Dos cámaras lado a lado con marco dorado, nombres y nombre del episodio."],
+"Type": ["Tipo","Tipo"],
+"Type the password.": ["Digite a senha.","Escribe la contraseña."],
+"Type the room code you received. You can record what you're watching.": ["Digite o código da sala que você recebeu. Dá para gravar o que está assistindo.","Escribe el código de sala que recibiste. Puedes grabar lo que estás viendo."],
+"Ubuntu, Debian and Mint (.deb)": ["Ubuntu, Debian e Mint (.deb)","Ubuntu, Debian y Mint (.deb)"],
+"Undo (Ctrl+Z)": ["Desfazer (Ctrl+Z)","Deshacer (Ctrl+Z)"],
+"Undo drawing": ["Desfazer desenho","Deshacer dibujo"],
+"Unknown .kastel file version. Reload the page.": ["Versão de arquivo .kastel desconhecida. Atualize a página.","Versión de archivo .kastel desconocida. Actualiza la página."],
+"Unlock": ["Destravar","Desbloquear"],
+"Unstable": ["Instável","Inestable"],
+"Unstable connection": ["Conexão instável","Conexión inestable"],
+"UPPERCASE": ["MAIÚSCULAS","MAYÚSCULAS"],
+"Use Alt+R to start and stop recording, even with the mini controls open.": ["Use Alt+R para começar e parar a gravação, mesmo com os mini controles abertos.","Usa Alt+R para empezar y parar la grabación, incluso con los minicontroles abiertos."],
+"Use at least 10 characters. Without the password nobody can open the file, not even you: there is no recovery.": ["Use pelo menos 10 caracteres. Sem a senha ninguém abre o arquivo, nem você: não existe recuperação.","Usa al menos 10 caracteres. Sin la contraseña nadie abre el archivo, ni tú: no hay recuperación."],
+"Use the pencil button to paste your text. It scrolls by itself at the speed you choose and doesn't show in the recording.": ["Use o botão do lápis para colar o seu texto. Ele rola sozinho na velocidade escolhida e não aparece na gravação.","Usa el botón del lápiz para pegar tu texto. Se desplaza solo a la velocidad elegida y no aparece en la grabación."],
+"Video": ["Vídeo","Vídeo"],
+"Video bitrate sent to YouTube": ["Taxa de vídeo enviada ao YouTube","Tasa de vídeo enviada a YouTube"],
+"Video file": ["Arquivo de vídeo","Archivo de video"],
+"Video reaction": ["Reação a vídeo","Reacción a vídeo"],
+"Video:": ["Vídeo:","Video:"],
+"Virtual physics labs and interactive classroom simulations.": ["Laboratórios virtuais de física e simulações interativas para a sala de aula.","Laboratorios virtuales de física y simulaciones interactivas para el aula."],
+"Vivid gradient": ["Degradê vibrante","Degradado vibrante"],
+"Waiting for video…": ["Aguardando imagem…","Esperando imagen…"],
+"Watch": ["Assistir","Ver"],
+"Watch a broadcast": ["Assistir uma transmissão","Ver una transmisión"],
+"Web playlist": ["Playlist da web","Lista de la web"],
+"Web playlist (links and radios)": ["Playlist da web (links e rádios)","Lista de la web (enlaces y radios)"],
+"Webcam": ["Webcam","Webcam"],
+"Webcam with name": ["Webcam com nome","Webcam con nombre"],
+"WebRTC encryption (DTLS-SRTP)": ["Criptografia do WebRTC (DTLS-SRTP)","Cifrado de WebRTC (DTLS-SRTP)"],
+"Weight": ["Peso","Grosor"],
+"Welcome": ["Boas-vindas","Bienvenida"],
+"What are we making today? Build your scene, record in high quality or go live.": ["O que vamos criar hoje? Monte sua cena, grave em alta qualidade ou entre ao vivo.","¿Qué vamos a crear hoy? Arma tu escena, graba en alta calidad o sal en vivo."],
+"Where recordings go": ["Onde ficam as gravações","Dónde quedan las grabaciones"],
+"Where this audio plays": ["Onde este áudio toca","Dónde suena este audio"],
+"Which scenes this audio plays in": ["Em quais cenas este áudio toca","En qué escenas suena este audio"],
+"WHIP endpoint URL": ["URL do endpoint WHIP","URL del endpoint WHIP"],
+"WHIP is the open standard for sending WebRTC to a server (MediaMTX, Janus, LiveKit, Cloudflare Stream and OBS 30+ through compatible servers). Browsers don't speak RTMP; to reach YouTube or Twitch, point WHIP at your own server and let it relay over RTMP. The key is used only in this session: Kastel doesn't save or log it and clears the field when you stop. Only use https:// addresses you trust.": ["WHIP é o padrão aberto para enviar WebRTC a um servidor (MediaMTX, Janus, LiveKit, Cloudflare Stream e o próprio OBS 30+ via servidores compatíveis). Navegadores não falam RTMP; para chegar ao YouTube ou Twitch, aponte o WHIP para o seu servidor e deixe ele repassar em RTMP. A chave é usada só nesta sessão: o Kastel não salva, não registra e apaga o campo ao encerrar. Use apenas endereços https:// em que você confia.","WHIP es el estándar abierto para enviar WebRTC a un servidor (MediaMTX, Janus, LiveKit, Cloudflare Stream y el propio OBS 30+ mediante servidores compatibles). Los navegadores no hablan RTMP; para llegar a YouTube o Twitch, apunta WHIP a tu servidor y deja que lo reenvíe por RTMP. La clave se usa solo en esta sesión: Kastel no la guarda ni la registra y borra el campo al terminar. Usa solo direcciones https:// en las que confíes."],
+"Width": ["Largura","Ancho"],
+"Window": ["Janela","Ventana"],
+"Wood": ["Madeira","Madera"],
+"Words per minute": ["Palavras por minuto","Palabras por minuto"],
+"Wrong password.": ["Senha incorreta.","Contraseña incorrecta."],
+"Yellow dashes": ["Tracejado amarelo","Discontinuo amarillo"],
+"Your browser can't capture computer audio.": ["Seu navegador não permite capturar o som do computador.","Tu navegador no permite capturar el sonido del equipo."],
+"Your browser can't capture the screen (phones usually can't).": ["Seu navegador não permite capturar a tela (celulares em geral não permitem).","Tu navegador no permite capturar la pantalla (los móviles en general no lo permiten)."],
+"Your browser doesn't support WebRTC.": ["Seu navegador não suporta WebRTC.","Tu navegador no admite WebRTC."],
+"Your camera in a circle, the episode cover as slides and the song now playing.": ["Sua câmera em círculo, a capa do episódio em slides e o nome da música tocando.","Tu cámara en círculo, la portada del episodio en diapositivas y la canción que suena."],
+"Your connection can't keep up. Lower the resolution or video bitrate in the Output tab.": ["A conexão não está dando conta. Baixe a resolução ou a taxa de vídeo na aba Saída.","La conexión no da abasto. Baja la resolución o la tasa de video en la pestaña Salida."],
+"Your data stays with you": ["Seus dados ficam com você","Tus datos se quedan contigo"],
+"Your name\nToday's vlog": ["Seu nome\nVlog de hoje","Tu nombre\nVlog de hoy"],
+"Your name\nWhat you do": ["Seu nome\nO que você faz","Tu nombre\nA qué te dedicas"],
+"Your recording and streaming studio,": ["Seu estúdio de gravação e transmissão,","Tu estudio de grabación y transmisión,"],
+"Your server (WHIP)": ["Seu servidor (WHIP)","Tu servidor (WHIP)"],
+"Your system": ["Seu sistema","Tu sistema"],
+"Your title here": ["Seu título aqui","Tu título aquí"],
+"Your usage": ["Seu uso","Tu uso"],
+"YouTube · RTMPS (encrypted, recommended)": ["YouTube · RTMPS (cifrado, recomendado)","YouTube · RTMPS (cifrado, recomendado)"],
+"YouTube · RTMPS backup": ["YouTube · RTMPS reserva","YouTube · RTMPS de respaldo"],
+"YouTube didn't receive the video within 25 seconds. Check the key, make sure the stream exists in YouTube Studio, and use the RTMPS server.": ["O YouTube não recebeu o vídeo em 25 segundos. Confira a chave, se a live está criada no YouTube Studio e use o servidor RTMPS.","YouTube no recibió el vídeo en 25 segundos. Revisa la clave, que el directo esté creado en YouTube Studio y usa el servidor RTMPS."],
+"YouTube refused the stream or the conversion failed. Check the key and that live streaming is enabled on the channel.": ["O YouTube recusou a transmissão ou a conversão falhou. Confira a chave e se a transmissão está habilitada no canal.","YouTube rechazó la transmisión o falló la conversión. Revisa la clave y que las emisiones en directo estén habilitadas en el canal."],
+"YouTube usually takes 10 to 30 seconds to show the picture. Quality follows the video bitrate in the Output tab (YouTube recommends at least 3 Mbps at 720p and 5 Mbps at 1080p). If the key leaks, generate a new one in YouTube Studio.": ["O YouTube costuma levar de 10 a 30 segundos para mostrar a imagem. Qualidade: a taxa de vídeo da aba Saída (o YouTube recomenda pelo menos 3 Mbps em 720p e 5 Mbps em 1080p). Se a chave vazar, gere outra no YouTube Studio.","YouTube suele tardar de 10 a 30 segundos en mostrar la imagen. La calidad sigue la tasa de video de la pestaña Salida (YouTube recomienda al menos 3 Mbps en 720p y 5 Mbps en 1080p). Si la clave se filtra, genera otra en YouTube Studio."],
+"Zoom (drag an area)": ["Zoom (arraste uma área)","Zoom (arrastra un área)"],
+"Zoom: drag an area (Z). Esc goes back": ["Zoom: arraste uma área (Z). Esc volta","Zoom: arrastra un área (Z). Esc vuelve"],
 };

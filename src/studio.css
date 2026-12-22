@@ -1,10 +1,10 @@
 
 /*
-VOICE: estúdio de transmissão, preciso e calmo; nada compete com a imagem do programa.
-IDEA: uma mesa de corte de TV: monitor de programa no centro, luz de tally vermelha quando está no ar.
-PICTURE: o próprio monitor de programa (canvas) ao vivo, grande, com cenas e camadas ao redor.
-COLOUR and TYPE: grafite e osso, um vermelho tally como única cor; Manrope na interface, JetBrains Mono só no timecode.
-LAYOUT: cenas e fontes à esquerda, monitor no centro, propriedades/áudio/saída à direita; empilha no celular.
+VOICE: a broadcast studio, precise and calm; nothing competes with the program picture.
+IDEA: a TV vision mixer: program monitor in the middle, red tally light when on air.
+PICTURE: the live program monitor itself (canvas), large, with scenes and layers around it.
+COLOUR and TYPE: graphite and bone, a tally red as the only colour; Manrope in the interface, JetBrains Mono only for the timecode.
+LAYOUT: scenes and sources on the left, monitor in the middle, properties/audio/output on the right; stacks on phones.
 */
 :root{color-scheme:light dark;
 --bg:light-dark(#e9ebee,#0e1012);--pn:light-dark(#ffffff,#16191c);--pn2:light-dark(#f3f4f6,#1d2124);
@@ -150,7 +150,7 @@ table.hk{width:100%;border-collapse:collapse;font-size:13px}table.hk td{padding:
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:1180px){main{grid-template-columns:240px minmax(0,1fr)}.right{grid-column:1/-1}.pg{max-height:none}}
 @media (max-width:760px){main{grid-template-columns:minmax(0,1fr)}.center{order:-1}.stage{width:100%}header .lbl{display:none}.tc{font-size:18px}ul.ls{max-height:none}}
-/* ajustes do estúdio sobre o base.css */
+/* studio adjustments on top of base.css */
 html.guard:not(.authed) main{visibility:hidden}
 button{font-weight:500}
 .lib .card{padding:0;gap:0;border-radius:10px}
@@ -177,7 +177,7 @@ header select.lang{min-height:36px}
 .fontsel option{font-size:15px}
 #ytStats:empty{display:none}
 
-/* v2.1: camadas, anúncios, áudio por cena, modelos */
+/* v2.1: layers, banners, per-scene audio, templates */
 ul.ls li.drag{opacity:.45}
 ul.ls li.dropA{box-shadow:inset 0 2px 0 var(--rec)}ul.ls li.dropB{box-shadow:inset 0 -2px 0 var(--rec)}
 ul.ls li[draggable=true]{cursor:grab}
@@ -206,14 +206,14 @@ ul.ls li[draggable=true]{cursor:grab}
 #mdDev{z-index:95}
 .tagad{padding:3px;display:inline-grid;place-items:center}.tagad .i{width:11px;height:11px}
 .tplc{justify-content:flex-start}
-/* v2.2: painel de slides, menu longo */
+/* v2.2: slides panel, long menu */
 #addMenu{max-height:min(80vh,720px);overflow:auto}
 .slc{display:flex;flex-direction:column;gap:6px;padding:6px 0;border-bottom:1px solid var(--ln)}.slc:last-child{border-bottom:0}
 .slc .nm{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slc .row{gap:4px;align-items:center;flex-wrap:wrap}.slc .ib{min-height:34px;width:38px;flex:0 0 38px;padding:0;display:inline-flex;align-items:center;justify-content:center}.slc .ib svg{flex:0 0 auto}.slc .ib svg+svg{margin-left:-8px}.slc b{flex:1 1 auto;min-width:48px;text-align:center;font-size:13px}
 .slc select{min-height:34px;padding:2px 6px;font-size:13px;width:100%;flex:1 1 100%}
 #wpText{font:13px/1.5 var(--m);resize:vertical}
-/* teleprompter: editor (o painel de leitura tem CSS próprio em teleprompter.js) */
+/* teleprompter: editor (the reading panel has its own CSS in teleprompter.js) */
 .tpgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
 .tpgrid textarea{min-height:300px;font-size:15px;line-height:1.55}
 @media (max-width:760px){.tpgrid{grid-template-columns:minmax(0,1fr)}.tpgrid textarea{min-height:200px}}

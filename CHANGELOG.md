@@ -10,6 +10,8 @@
 - Security for a public site: Content-Security-Policy in every page (GitHub Pages can't send headers), anti-framing script, no personal data in the code, no obfuscation (the code is public).
 - Builds with relative paths, so the same build works at a domain root and on GitHub Pages (`/kastel/`).
 - New privacy policy and terms for a service without accounts.
+- English is the project language: code, comments and source text are in English, and the interface offers English (default), Portuguese and Spanish. The privacy policy and terms are written out in all three.
+- Pages renamed to `watch`, `privacy` and `terms`. On Firebase Hosting the old addresses (`/assistir`, `/privacidade`, `/termos`) redirect to the new ones.
 
 ## 2.4 (2026-12-22)
 

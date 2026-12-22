@@ -1,8 +1,8 @@
-// Salas com código curto, sem servidor próprio e sem login.
-// O PeerJS (servidor público de sinalização) só apresenta os dois navegadores: quem transmite se registra com
-// um id que sai do código por HKDF (o código em si nunca sai do navegador). Pelo canal de dados que o PeerJS
-// abre, os dois trocam a negociação do vídeo (oferta e resposta), cifrada com outra chave que também sai do código.
-// O vídeo e o áudio vão numa conexão WebRTC separada, cifrada quadro a quadro com uma terceira chave (ponta a ponta).
+// Rooms with a short code, no server of our own and no sign-in.
+// PeerJS (a public signalling server) only introduces the two browsers: the host registers with
+// an id derived from the code by HKDF (the code itself never leaves the browser). Over the data channel PeerJS
+// opens, the two exchange the video negotiation (offer and answer), encrypted with another key also derived from the code.
+// Video and audio travel on a separate WebRTC connection, encrypted frame by frame with a third key (end-to-end).
 import { Peer } from 'peerjs';
 import { roomKeys, sealText, openText, newCode, normCode } from './crypto.js';
 import { E2EE_MODE, pcExtra, makeCrypter, preferVP8 } from './e2ee.js';
@@ -13,8 +13,8 @@ export { newCode, normCode };
 const PREFIX = 'kastel-v2-';
 const MAX_VIEWERS = 50;
 const MAX_MSG = 64 * 1024;
-// Servidor de sinalização: o público do PeerJS por padrão; dá para apontar outro (peerjs-server próprio)
-// salvando {"host":"...","port":443,"path":"/"} em localStorage "kastel.peer".
+// Signalling server: the public PeerJS one by default; you can point to another (your own peerjs-server)
+// by saving {"host":"...","port":443,"path":"/"} in localStorage "kastel.peer".
 export function peerOptions() {
   const o = { config: { iceServers: ICE }, debug: 0 };
   try {
@@ -35,7 +35,7 @@ export function iceDone(pc, ms = 4000) {
 function openPeer(id) {
   return new Promise((res, rej) => {
     const p = id ? new Peer(id, peerOptions()) : new Peer(peerOptions());
-    const to = setTimeout(() => { p.destroy(); rej(new Error('Sem conexão com o servidor de sinalização. Confira a internet e tente de novo.')); }, 15000);
+    const to = setTimeout(() => { p.destroy(); rej(new Error('Can\'t reach the signalling server. Check your connection and try again.')); }, 15000);
     p.once('open', () => { clearTimeout(to); res(p); });
     p.once('error', e => { clearTimeout(to); p.destroy(); rej(e); });
   });
@@ -45,16 +45,16 @@ const parse = d => { if (typeof d !== 'string' || d.length > MAX_MSG) return nul
 
 /* ---------- quem transmite ---------- */
 export async function hostRoom({ getTracks, maxBitrate, onChange, onClosed }) {
-  // Um código novo por sala; se o id derivado já estiver ocupado no servidor (raríssimo), sorteia outro.
+  // A new code per room; if the derived id is already taken on the server (very rare), pick another.
   let code, k, peer;
   for (let i = 0; i < 3 && !peer; i++) {
     code = newCode(); k = await roomKeys(code);
     try { peer = await openPeer(idFor(k)); }
-    catch (e) { if (!e || e.type !== 'unavailable-id' || i === 2) throw new Error(e && e.type === 'unavailable-id' ? 'Não foi possível abrir a sala. Tente de novo.' : (e && e.message) || 'Falhou.'); }
+    catch (e) { if (!e || e.type !== 'unavailable-id' || i === 2) throw new Error(e && e.type === 'unavailable-id' ? 'Couldn\'t open the room. Try again.' : (e && e.message) || 'Failed.'); }
   }
   const e2ee = !!E2EE_MODE;
   const crypter = e2ee ? makeCrypter(k.media) : null;
-  const peers = new Map(); // conexão de dados -> RTCPeerConnection
+  const peers = new Map(); // data connection -> RTCPeerConnection
   let stopped = false;
   const count = () => [...peers.values()].filter(p => p && p.connectionState === 'connected').length;
   const emit = () => { onChange && onChange(count(), peers.size); };
@@ -68,7 +68,7 @@ export async function hostRoom({ getTracks, maxBitrate, onChange, onClosed }) {
     conn.on('data', async raw => {
       const m = parse(raw); if (!m || m.t !== 'offer' || typeof m.d !== 'string' || peers.get(conn)) return;
       try {
-        const offer = JSON.parse(await openText(k.sdp, m.d)); // só quem tem o código consegue cifrar uma oferta válida
+        const offer = JSON.parse(await openText(k.sdp, m.d)); // only someone with the code can encrypt a valid offer
         if (!offer || offer.type !== 'offer' || typeof offer.sdp !== 'string') throw new Error('oferta');
         const pc = new RTCPeerConnection({ iceServers: ICE, ...(e2ee ? pcExtra() : {}) });
         peers.set(conn, pc);
@@ -100,7 +100,7 @@ export async function hostRoom({ getTracks, maxBitrate, onChange, onClosed }) {
     conn.on('error', () => { if (peers.has(conn)) drop(conn); });
     emit();
   });
-  // Se a conexão com o servidor de sinalização cair, quem já assiste continua; novos espectadores esperam a reconexão.
+  // If the connection to the signalling server drops, current viewers keep watching; new viewers wait for the reconnection.
   peer.on('disconnected', () => { if (!stopped) setTimeout(() => { try { if (!stopped && peer.disconnected) peer.reconnect(); } catch (e) {} }, 2000); });
   peer.on('error', e => { if (e && (e.type === 'unavailable-id' || e.type === 'browser-incompatible') && !stopped) { stop(); onClosed && onClosed(); } });
   function stop() {
@@ -115,18 +115,18 @@ export async function hostRoom({ getTracks, maxBitrate, onChange, onClosed }) {
 /* ---------- quem assiste ---------- */
 export async function joinRoom({ code, onStream, onState }) {
   const c = normCode(code);
-  if (!c) throw new Error('Código inválido. Ele tem 12 letras e números, como ABCD-EFGH-JK23.');
+  if (!c) throw new Error('Invalid code. It has 12 letters and numbers, like ABCD-EFGH-JK23.');
   const k = await roomKeys(c);
   const peer = await openPeer(null);
   let pc = null, crypter = null, closed = false, to = 0;
   const conn = peer.connect(idFor(k), { reliable: true, serialization: 'raw' });
   const hello = await new Promise((res, rej) => {
-    const t = setTimeout(() => rej(new Error('Sala não encontrada ou já encerrada.')), 15000);
-    peer.once('error', e => { clearTimeout(t); rej(new Error(e && e.type === 'peer-unavailable' ? 'Sala não encontrada ou já encerrada.' : 'A conexão falhou')); });
-    conn.on('data', raw => { const m = parse(raw); if (!m) return; if (m.t === 'hello') { clearTimeout(t); res(m); } else if (m.t === 'full') { clearTimeout(t); rej(new Error('A sala está cheia.')); } });
+    const t = setTimeout(() => rej(new Error('Room not found or already closed.')), 15000);
+    peer.once('error', e => { clearTimeout(t); rej(new Error(e && e.type === 'peer-unavailable' ? 'Room not found or already closed.' : 'Connection failed')); });
+    conn.on('data', raw => { const m = parse(raw); if (!m) return; if (m.t === 'hello') { clearTimeout(t); res(m); } else if (m.t === 'full') { clearTimeout(t); rej(new Error('The room is full.')); } });
   }).catch(e => { peer.destroy(); throw e; });
   const e2ee = !!hello.e2ee;
-  if (e2ee && !E2EE_MODE) { peer.destroy(); throw new Error('Esta sala usa criptografia de ponta a ponta que o seu navegador não suporta. Use Chrome, Edge, Firefox ou Safari atualizados.'); }
+  if (e2ee && !E2EE_MODE) { peer.destroy(); throw new Error('This room uses end-to-end encryption your browser doesn\'t support. Use an up-to-date Chrome, Edge, Firefox or Safari.'); }
   crypter = e2ee ? makeCrypter(k.media) : null;
   pc = new RTCPeerConnection({ iceServers: ICE, ...(e2ee ? pcExtra() : {}) });
   const tv = pc.addTransceiver('video', { direction: 'recvonly' }); preferVP8(tv);

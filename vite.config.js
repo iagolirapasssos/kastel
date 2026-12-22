@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-// base './': o mesmo build funciona na raiz de um domínio (kastel.web.app) e numa subpasta (GitHub Pages: /kastel/).
-// O código é aberto, então o build só minifica (sem ofuscar).
+// base './': the same build works at a domain's root (kastel.web.app) and in a subfolder (GitHub Pages: /kastel/).
+// The code is open, so the build only minifies (no obfuscation).
 export default defineConfig({
   base: './',
   worker: { format: 'es' },
@@ -22,9 +22,9 @@ export default defineConfig({
         index: resolve(import.meta.dirname, 'index.html'),
         home: resolve(import.meta.dirname, 'home.html'),
         studio: resolve(import.meta.dirname, 'studio.html'),
-        assistir: resolve(import.meta.dirname, 'assistir.html'),
-        privacidade: resolve(import.meta.dirname, 'privacidade.html'),
-        termos: resolve(import.meta.dirname, 'termos.html')
+        watch: resolve(import.meta.dirname, 'watch.html'),
+        privacy: resolve(import.meta.dirname, 'privacy.html'),
+        terms: resolve(import.meta.dirname, 'terms.html')
       }
     }
   }

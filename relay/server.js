@@ -1,15 +1,15 @@
-// Kastel Relay: navegadores não falam RTMP. Este servidor recebe o programa do estúdio por WebSocket seguro (WSS/TLS),
-// converte com ffmpeg para H.264 + AAC e entrega ao YouTube por RTMPS (ou RTMP, se você escolher).
+// Kastel Relay: browsers don't speak RTMP. This server receives the studio's program over secure WebSocket (WSS/TLS),
+// converts it with ffmpeg to H.264 + AAC and delivers it to YouTube over RTMPS (or RTMP, if you choose it).
 //
-// Segurança:
-//  - Só aceita quem manda a senha do retransmissor (variável RELAY_TOKEN, comparada em tempo constante).
-//    Sem RELAY_TOKEN o servidor não inicia (a não ser no modo de teste local KASTEL_RELAY_INSECURE_TEST=1).
-//  - Só aceita páginas do próprio Kastel (cabeçalho Origin) e só envia para servidores de ingestão do YouTube
-//    (lista fixa abaixo; dá para ampliar com a variável RTMP_HOSTS). Não vira um retransmissor aberto.
-//  - A chave de transmissão vive só na memória do processo durante a transmissão: não é gravada em disco
-//    nem aparece em logs (mensagens do ffmpeg passam por um filtro que a apaga).
-//  - Nada do vídeo é gravado: ele entra, é convertido em memória e sai.
-//  - Limites: sessões simultâneas por instância, duração máxima e fila máxima de dados.
+// Security:
+//  - Only accepts clients that send the relay password (RELAY_TOKEN variable, compared in constant time).
+//    Without RELAY_TOKEN the server won't start (except in the local test mode KASTEL_RELAY_INSECURE_TEST=1).
+//  - Only accepts Kastel's own pages (Origin header) and only sends to YouTube ingest servers
+//    (fixed list below; extend it with the RTMP_HOSTS variable). It can't be used as an open relay.
+//  - The stream key lives only in the process memory during the broadcast: it isn't written to disk
+//    and doesn't appear in logs (ffmpeg messages go through a filter that removes it).
+//  - No video is stored: it comes in, is converted in memory and goes out.
+//  - Limits: concurrent sessions per instance, maximum duration and maximum data queue.
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { WebSocketServer } from 'ws';
@@ -21,9 +21,9 @@ const MAX_HOURS = +process.env.MAX_HOURS || 12;
 const ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://kastel.web.app,https://kastel.firebaseapp.com,https://iagolirapasssos.github.io,http://localhost:5173,http://localhost:4173,http://localhost:5000,http://127.0.0.1:5000').split(',').map(s => s.trim()).filter(Boolean);
 const HOSTS = new Set(['a.rtmp.youtube.com', 'b.rtmp.youtube.com', 'a.rtmps.youtube.com', 'b.rtmps.youtube.com', ...(process.env.RTMP_HOSTS || '').split(',').map(s => s.trim()).filter(Boolean)]);
 const TOKEN = process.env.RELAY_TOKEN || '';
-const SKIP_AUTH = process.env.KASTEL_RELAY_INSECURE_TEST === '1'; // só para teste local; nunca em produção
+const SKIP_AUTH = process.env.KASTEL_RELAY_INSECURE_TEST === '1'; // local testing only; never in production
 
-if (!SKIP_AUTH && TOKEN.length < 16) { console.error('RELAY_TOKEN ausente ou curto demais (mínimo 16 caracteres). Ex.: RELAY_TOKEN=$(openssl rand -base64 24)'); process.exit(1); }
+if (!SKIP_AUTH && TOKEN.length < 16) { console.error('RELAY_TOKEN is missing or too short (16 characters minimum). Example: RELAY_TOKEN=$(openssl rand -base64 24)'); process.exit(1); }
 const digest = v => createHash('sha256').update(String(v || '')).digest();
 const TOKEN_D = digest(TOKEN);
 let sessions = 0;
@@ -39,8 +39,8 @@ function target(url, key) {
   if (!/^[A-Za-z0-9_-]{4,128}$/.test(String(key || ''))) return null;
   return `${u.protocol}//${u.host}/live2${u.search}/${key}`;
 }
-// Compara os resumos SHA-256 em tempo constante (não revela o tamanho nem os caracteres certos).
-// Pausa curta em cada senha errada, para dificultar tentativas em sequência.
+// Compares the SHA-256 digests in constant time (reveals neither the length nor which characters match).
+// Short pause on every wrong password, to slow down repeated attempts.
 async function allowed(token) {
   if (SKIP_AUTH) return { uid: 'teste' };
   if (timingSafeEqual(digest(token), TOKEN_D)) return { uid: 'relay' };
@@ -66,7 +66,7 @@ wss.on('connection', (ws, req) => {
 
   function stop(reason) {
     if (ended) return; ended = true; clearTimeout(hello); clearTimeout(timer);
-    if (started) { sessions--; log('fim', who && who.uid, reason || '', Math.round((Date.now() - t0) / 1000) + 's'); }
+    if (started) { sessions--; log('end', who && who.uid, reason || '', Math.round((Date.now() - t0) / 1000) + 's'); }
     if (ff) { try { ff.stdin.end(); } catch (e) {} const p = ff; setTimeout(() => { try { p.kill('SIGKILL'); } catch (e) {} }, 5000); }
     secret = '';
     if (ws.readyState === 1) ws.close(1000, String(reason || 'fim').slice(0, 60));
@@ -77,7 +77,7 @@ wss.on('connection', (ws, req) => {
       if (isBinary) { ws.close(1008, 'protocolo'); return; }
       let m; try { m = JSON.parse(String(data)); } catch (e) { ws.close(1008, 'protocolo'); return; }
       if (m.type !== 'start') { ws.close(1008, 'protocolo'); return; }
-      started = true; // evita dois "start" em paralelo
+      started = true; // prevents two "start" messages running in parallel
       try { who = await allowed(m.token); } catch (e) { send({ type: 'error', code: 'auth' }); started = false; ws.close(1008, 'auth'); return; }
       const out = target(m.url, m.key);
       if (!out) { send({ type: 'error', code: 'target' }); started = false; ws.close(1008, 'destino'); return; }
@@ -89,36 +89,36 @@ wss.on('connection', (ws, req) => {
         '-map', '0:v:0', '-map', '0:a:0?',
         '-c:v', 'libx264', '-preset', process.env.X264_PRESET || 'veryfast', '-tune', 'zerolatency', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
         '-vf', `fps=${fps}`, '-g', String(fps * 2), '-keyint_min', String(fps * 2), '-sc_threshold', '0',
-        // CBR com preenchimento (como o OBS faz): mantém a taxa que o YouTube recomenda mesmo com imagem parada.
+        // CBR with filler (as OBS does): keeps the bitrate YouTube recommends even with a still picture.
         '-b:v', vk + 'k', '-minrate', vk + 'k', '-maxrate', vk + 'k', '-bufsize', vk + 'k', '-x264-params', 'nal-hrd=cbr:force-cfr=1',
         '-c:a', 'aac', '-b:a', ak + 'k', '-ar', '44100', '-ac', '2',
         '-f', 'flv', '-flvflags', 'no_duration_filesize', out];
       ff = spawn(process.env.FFMPEG || 'ffmpeg', args, { stdio: ['pipe', 'pipe', 'pipe'] });
-      log('início', who.uid, new URL(String(m.url)).host, `${fps}fps ${vk}k`);
+      log('start', who.uid, new URL(String(m.url)).host, `${fps}fps ${vk}k`);
       let prog = {}, errTail = '';
       ff.stdout.on('data', b => { for (const line of String(b).split('\n')) { const [k, v] = line.split('='); if (!k || v === undefined) continue; prog[k.trim()] = v.trim(); if (k === 'progress') { send({ type: 'stats', time: Math.round((+prog.out_time_us || 0) / 1e6), fps: +prog.fps || 0, kbps: parseFloat(prog.bitrate) || 0, speed: parseFloat(prog.speed) || 0 }); } } });
       ff.stderr.on('data', b => { errTail = (errTail + redact(b)).slice(-600); });
       ff.stdin.on('error', () => {});
       ff.stdin.on('drain', () => { queued = 0; });
       ff.on('close', code => { if (!ended) { send({ type: 'error', code: 'ffmpeg', detail: redact(errTail).slice(-300), exit: code }); stop('ffmpeg ' + code); } });
-      timer = setTimeout(() => { send({ type: 'error', code: 'limit' }); stop('limite'); }, MAX_HOURS * 3600e3);
-      // Se o YouTube não aceitar a conexão, o ffmpeg fica parado sem saída: avisa e encerra em vez de fingir que está no ar.
-      const watch = setTimeout(() => { if (!ended && !((+prog.out_time_us || 0) > 0)) { send({ type: 'error', code: 'connect' }); stop('sem resposta do destino'); } }, 30000);
+      timer = setTimeout(() => { send({ type: 'error', code: 'limit' }); stop('limit'); }, MAX_HOURS * 3600e3);
+      // If YouTube doesn't accept the connection, ffmpeg sits idle with no output: report it and stop instead of pretending to be live.
+      const watch = setTimeout(() => { if (!ended && !((+prog.out_time_us || 0) > 0)) { send({ type: 'error', code: 'connect' }); stop('no answer from the destination'); } }, 30000);
       ff.on('close', () => clearTimeout(watch));
       send({ type: 'ready' });
       return;
     }
     if (!ff || !isBinary) return;
     queued += data.length;
-    if (queued > 48 * 1024 * 1024) { send({ type: 'error', code: 'slow' }); stop('fila'); return; } // servidor não está dando conta
+    if (queued > 48 * 1024 * 1024) { send({ type: 'error', code: 'slow' }); stop('queue'); return; } // the server can't keep up
     ff.stdin.write(data);
   });
-  ws.on('close', () => stop('cliente'));
-  ws.on('error', () => stop('erro'));
+  ws.on('close', () => stop('client'));
+  ws.on('error', () => stop('error'));
 });
 
-// Mantém conexões vivas atrás de proxies e derruba as mortas.
+// Keeps connections alive behind proxies and drops dead ones.
 setInterval(() => { for (const c of wss.clients) { if (c.isAlive === false) { c.terminate(); continue; } c.isAlive = false; try { c.ping(); } catch (e) {} } }, 25000);
 wss.on('connection', c => { c.isAlive = true; c.on('pong', () => { c.isAlive = true; }); });
-server.listen(PORT, () => log(`Kastel relay na porta ${PORT}; destinos: ${[...HOSTS].join(', ')}`));
-for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { log('encerrando'); for (const c of wss.clients) c.close(1001, 'reinício'); setTimeout(() => process.exit(0), 3000); });
+server.listen(PORT, () => log(`Kastel relay on port ${PORT}; destinations: ${[...HOSTS].join(', ')}`));
+for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { log('shutting down'); for (const c of wss.clients) c.close(1001, 'restart'); setTimeout(() => process.exit(0), 3000); });

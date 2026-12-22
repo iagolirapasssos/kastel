@@ -6,7 +6,7 @@ No sign-in, no ads, no trackers and no server that stores anything about the peo
 
 - **Live app:** https://iagolirapasssos.github.io/kastel/ (GitHub Pages)
 - **Desktop app (Windows, macOS, Linux):** [kastel-desktop](https://github.com/iagolirapasssos/kastel-desktop/releases/latest)
-- **Interface languages:** English (default), Portuguese and Spanish. The privacy policy and terms are in Brazilian Portuguese.
+- **Interface languages:** English (default), Portuguese (Brazil) and Spanish. The privacy policy and terms are written out in all three.
 
 ---
 
@@ -74,9 +74,9 @@ Camera, microphone, screen capture and WebRTC need a secure context: `localhost`
 index.html            Landing page (public, indexable)
 home.html             Home: start page with shortcuts, tips, counters and .kastel opener
 studio.html           The studio
-assistir.html         Watch a room ("assistir" = watch)
-privacidade.html      Privacy policy (pt-BR)
-termos.html           Terms of use (pt-BR)
+watch.html            Watch a room
+privacy.html          Privacy policy (English, Portuguese and Spanish)
+terms.html            Terms of use (English, Portuguese and Spanish)
 
 src/
   studio.js           Studio: compositor (canvas), sources, scenes, audio graph, recording, rooms, YouTube, WHIP
@@ -90,10 +90,10 @@ src/
   pdf.js              PDF pages as slides (pdf.js, loaded on demand)
   desktop.js          "Get the app" menu (links to kastel-desktop releases)
   stats.js            Local usage counters shown on the Home
-  home.js, assistir.js, login.js, legal.js   Page scripts
+  home.js, watch.js, login.js, legal.js   Page scripts
   guard.js            Anti-framing protection
   ui.js, platforms.js, fonts.js, studio-fonts.js, config.js
-  i18n.js, i18n-dict*.js    Translations (pt source text → en, es)
+  i18n.js, i18n-dict.js     Translations (English source text → Portuguese, Spanish)
   base.css            Shared styles for the simple pages
 
 relay/                YouTube relay (Node + ffmpeg, Dockerfile for Cloud Run)
@@ -103,7 +103,7 @@ firebase.json         Optional Firebase Hosting config with strict security head
 .github/workflows/    CI and GitHub Pages deployment
 ```
 
-The source text in the code is Brazilian Portuguese; English and Spanish come from the dictionaries (see [Internationalization](#internationalization)).
+The code, comments and source text are in English; Portuguese and Spanish come from the dictionary (see [Internationalization](#internationalization)).
 
 ---
 
@@ -267,11 +267,13 @@ GitHub Actions runs both on every push and pull request.
 
 ## Internationalization
 
-The source text in HTML and in `t('…')` calls is Brazilian Portuguese. `src/i18n.js` translates it at runtime:
+The source text in HTML and in `t('…')` calls is English. `src/i18n.js` translates it at runtime when the user picks Portuguese or Spanish:
 
-- `t(text, vars)` looks up `text` in the dictionaries and replaces `{name}` placeholders.
+- `t(text, vars)` looks up `text` in the dictionary and replaces `{name}` placeholders.
 - Static HTML is translated by walking the DOM (text, `title`, `placeholder`, `aria-label`), and a `MutationObserver` translates content added later. Mark user content with `data-raw` so it is never translated.
-- Dictionaries: `src/i18n-dict*.js`, each entry `"Portuguese text": ["English", "Spanish"]`. Add new strings to the newest file.
+- Dictionary: `src/i18n-dict.js`, each entry `"English text": ["Portuguese (Brazil)", "Spanish"]`. A string with no entry simply shows in English.
+- The privacy policy and terms are not translated by the dictionary: each page holds one `<article data-lang="…">` per language and `src/legal.js` keeps the chosen one.
+- To add a language: add it to `LANGS` and `LOCALE` in `src/i18n.js`, add a column to every dictionary entry (and its index to `IDX`), and add an article to the legal pages.
 - The language is saved in `localStorage` (`kastel.lang`); English is the default.
 
 ---
@@ -282,7 +284,7 @@ The source text in HTML and in `t('…')` calls is Brazilian Portuguese. `src/i1
 - Plain ES modules, no framework. Keep the studio fast: the compositor runs 30–60 times per second.
 - Escape any text that goes into `innerHTML` (`esc()`), or use `textContent`.
 - Don't add third-party scripts, analytics or remote fonts: they would break the CSP and the privacy promise.
-- Keep every user-facing string translatable (`t()` or plain HTML text) and add the English and Spanish versions.
+- Write every user-facing string in English, keep it translatable (`t()` or plain HTML text) and add the Portuguese and Spanish versions to `src/i18n-dict.js`.
 
 ---
 

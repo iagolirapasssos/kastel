@@ -1,4 +1,4 @@
-// Contadores de uso só deste navegador (localStorage), mostrados na página inicial. Nada sai do computador.
+// Usage counters for this browser only (localStorage), shown on the home page. Nothing leaves the computer.
 const K = 'kastel.stats';
 export function stats() {
   try { const s = JSON.parse(localStorage.getItem(K) || '{}'); return { recs: +s.recs || 0, recSec: +s.recSec || 0, lives: +s.lives || 0, yt: +s.yt || 0 }; } catch (e) { return { recs: 0, recSec: 0, lives: 0, yt: 0 }; }
