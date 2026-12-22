@@ -1,0 +1,117 @@
+name: Test and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Unit tests (teleprompter, download menu)
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: No secrets or personal data in the build
+        run: |
+          if grep -rIEl "AIza[0-9A-Za-z_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY|ghp_[0-9A-Za-z]{20,}|RELAY_TOKEN=[^\"' ]{8,}" dist; then echo "Possible secret in dist/"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 3
+
+  e2e:
+    # Real Chromium: pages without sign-in, teleprompter, a room watched from a second browser (public PeerJS server).
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Install Playwright and Chromium
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: End-to-end test
+        run: |
+          npx vite preview --port 4173 --strictPort > preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
+          KASTEL_URL=http://localhost:4173/ npm run test:e2e
+
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Relay refuses to start without a password, and refuses a wrong one
+        working-directory: relay
+        run: |
+          npm ci --no-audit --no-fund
+          node --check server.js
+          if node server.js > nopass.log 2>&1; then echo "started without RELAY_TOKEN"; exit 1; fi
+          grep -q RELAY_TOKEN nopass.log
+          RELAY_TOKEN=test-token-1234567890 PORT=8099 node server.js > run.log 2>&1 &
+          sleep 2
+          curl -sf http://localhost:8099/health
+          node -e "
+            const WebSocket = require('ws');
+            const ws = new WebSocket('ws://localhost:8099/ws', { origin: 'http://localhost:5173' });
+            ws.on('open', () => ws.send(JSON.stringify({ type: 'start', token: 'wrong', url: 'rtmps://a.rtmps.youtube.com:443/live2', key: 'abcd-efgh' })));
+            ws.on('message', m => { const j = JSON.parse(m); console.log('relay said', j); if (j.code !== 'auth') process.exit(1); });
+            ws.on('close', c => { console.log('closed', c); process.exit(c === 1008 ? 0 : 1); });
+            setTimeout(() => process.exit(1), 8000);
+          "
+          node -e "
+            const WebSocket = require('ws');
+            const ws = new WebSocket('ws://localhost:8099/ws', { origin: 'https://evil.example' });
+            ws.on('message', m => { const j = JSON.parse(m); console.log('relay said', j); process.exit(j.code === 'origin' ? 0 : 1); });
+            setTimeout(() => process.exit(1), 8000);
+          "
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [test, e2e, relay]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: touch dist/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

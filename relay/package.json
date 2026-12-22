@@ -1,0 +1,16 @@
+{
+  "name": "kastel-relay",
+  "private": true,
+  "type": "module",
+  "description": "Kastel relay: receives the studio program over a secure WebSocket and delivers it to YouTube over RTMPS with ffmpeg.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  }
+}

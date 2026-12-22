@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.*
+.firebase
+*.log
+public/pdfjs
+relay/node_modules
+test-results
+playwright-report

@@ -1,0 +1,60 @@
+{
+  "name": "kastel",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kastel: free, open-source screen recording and streaming studio that runs in the browser.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/copy-pdfjs.mjs && vite",
+    "build": "npm run check && node scripts/copy-pdfjs.mjs && vite build",
+    "preview": "vite preview --port 4173",
+    "clean": "rm -rf dist",
+    "check": "bash scripts/check-env.sh",
+    "test": "npm run test:ui",
+    "test:teleprompter": "node scripts/test-teleprompter.mjs",
+    "test:menu": "node scripts/test-desktop-menu.mjs",
+    "test:ui": "npm run test:teleprompter && npm run test:menu",
+    "test:e2e": "node scripts/e2e.mjs",
+    "deploy:hosting": "npm run clean && npm run build && npx --yes firebase-tools@15 deploy --only hosting:kastel --project ${FIREBASE_PROJECT:?Set FIREBASE_PROJECT to your Firebase project id}",
+    "relay:install": "npm --prefix relay install",
+    "relay:dev": "KASTEL_RELAY_INSECURE_TEST=1 node relay/server.js",
+    "deploy:relay": "test -n \"$RELAY_TOKEN\" || { echo \"Set RELAY_TOKEN first (at least 16 characters)\"; exit 1; }; gcloud run deploy kastel-relay --source relay --project ${GCP_PROJECT:?Set GCP_PROJECT to your Google Cloud project id} --region ${GCP_REGION:-southamerica-east1} --allow-unauthenticated --timeout 3600 --cpu 2 --memory 2Gi --concurrency 2 --max-instances 3 --no-cpu-throttling --session-affinity --set-env-vars MAX_SESSIONS=2,RELAY_TOKEN=$RELAY_TOKEN"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/lora": "^5.3.1",
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource-variable/oswald": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource-variable/playfair-display": "^5.3.1",
+    "@fontsource-variable/sora": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "@fontsource/pacifico": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "hash-wasm": "^4.13.0",
+    "pdfjs-dist": "^6.5.438",
+    "peerjs": "^1.5.5"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "terser": "^5.51.4",
+    "vite": "^8.4.1"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Francisco Iago Lira Passos",
+  "homepage": "https://github.com/iagolirapasssos/kastel",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iagolirapasssos/kastel.git"
+  }
+}
