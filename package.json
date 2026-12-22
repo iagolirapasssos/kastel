@@ -46,7 +46,7 @@
     "peerjs": "^1.5.5"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.3.0",
     "terser": "^5.51.4",
     "vite": "^8.4.1"
   },
