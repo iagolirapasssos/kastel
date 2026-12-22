@@ -500,7 +500,7 @@ async function renderProps(){const el=$('#pg-props');const it=selItem();
     ${it.ad?`<div class="g2">${rng('ad.dur','Time on screen (s)',2,60,1,it.ad.dur)}<label class="fld"><span>${esc(t('Entrance'))}</span><select data-p="ad.anim">${[['slide','Rises from below'],['side','Slides in from the right'],['fade','Fades'],['pop','Grows']].map(([v,l])=>`<option value="${v}" ${v===it.ad.anim?'selected':''}>${esc(t(l))}</option>`).join('')}</select></label></div><div class="row"><button class="go" data-act="adgo">${ico('play')}${esc(t('Show now'))}</button></div>`:''}</div>
   ${rng('op','Opacity',0,1,.01,it.op)}<div class="row"><button data-act="dup">${ico('dup')}Duplicar</button><button data-act="rm">${ico('del')}Remover</button></div>`;
   el.innerHTML=h;
-  if(s.type==='camera'){const list=(await devs('videoinput'));const sel=$('#camdev');if(sel)sel.innerHTML=list.map((d,i)=>`<option value="${esc(d.deviceId)}" ${d.deviceId===p.dev?'selected':''}>${esc(d.label||'Câmera '+(i+1))}</option>`).join('')||'<option>None found</option>'}}
+  if(s.type==='camera'){const list=(await devs('videoinput'));const sel=$('#camdev');if(sel)sel.innerHTML=list.map((d,i)=>`<option value="${esc(d.deviceId)}" ${d.deviceId===p.dev?'selected':''}>${esc(d.label||t('Camera')+' '+(i+1))}</option>`).join('')||'<option>None found</option>'}}
 function syncXY(){const it=selItem();if(!it)return;for(const k of['x','y','w','h']){const i=$(`#pg-props [data-p="${k}"]`);if(i&&document.activeElement!==i)i.value=Math.round(it[k])}}
 $('#pg-props').addEventListener('input',e=>{const tg=e.target,k=tg.dataset.p;if(!k)return;const it=selItem();if(!it)return;const s=SRCS.get(it.sid);const v=tg.type==='checkbox'?tg.checked:tg.type==='range'||tg.type==='number'?+tg.value:tg.value;
   if(k==='s.name'){s.name=v;renderSources();return}
@@ -699,7 +699,7 @@ $('#bLib').onclick=()=>openLib();$('#bLive').onclick=()=>{$('#mdLive').classList
 function liveTab(n){if(n==='yt')ytBrHint();$$('#mdLive .tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.lt===n));$$('#mdLive .pg').forEach(p=>p.classList.toggle('on',p.id==='lt-'+n))}
 if(location.hash==='#youtube'){history.replaceState(null,'',location.pathname);liveTab('yt');$('#mdLive').classList.add('on')}
 $$('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
-$('#sws').innerHTML=COLORS.map((c,i)=>`<button class="sw" data-c="${c}" style="background:${c}" aria-pressed="${i===0}" title="Cor ${c}"></button>`).join('');
+$('#sws').innerHTML=COLORS.map((c,i)=>`<button class="sw" data-c="${c}" style="background:${c}" aria-pressed="${i===0}" title="${esc(t('Color'))} ${c}"></button>`).join('');
 $('#sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;T.color=b.dataset.c;$$('#sws .sw').forEach(x=>x.setAttribute('aria-pressed',x===b));if(T.tool==='sel'||T.tool==='zoom'||T.tool==='eraser'||T.tool==='laser')setTool('pen')};
 $('#tSize').oninput=e=>T.size=+e.target.value;$('#tFade').onchange=e=>{T.fade=e.target.checked;strokes.forEach(k=>{if(k.done)k.done=performance.now()});annDirty=true};
 $('#tUndo').onclick=()=>{strokes.pop();annDirty=true};$('#tClr').onclick=()=>{strokes=[];annDirty=true};
