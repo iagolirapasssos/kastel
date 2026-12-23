@@ -302,4 +302,4 @@ Bug reports and ideas: [issues](https://github.com/iagolirapasssos/kastel/issues
 
 Kastel is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE): free for personal use, study, research, schools, charities and government. Commercial use needs a license from the author, see [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md). Third-party components keep their own licenses: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-Made by [Francisco Iago Lira Passos](https://github.com/iagolirapasssos) (Prof. Iago Lira) · [YouTube](https://www.youtube.com/@prof.iagolira)
+Made by [Francisco Iago Lira Passos](https://github.com/iagolirapasssos) (Prof. Iago Lira) · Contact: [iagolirapassos@gmail.com](mailto:iagolirapassos@gmail.com)
