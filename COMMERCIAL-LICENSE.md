@@ -22,10 +22,10 @@ If in doubt, ask: the answer counts in writing. Terms (price, number of users or
 Francisco Iago Lira Passos (Prof. Iago Lira)
 
 - GitHub: https://github.com/iagolirapasssos
-- YouTube: https://www.youtube.com/@prof.iagolira
+- Email: iagolirapassos@gmail.com
 
 ---
 
 ## Licença comercial (português)
 
-O Kastel é distribuído sob a PolyForm Noncommercial License 1.0.0. Uso pessoal, em pesquisa, em instituições de ensino, ONGs e órgãos de governo é grátis. Qualquer uso comercial (empresas, SaaS, revenda, inclusão em outros produtos, cursos com fins lucrativos) precisa de uma licença comercial paga, combinada com o autor. Contato: https://github.com/iagolirapasssos
+O Kastel é distribuído sob a PolyForm Noncommercial License 1.0.0. Uso pessoal, em pesquisa, em instituições de ensino, ONGs e órgãos de governo é grátis. Qualquer uso comercial (empresas, SaaS, revenda, inclusão em outros produtos, cursos com fins lucrativos) precisa de uma licença comercial paga, combinada com o autor. Contato: iagolirapassos@gmail.com
